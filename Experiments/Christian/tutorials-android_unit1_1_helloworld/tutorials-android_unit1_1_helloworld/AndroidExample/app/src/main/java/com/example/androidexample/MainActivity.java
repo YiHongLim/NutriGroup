@@ -7,12 +7,15 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.EditText;
 
 import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView messageText;   // define message textview variable
+    private TextView messageText, email_txt, password_txt;   // define message textview variable
+    private EditText emailAddress, password;
+    private Button button;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,6 +24,22 @@ public class MainActivity extends AppCompatActivity {
 
         /* initialize UI elements */
         messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
-        messageText.setText("Hello World");
+        messageText.setText("Hello World, It is I... Now enter your info");
+
+        email_txt = findViewById(R.id.enter_email_txt);
+        email_txt.setText("Enter Email Here:");
+
+        emailAddress = findViewById(R.id.emailAddress);     // Edit text allows for the user to input, this is specifically for emails
+        emailAddress.setText("Ex: cordaz@iastate.edu");
+
+        password_txt = findViewById(R.id.enter_password_txt);
+        password_txt.setText("Enter Password Here:");
+
+        password = findViewById(R.id.password);
+        password.setText("123");
+
+
+
+
     }
 }
