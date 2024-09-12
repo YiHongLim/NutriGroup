@@ -56,6 +56,7 @@ public class CounterActivity extends AppCompatActivity {
             }
         });
 
+
         /* when back btn is pressed, switch back to MainActivity */
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
