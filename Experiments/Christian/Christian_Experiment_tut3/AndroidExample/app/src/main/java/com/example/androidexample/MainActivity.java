@@ -16,6 +16,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView usernameText;  // define username textview variable
     private Button loginButton;     // define login button variable
     private Button signupButton;    // define signup button variable
+    private String username;
+    private String password;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +40,8 @@ public class MainActivity extends AppCompatActivity {
             messageText.setText("Please login");
             signupButton.setVisibility(View.INVISIBLE);
             usernameText.setVisibility(View.INVISIBLE);
+            username = extras.getString("SIGNUP_USER");
+            password = extras.getString("SIGNUP_PASS");
         } else {
             messageText.setText("Welcome");
             usernameText.setText(extras.getString("USERNAME")); // this will come from LoginActivity
@@ -52,6 +56,9 @@ public class MainActivity extends AppCompatActivity {
 
                 /* when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                intent.putExtra("USERNAME", username);
+                intent.putExtra("PASSWORD", password);
+
                 startActivity(intent);
             }
         });
@@ -63,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
 
                 /* when signup button is pressed, use intent to switch to Signup Activity */
                 Intent intent = new Intent(MainActivity.this, SignupActivity.class);
+
                 startActivity(intent);
             }
         });
