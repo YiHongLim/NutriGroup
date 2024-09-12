@@ -49,12 +49,16 @@ public class SignupActivity extends AppCompatActivity {
                 String username = usernameEditText.getText().toString();
                 String password = passwordEditText.getText().toString();
                 String confirm = confirmEditText.getText().toString();
-
-                if (password.equals(confirm)){
+                Intent intent = new Intent(SignupActivity.this, LoginActivity.class);
+                if (password.equals(confirm) && (username.length() > 7)){
                     Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
+                    startActivity(intent);
                 }
                 else {
-                    Toast.makeText(getApplicationContext(), "Password don't match", Toast.LENGTH_LONG).show();
+                    if(username.length() < 8)
+                        Toast.makeText(getApplicationContext(), "Username is too short", Toast.LENGTH_LONG).show();
+                    else
+                        Toast.makeText(getApplicationContext(), "Passwords do not match", Toast.LENGTH_LONG).show();
                 }
             }
         });
