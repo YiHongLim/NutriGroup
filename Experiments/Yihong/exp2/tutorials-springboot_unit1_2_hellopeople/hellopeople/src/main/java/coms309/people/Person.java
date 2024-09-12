@@ -17,15 +17,18 @@ public class Person {
 
     private String telephone;
 
+    private String email;
+
     public Person(){
         
     }
 
-    public Person(String firstName, String lastName, String address, String telephone){
+    public Person(String firstName, String lastName, String address, String telephone, String email){
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
         this.telephone = telephone;
+        this.email = email;
     }
 
     public String getFirstName() {
@@ -60,11 +63,16 @@ public class Person {
         this.telephone = telephone;
     }
 
+    public String getEmail() { return this.email; }
+
+    public void setEmail(String email) { this.email = email; }
+
     @Override
     public String toString() {
         return firstName + " " 
                + lastName + " "
                + address + " "
-               + telephone;
+               + telephone + " "
+                + email;
     }
 }

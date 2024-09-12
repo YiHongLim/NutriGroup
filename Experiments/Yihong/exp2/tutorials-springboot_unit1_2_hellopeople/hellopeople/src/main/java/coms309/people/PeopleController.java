@@ -23,7 +23,7 @@ public class PeopleController {
 
     // Note that there is only ONE instance of PeopleController in 
     // Springboot system.
-    HashMap<String, Person> peopleList = new  HashMap<>();
+    HashMap<String, Person> peopleList = new HashMap<>();
 
     //CRUDL (create/read/update/delete/list)
     // use POST, GET, PUT, DELETE, GET methods for CRUDL
@@ -64,6 +64,7 @@ public class PeopleController {
         return p;
     }
 
+
     // THIS IS THE UPDATE OPERATION
     // We extract the person from the HashMap and modify it.
     // Springboot automatically converts the Person to JSON format
@@ -75,6 +76,19 @@ public class PeopleController {
     public Person updatePerson(@PathVariable String firstName, @RequestBody Person p) {
         peopleList.replace(firstName, p);
         return peopleList.get(firstName);
+    }
+
+
+    @PutMapping("/people/{firstName}")
+    public Person updatePersonKey(@PathVariable String firstName, @RequestBody Person p) {
+        // Check if the person exists with the old key
+        if (peopleList.containsKey(firstName)) {
+            // Remove the person with the old key
+            peopleList.remove(firstName);
+            // Add the person with the new key (their updated first name)
+            peopleList.put(p.getFirstName(), p);
+        }
+        return peopleList.get(p.getFirstName());
     }
 
     // THIS IS THE DELETE OPERATION
