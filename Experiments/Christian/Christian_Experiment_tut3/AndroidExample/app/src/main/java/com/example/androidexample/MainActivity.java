@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
             username = extras.getString("SIGNUP_USER");
             password = extras.getString("SIGNUP_PASS");
         } else {
-            messageText.setText("Welcome");
+            messageText.setText("Welcome, log in successfull!");
             usernameText.setText(extras.getString("USERNAME")); // this will come from LoginActivity
             loginButton.setVisibility(View.INVISIBLE);              // set login button invisible
             signupButton.setVisibility(View.INVISIBLE);             // set signup button invisible
