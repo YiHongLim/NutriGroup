@@ -31,17 +31,27 @@ public class LoginActivity extends AppCompatActivity {
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                /* Adding intent for extras from main */
+                Bundle extras = getIntent().getExtras();
 
                 /* grab strings from user inputs */
                 String username = usernameEditText.getText().toString();
                 String password = passwordEditText.getText().toString();
 
+                if(!username.equals(extras.getString("USERNAME")) && !password.equals(extras.getString("PASSWORD")) ) {
+                    Toast.makeText(getApplicationContext(), "Username and password is not correct", Toast.LENGTH_LONG).show();
+                } else if(!username.equals(extras.getString("USERNAME"))) {
+                    Toast.makeText(getApplicationContext(), "Username is not correct", Toast.LENGTH_LONG).show();
+                } else if(!password.equals(extras.getString("PASSWORD"))) {
+                    Toast.makeText(getApplicationContext(), "Password is not correct", Toast.LENGTH_LONG).show();
+                } else {
+                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                    intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
+                    intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
+                    startActivity(intent);  // go to MainActivity with the key-value data
+                }
                 /* when login button is pressed, use intent to switch to Login Activity */
-                Toast.makeText(getApplicationContext(), "Username is too short, min 8 characters", Toast.LENGTH_LONG).show();
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
-                intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
-                startActivity(intent);  // go to MainActivity with the key-value data
+
 
 
             }
