@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
             messageText.setText("Calculator Experiment");
         } else {
             String number = extras.getString("NUM");  // this will come from LoginActivity
-            messageText.setText("Thanks for using the Calculator!");
+            messageText.setText("Thanks for using the calculator app") ;
         }
 
         /* click listener on counter button pressed */
