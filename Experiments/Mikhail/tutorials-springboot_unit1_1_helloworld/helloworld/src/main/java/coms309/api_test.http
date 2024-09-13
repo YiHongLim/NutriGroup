@@ -1,0 +1,7 @@
+POST http://localhost:8080/api/setProfile
+Content-Type: application/json
+
+{
+  "username": "Mike nike",
+  "password": "NotSoSweet"
+}
