@@ -79,7 +79,7 @@ public class PeopleController {
     }
 
 
-    @PutMapping("/people/{firstName}")
+    @PutMapping("/people/{firstName}/updatekey")
     public Person updatePersonKey(@PathVariable String firstName, @RequestBody Person p) {
         // Check if the person exists with the old key
         if (peopleList.containsKey(firstName)) {
