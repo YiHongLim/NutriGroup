@@ -18,12 +18,22 @@
         android:textColor="#fc0303">
     </TextView>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Username must have at least 8 characters"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        android:textColor="#0000FF">
+    </TextView>
+
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginBottom="30dp"
+        android:layout_marginBottom="15dp"
         android:orientation="horizontal">
+
 
         <TextView
             android:layout_width="wrap_content"
@@ -41,6 +51,15 @@
         </EditText>
 
     </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Password must have at least 5 characters and must match"
+        android:layout_gravity="center"
+        android:textSize="15dp"
+        android:textColor="#0000FF">
+    </TextView>
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -97,15 +116,7 @@
         android:layout_marginTop="100dp"
         android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/signup_login_btn"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="10dp"
-            android:text="Login"
-            android:textSize="20sp"
-            android:textColor="#ffffff">
-        </Button>
+
 
         <Button
             android:id="@+id/signup_signup_btn"

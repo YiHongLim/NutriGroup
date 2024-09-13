@@ -16,6 +16,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView usernameText;  // define username textview variable
     private Button loginButton;     // define login button variable
     private Button signupButton;    // define signup button variable
+    private String username;
+    private String password;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,10 +33,17 @@ public class MainActivity extends AppCompatActivity {
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
         if(extras == null) {
-            messageText.setText("Home Page");
+            messageText.setText("Please sign up");
             usernameText.setVisibility(View.INVISIBLE);             // set username text invisible initially
+            loginButton.setVisibility(View.INVISIBLE);
+        } else if (extras.containsKey("SIGNUP_USER")) {
+            messageText.setText("Please login");
+            signupButton.setVisibility(View.INVISIBLE);
+            usernameText.setVisibility(View.INVISIBLE);
+            username = extras.getString("SIGNUP_USER");
+            password = extras.getString("SIGNUP_PASS");
         } else {
-            messageText.setText("Welcome");
+            messageText.setText("Welcome, log in successfull!");
             usernameText.setText(extras.getString("USERNAME")); // this will come from LoginActivity
             loginButton.setVisibility(View.INVISIBLE);              // set login button invisible
             signupButton.setVisibility(View.INVISIBLE);             // set signup button invisible
@@ -47,6 +56,9 @@ public class MainActivity extends AppCompatActivity {
 
                 /* when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                intent.putExtra("USERNAME", username);
+                intent.putExtra("PASSWORD", password);
+
                 startActivity(intent);
             }
         });
@@ -58,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
 
                 /* when signup button is pressed, use intent to switch to Signup Activity */
                 Intent intent = new Intent(MainActivity.this, SignupActivity.class);
+
                 startActivity(intent);
             }
         });
