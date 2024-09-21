@@ -7,9 +7,7 @@ public class Calorie {
     private String foodItem;
     private int calories;
 
-    public Calorie() {
-
-    }
+    public Calorie() {}
 
     public Calorie(Long id, String foodItem, int calories) {
         this.id = id;

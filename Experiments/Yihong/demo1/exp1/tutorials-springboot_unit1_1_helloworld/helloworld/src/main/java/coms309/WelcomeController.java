@@ -23,7 +23,4 @@ class WelcomeController {
             return "Hello " + name + ", your name is 5 characters or less.";
         }
     }
-
-
-
 }

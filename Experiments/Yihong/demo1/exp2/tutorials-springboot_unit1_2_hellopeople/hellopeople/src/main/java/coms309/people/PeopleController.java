@@ -35,7 +35,7 @@ public class PeopleController {
     // in this case because of @ResponseBody
     // Note: To LIST, we use the GET method
     @GetMapping("/people")
-    public  HashMap<String,Person> getAllPersons() {
+    public HashMap<String,Person> getAllPersons() {
         return peopleList;
     }
 
@@ -78,7 +78,6 @@ public class PeopleController {
         return peopleList.get(firstName);
     }
 
-
     @PutMapping("/people/{firstName}/updatekey")
     public Person updatePersonKey(@PathVariable String firstName, @RequestBody Person p) {
         // Check if the person exists with the old key
@@ -87,6 +86,8 @@ public class PeopleController {
             peopleList.remove(firstName);
             // Add the person with the new key (their updated first name)
             peopleList.put(p.getFirstName(), p);
+            peopleList.replace(p.getFirstName(), p);
+            System.out.println(p);
         }
         return peopleList.get(p.getFirstName());
     }
