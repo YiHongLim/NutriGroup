@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.content.Intent;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -23,6 +24,7 @@ public class JsonArrReqActivity extends AppCompatActivity {
 
     private Button btnJsonArrReq;
     private TextView msgResponse;
+    private Button btnBack;
 
     private static final String URL_JSON_ARRAY = "https://jsonplaceholder.typicode.com/users";
 
@@ -33,11 +35,19 @@ public class JsonArrReqActivity extends AppCompatActivity {
 
         btnJsonArrReq = findViewById(R.id.btnJsonArr);
         msgResponse = findViewById(R.id.msgResponse);
+        btnBack = findViewById(R.id.btnGoBack);
 
         btnJsonArrReq.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 makeJsonArrayReq();
+            }
+        });
+
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(JsonArrReqActivity.this, MainActivity.class));
             }
         });
     }

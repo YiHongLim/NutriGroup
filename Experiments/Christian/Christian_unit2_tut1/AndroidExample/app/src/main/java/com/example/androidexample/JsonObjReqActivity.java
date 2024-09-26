@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.content.Intent;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -24,6 +25,7 @@ public class JsonObjReqActivity extends AppCompatActivity {
 
     private Button btnJsonObjReq;
     private TextView msgResponse;
+    private Button btnBack;
 
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
 
@@ -34,11 +36,20 @@ public class JsonObjReqActivity extends AppCompatActivity {
 
         btnJsonObjReq = findViewById(R.id.btnJsonObj);
         msgResponse = findViewById(R.id.msgResponse);
+        btnBack = findViewById(R.id.btnGoBack);
+
 
         btnJsonObjReq.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 makeJsonObjReq();
+            }
+        });
+
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(JsonObjReqActivity.this, MainActivity.class));
             }
         });
     }
