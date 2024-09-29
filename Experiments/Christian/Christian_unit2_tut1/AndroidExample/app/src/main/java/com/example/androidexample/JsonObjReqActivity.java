@@ -67,12 +67,16 @@ public class JsonObjReqActivity extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
+
                         Log.d("Volley Response", response.toString());
                         try {
-                            msgResponse.setText(response.getString("id"));
+                            int id = response.getInt("id");
+                            msgResponse.setText(Integer.toString(id));
+
                         } catch (JSONException e) {
                             throw new RuntimeException(e);
                         }
+
                     }
                 },
                 new Response.ErrorListener() {
