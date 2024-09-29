@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.content.Intent;
 
+
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -68,7 +69,7 @@ public class JsonObjReqActivity extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         try {
-                            msgResponse.setText(response.getString("username"));
+                            msgResponse.setText(response.getString("id"));
                         } catch (JSONException e) {
                             throw new RuntimeException(e);
                         }
