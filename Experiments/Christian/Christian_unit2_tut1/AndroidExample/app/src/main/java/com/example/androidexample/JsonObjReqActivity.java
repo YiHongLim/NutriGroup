@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -20,13 +21,15 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class JsonObjReqActivity extends AppCompatActivity {
 
     private Button btnJsonObjReq;
-    private TextView msgResponse;
+    private TextView msgResponse, intResponse, stringResponse, jsonResponse;
     private Button btnBack;
 
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
@@ -38,7 +41,11 @@ public class JsonObjReqActivity extends AppCompatActivity {
 
         btnJsonObjReq = findViewById(R.id.btnJsonObj);
         msgResponse = findViewById(R.id.msgResponse);
+        intResponse = findViewById(R.id.intResponse);
+        stringResponse = findViewById(R.id.stringResponse);
+        jsonResponse = findViewById(R.id.jsonResponse);
         btnBack = findViewById(R.id.btnGoBack);
+
 
 
         btnJsonObjReq.setOnClickListener(new View.OnClickListener() {
@@ -65,17 +72,41 @@ public class JsonObjReqActivity extends AppCompatActivity {
                 URL_JSON_OBJECT,
                 null, // Pass null as the request body since it's a GET request
                 new Response.Listener<JSONObject>() {
+                    @SuppressLint("SetTextI18n")
                     @Override
                     public void onResponse(JSONObject response) {
-
+                        // How to get from a nested JSON
                         Log.d("Volley Response", response.toString());
                         try {
-                            int id = response.getInt("id");
-                            msgResponse.setText(Integer.toString(id));
+                            JSONObject address = response.getJSONObject("address");
+                            String street = address.getString("street");
+                            String suite = address.getString("suite");
 
+                            msgResponse.setText("Street: " + street + "\nSuite: " + suite);
                         } catch (JSONException e) {
                             throw new RuntimeException(e);
                         }
+
+                        // How to get an int from JSON
+
+                        try {
+                            int id = response.getInt("id");
+
+                            intResponse.setText(Integer.toString(id));
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+
+                        // How to get a string from JSON
+                        try {
+                            stringResponse.setText(response.getString("username"));
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+
+                        // How to get whole JSON object
+                        jsonResponse.setText(response.toString());
+
 
                     }
                 },
