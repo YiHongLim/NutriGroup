@@ -34,7 +34,7 @@ public class StringReqActivity extends AppCompatActivity {
      * This will be testing the POSTMAN mock server.
      */
     private static final String URL_STRING_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
-
+    private static final String URL_STRING_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info";
     /** Uncomment to use: if sending a [GET] StringRequest */
     /** Use public API on the Internet */
     // private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
@@ -83,8 +83,9 @@ public class StringReqActivity extends AppCompatActivity {
                 try{
                     // fields should match the attributes of the User Object at:
                     // https://git.las.iastate.edu/cs309/tutorials/-/blob/springboot_unit2_1_onetoone/springboot_example/src/main/java/onetoone/Users/User.java
+
                     JSONObject jsonBody = new JSONObject();
-                    jsonBody.put("name", "MY NAME");
+                    jsonBody.put("name", "Christian Ordaz");
                     jsonBody.put("emailId", 1);
                     jsonBody.put("ifActive", true);
                     makeStringReqWithBody(jsonBody);
@@ -154,7 +155,7 @@ public class StringReqActivity extends AppCompatActivity {
 
         StringRequest stringRequest = new StringRequest(
                 Request.Method.POST,
-                URL_STRING_REQ,
+                URL_STRING_POST,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
