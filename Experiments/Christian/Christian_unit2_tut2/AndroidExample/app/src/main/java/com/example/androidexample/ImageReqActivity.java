@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.util.Log;
@@ -16,7 +17,7 @@ import com.android.volley.toolbox.ImageRequest;
 
 public class ImageReqActivity extends AppCompatActivity {
 
-    private Button btnImageReq;
+    private Button btnImageReq, goBack;
     private ImageView imageView;
 
     public static final String URL_IMAGE = "http://sharding.org/outgoing/temp/testimg3.jpg";
@@ -28,6 +29,14 @@ public class ImageReqActivity extends AppCompatActivity {
 
         btnImageReq = (Button) findViewById(R.id.btnImageReq);
         imageView = (ImageView) findViewById(R.id.imgView);
+        goBack = (Button) findViewById(R.id.goBack);
+
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(ImageReqActivity.this, MainActivity.class));
+            }
+        });
 
         btnImageReq.setOnClickListener(new View.OnClickListener() {
             @Override
