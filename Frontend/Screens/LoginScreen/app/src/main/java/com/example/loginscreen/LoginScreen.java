@@ -18,6 +18,7 @@ import com.android.volley.VolleyLog;
 import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -47,12 +48,12 @@ public class LoginScreen extends AppCompatActivity {
     EditText username, password;
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
-    TextView user, pass;
+    TextView user, pass, user1, pass1;
 
     /**
      * Use the mock server on postman 1st, then use the SQL DB when it works
      */
-    public static final String URL_GET_REQ = "";
+    public static final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
 
 
     @Override
@@ -68,6 +69,8 @@ public class LoginScreen extends AppCompatActivity {
         // uncomment to test tracking user and pass
         user = (TextView) findViewById(R.id.user);
         pass = (TextView) findViewById(R.id.pass);
+        user1 = (TextView) findViewById(R.id.user1);
+        pass1 = (TextView) findViewById(R.id.pass1);
 
 
         // When the user first clicks the username EditText field, it clears
@@ -95,40 +98,24 @@ public class LoginScreen extends AppCompatActivity {
                     Toast.makeText(getApplicationContext(), "Please enter a password", Toast.LENGTH_LONG).show();
                 }
                 // uncomment to test
+                /*
                 else {
                     user.setText(enteredUser);
                     pass.setText(enteredPass);
 
                 }
+                */
 
-                /* uncomment to function
+                //uncomment to function
                 else {
 
+
                      makeJsonObjReq();
-                    // set entered to text fields
-
-
-
-
-                    if( (reqPassword != null) || (reqUsername != null) ) {
-
-                        if( (enteredPass.equals(reqPassword)) && (Objects.equals(enteredUser, reqUsername)) ) {
-                            Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
-                        } else {
-                            Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
-                        }
-
-
-                    }
-                } */
+                }
 
 
             }
         });
-
-
-
-
     }
 
 
@@ -146,6 +133,17 @@ public class LoginScreen extends AppCompatActivity {
                             reqUsername = response.getString("username");
                             reqPassword = response.getString("password");
 
+                            /**
+                             * uncomment to test response text
+                            user1.setText(reqUsername);
+                            pass1.setText(reqPassword);
+                            */
+                            if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
+                                Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
+                            } else {
+                                Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
+                            }
+
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
@@ -155,6 +153,8 @@ public class LoginScreen extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error", error.toString());
+                        Toast.makeText(getApplicationContext(), "Make Request Failed", Toast.LENGTH_LONG).show();
+
                     }
                 }
         ) {
@@ -174,6 +174,8 @@ public class LoginScreen extends AppCompatActivity {
                 return params;
             }
         };
+
+        Volley.newRequestQueue(this).add(jsonObjReq);
 
 
     };
