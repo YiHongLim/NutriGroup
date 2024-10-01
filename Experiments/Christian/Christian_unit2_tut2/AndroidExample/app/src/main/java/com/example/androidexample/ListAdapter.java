@@ -29,12 +29,14 @@ public class ListAdapter extends ArrayAdapter<ListItemObjectNew> {
         }
 
         // Lookup view for data population
+        // Sets the views based on the the list view by id in the XML file.
         TextView itemName = convertView.findViewById(R.id.itemName);
         TextView itemEmail = convertView.findViewById(R.id.itemEmail);
         TextView id = convertView.findViewById(R.id.num);
 
         // Populate the data into the template view using the data object
         assert item != null;
+        // Sets the fields
         itemName.setText(item.getName());
         itemEmail.setText(item.getEmail());
         id.setText(item.getId());

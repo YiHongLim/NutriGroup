@@ -10,7 +10,7 @@ public class ListItemObjectNew {
         this.id = id;
     }
 
-    // create get methods
+    // create get methods for each field required
 
     public String getName() { return name; }
 
