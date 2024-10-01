@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -25,7 +26,7 @@ import java.util.Map;
 
 public class JsonArrReqActivity extends AppCompatActivity {
 
-    private Button btnJsonArrReq;
+    private Button btnJsonArrReq, goBack;
     private ListAdapter adapter;
     private ListView listView;
 
@@ -38,10 +39,20 @@ public class JsonArrReqActivity extends AppCompatActivity {
 
         btnJsonArrReq = findViewById(R.id.btnJsonArr);
         listView = findViewById(R.id.listView);
+        goBack = (Button) findViewById(R.id.goBack);
+
 
         // Initialize the adapter with an empty list (data will be added later)
         adapter = new ListAdapter(this, new ArrayList<>());
         listView.setAdapter(adapter);
+
+
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(JsonArrReqActivity.this, MainActivity.class));
+            }
+        });
 
         btnJsonArrReq.setOnClickListener(new View.OnClickListener() {
             @Override

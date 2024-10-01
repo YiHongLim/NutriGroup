@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -23,7 +24,7 @@ import java.util.Map;
 
 public class JsonObjReqActivity extends AppCompatActivity {
 
-    private Button btnJsonObjReq;
+    private Button btnJsonObjReq, goBack;
     private TextView tvName, tvEmail, tvPhone;
 
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
@@ -37,6 +38,7 @@ public class JsonObjReqActivity extends AppCompatActivity {
         tvName = findViewById(R.id.nameTv);
         tvEmail = findViewById(R.id.emailTv);
         tvPhone = findViewById(R.id.phoneTv);
+        goBack = findViewById(R.id.goBack);
 
         btnJsonObjReq.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -44,6 +46,14 @@ public class JsonObjReqActivity extends AppCompatActivity {
                 makeJsonObjReq();
             }
         });
+
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(JsonObjReqActivity.this, MainActivity.class));
+            }
+        });
+
     }
 
     /**
