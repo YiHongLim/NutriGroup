@@ -76,7 +76,7 @@ public class JsonArrReqActivity extends AppCompatActivity {
                         Log.d("Volley Response", response.toString());
 
                         // Parse the JSON array and add data to the adapter
-                        for (int i = 0; i < response.length(); i++) {
+                        for (int i = 0; i < 5; i++) {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 String name = jsonObject.getString("name");
