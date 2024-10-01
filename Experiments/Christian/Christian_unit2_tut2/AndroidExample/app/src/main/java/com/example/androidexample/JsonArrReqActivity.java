@@ -81,9 +81,11 @@ public class JsonArrReqActivity extends AppCompatActivity {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 String name = jsonObject.getString("name");
                                 String email = jsonObject.getString("email");
+                                int num = jsonObject.getInt("id");
+                                String id = Integer.toString(num);
 
-                                // Create a ListItemObject and add it to the adapter
-                                ListItemObject item = new ListItemObject(name, email);
+                                // Create a ListItemObjectNew and add it to the adapter
+                                ListItemObjectNew item = new ListItemObjectNew(name, email, id);
                                 adapter.add(item);
 
                             } catch (JSONException e) {

@@ -3,8 +3,8 @@ package com.example.androidexample;
 public class ListItemObjectNew {
     private String name;
     private String email;
-    private int id;
-    public ListItemObjectNew(String name, String email, int id) {
+    private String id;
+    public ListItemObjectNew(String name, String email, String id) {
         this.name = name;
         this.email = email;
         this.id = id;
@@ -12,9 +12,9 @@ public class ListItemObjectNew {
 
     // create get methods
 
-    public String getName(String name) { return name; }
+    public String getName() { return name; }
 
-    public String getEmail(String email) { return email; }
+    public String getEmail() { return email; }
 
-    public int getId(int id) { return id; }
+    public String getId() { return id; }
 }

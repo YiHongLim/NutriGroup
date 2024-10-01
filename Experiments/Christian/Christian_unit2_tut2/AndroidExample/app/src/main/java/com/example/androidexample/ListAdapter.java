@@ -7,18 +7,21 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+
 import java.util.List;
 
-public class ListAdapter extends ArrayAdapter<ListItemObject> {
+public class ListAdapter extends ArrayAdapter<ListItemObjectNew> {
 
-    public ListAdapter(Context context, List<ListItemObject> items) {
+    public ListAdapter(Context context, List<ListItemObjectNew> items) {
         super(context, 0, items);
     }
 
     @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         // Get the data item for this position
-        ListItemObject item = getItem(position);
+        ListItemObjectNew item = getItem(position);
 
         // Check if an existing view is being reused, otherwise inflate the view
         if (convertView == null) {
@@ -28,10 +31,13 @@ public class ListAdapter extends ArrayAdapter<ListItemObject> {
         // Lookup view for data population
         TextView itemName = convertView.findViewById(R.id.itemName);
         TextView itemEmail = convertView.findViewById(R.id.itemEmail);
+        TextView id = convertView.findViewById(R.id.num);
 
         // Populate the data into the template view using the data object
+        assert item != null;
         itemName.setText(item.getName());
         itemEmail.setText(item.getEmail());
+        id.setText(item.getId());
 
         // Return the completed view to render on screen
         return convertView;
