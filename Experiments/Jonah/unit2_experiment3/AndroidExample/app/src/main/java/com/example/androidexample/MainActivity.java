@@ -105,23 +105,23 @@ public class MainActivity extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        tvResponse.setText("That didn't work!" + error.toString());
+                        tvResponse.setText("That did not work" + error.toString());
                     }
                 }){
 
                 @Override
                 public Map<String, String> getHeaders() throws AuthFailureError {
                     HashMap<String, String> headers = new HashMap<String, String>();
-    //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-    //                headers.put("Content-Type", "application/json");
+                    headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                   headers.put("Content-Type", "application/json");
                     return headers;
                 }
 
                 @Override
                 protected Map<String, String> getParams() {
                     Map<String, String> params = new HashMap<String, String>();
-    //                params.put("param1", "value1");
-    //                params.put("param2", "value2");
+                  params.put("param1", "value1");
+                   params.put("param2", "value2");
                     return params;
                 }
         };
