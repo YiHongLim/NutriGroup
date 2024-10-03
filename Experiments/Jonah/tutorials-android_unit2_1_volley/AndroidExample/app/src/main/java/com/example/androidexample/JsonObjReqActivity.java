@@ -25,7 +25,7 @@ public class JsonObjReqActivity extends AppCompatActivity {
     private Button btnJsonObjReq;
     private TextView msgResponse;
 
-    private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/posts/1";
+    private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/posts/2";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
