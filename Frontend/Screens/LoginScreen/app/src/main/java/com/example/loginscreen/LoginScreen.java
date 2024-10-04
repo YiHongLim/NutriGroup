@@ -52,6 +52,8 @@ public class LoginScreen extends AppCompatActivity {
 
     /**
      * Use the mock server on postman 1st, then use the SQL DB when it works
+     * POSTMAN IS WORKING
+     *     USE SQL ENDPOINT ONCE READY
      */
     public static final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
 
@@ -102,22 +104,15 @@ public class LoginScreen extends AppCompatActivity {
                 else {
                     user.setText(enteredUser);
                     pass.setText(enteredPass);
-
                 }
                 */
-
                 //uncomment to function
                 else {
-
-
                      makeJsonObjReq();
                 }
-
-
             }
         });
     }
-
 
     // Set on click listener for login button, create GET methods.
     private void makeJsonObjReq () {
@@ -132,7 +127,6 @@ public class LoginScreen extends AppCompatActivity {
                         try {
                             reqUsername = response.getString("username");
                             reqPassword = response.getString("password");
-
                             /**
                              * uncomment to test response text
                             user1.setText(reqUsername);
@@ -175,6 +169,7 @@ public class LoginScreen extends AppCompatActivity {
             }
         };
 
+        // Need to remember to add this every time
         Volley.newRequestQueue(this).add(jsonObjReq);
 
 
