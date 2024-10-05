@@ -81,8 +81,6 @@ public class EditUserInfo extends AppCompatActivity {
         confirm = findViewById(R.id.confirm_button);
     }
 
-    private void setEdit() {
 
-    }
 
 }
