@@ -13,6 +13,7 @@ import android.os.Bundle;
 import com.android.volley.AuthFailureError;
 import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
+import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
@@ -54,6 +55,7 @@ public class EditUserInfo extends AppCompatActivity {
     Button confirm;
 
     public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
+    public static final String URL_POST_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,9 +66,49 @@ public class EditUserInfo extends AppCompatActivity {
 
         makeJsonObjReq();
 
+
+
+
+
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                // JSON Obj for post
+                JSONObject postData = new JSONObject();
+                try {
+                    postData.put("username", editUsername.getText().toString());
+                    postData.put("password", editUsername.getText().toString());
+                    postData.put("full_name", editUsername.getText().toString());
+                    postData.put("description", editUsername.getText().toString());
+                    postData.put("email", editUsername.getText().toString());
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+
+                JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                        Request.Method.POST,
+                        URL_POST_REQ,
+                        postData,
+                        new Response.Listener<JSONObject>() {
+                            @Override
+                            public void onResponse(JSONObject response) {
+                                Log.d("VolleyResponse: ", response.toString());
+
+                            }
+                        },
+
+                        new Response.ErrorListener() {
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                Log.e("Volley Error:", error.toString());
+
+                            }
+                        }
+                );
+
+
+
+
                 startActivity(new Intent(EditUserInfo.this, UserInfo.class));
             }
         });
@@ -135,6 +177,8 @@ public class EditUserInfo extends AppCompatActivity {
 
 
     };
+
+
 
     protected void initialize() {
         bannerImg = findViewById(R.id.banner_image);
