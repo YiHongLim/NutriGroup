@@ -23,14 +23,24 @@
         android:background="@drawable/circle_shape"
         android:elevation="8dp"
         android:layout_below="@id/banner_image"
-    />
+        />
 
-    <EditText
-        android:id="@+id/username_edit"
-        android:layout_width="100dp"
-        android:layout_height="50dp"
+    <!-- Username Label -->
+    <TextView
+        android:id="@+id/username_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Username:"
         android:layout_below="@id/profile_picture"
         android:layout_marginTop="16dp"
+        android:layout_alignStart="@id/username_edit" />
+
+    <!-- Username EditText -->
+    <EditText
+        android:id="@+id/username_edit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/username_label"
         android:padding="10dp"
         android:background="@android:drawable/edit_text"
         android:textAlignment="center"
@@ -38,86 +48,107 @@
         android:hint="Username"
         />
 
+    <!-- Email Label -->
+    <TextView
+        android:id="@+id/email_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Email:"
+        android:layout_below="@id/username_edit"
+        android:layout_marginTop="16dp"
+        android:layout_alignStart="@id/email_edit" />
 
+    <!-- Email EditText -->
     <EditText
         android:id="@+id/email_edit"
-        android:layout_width="100dp"
-        android:layout_height="50dp"
-        android:layout_below="@id/profile_picture"
-        android:layout_marginTop="221dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/email_label"
         android:background="@android:drawable/edit_text"
         android:hint="Email"
         android:inputType="text"
         android:padding="10dp"
         android:textAlignment="center" />
 
+    <!-- Password Label -->
+    <TextView
+        android:id="@+id/password_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Password:"
+        android:layout_below="@id/email_edit"
+        android:layout_marginTop="16dp"
+        android:layout_alignStart="@id/password_edit" />
+
+    <!-- Password EditText -->
     <EditText
         android:id="@+id/password_edit"
-        android:layout_width="100dp"
-        android:layout_height="50dp"
-        android:layout_below="@id/profile_picture"
-        android:layout_marginTop="283dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/password_label"
         android:background="@android:drawable/edit_text"
         android:hint="Password"
         android:inputType="text"
         android:padding="10dp"
         android:textAlignment="center" />
 
+    <!-- Full Name Label -->
+    <TextView
+        android:id="@+id/name_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Full Name:"
+        android:layout_below="@id/password_edit"
+        android:layout_marginTop="16dp"
+        android:layout_alignStart="@id/name_edit" />
+
+    <!-- Full Name EditText -->
     <EditText
         android:id="@+id/name_edit"
-        android:layout_width="100dp"
-        android:layout_height="50dp"
-        android:hint="Full Name"
-        android:layout_below="@id/username_edit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/name_label"
         android:layout_marginTop="8dp"
         android:padding="10dp"
         android:background="@android:drawable/edit_text"
         android:inputType="textPersonName"
-        android:textAlignment="center" />
+        android:textAlignment="center"
+        android:hint="Full Name" />
 
+    <!-- Description Label -->
+    <TextView
+        android:id="@+id/description_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Description:"
+        android:layout_below="@id/name_edit"
+        android:layout_marginTop="16dp"
+        android:layout_alignStart="@id/description_edit" />
+
+    <!-- Description EditText -->
     <EditText
         android:id="@+id/description_edit"
-        android:layout_width="300dp"
-        android:layout_height="110dp"
-        android:hint="Description"
-        android:layout_toRightOf="@id/name_edit"
-        android:layout_below="@+id/profile_picture"
-        android:layout_marginTop="15dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/description_label"
+        android:layout_marginTop="8dp"
         android:padding="10dp"
         android:background="@android:drawable/edit_text"
         android:inputType="textMultiLine"
         android:minLines="3"
+        android:hint="Description" />
 
-        />
-
-    <TextView android:id="@+id/settings"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Settings:"
-        android:layout_below="@+id/name_edit"
-        android:textSize="30dp"
-
-        />
-
-    <TextView android:id="@+id/privacy"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:text="Profile Privacy: "
-        android:layout_below="@+id/settings"
-        android:textSize="20dp"
-
-        />
-
+    <!-- Confirm Button -->
     <Button
         android:id="@+id/confirm_button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/description_edit"
         android:layout_gravity="center"
-        android:layout_marginTop="398dp"
+        android:layout_marginTop="50dp"
         android:backgroundTint="@color/design_default_color_primary"
         android:text="Confirm Changes"
         android:textColor="@android:color/white" />
+
 </RelativeLayout>
 

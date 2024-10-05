@@ -53,6 +53,8 @@ public class EditUserInfo extends AppCompatActivity {
     TextView username, fullName, description, email, password;
     Button confirm;
 
+    public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -60,6 +62,14 @@ public class EditUserInfo extends AppCompatActivity {
         // initialize helper for better organization due to number of elements
         initialize();
 
+        makeJsonObjReq();
+
+        confirm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(EditUserInfo.this, UserInfo.class));
+            }
+        });
 
 
 
@@ -70,6 +80,61 @@ public class EditUserInfo extends AppCompatActivity {
 
 
     }
+
+    // Get Method
+    private void makeJsonObjReq () {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                URL_GET_REQ,
+                null, // Pass null as the request body since it's a GET request
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            editUsername.setText(response.getString("username"));
+                            editDisc.setText(response.getString("description"));
+                            editEmail.setText(response.getString("email"));
+                            editFull.setText(response.getString("full_name"));
+                            editPassword.setText(response.getString("password"));
+
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                        Toast.makeText(getApplicationContext(), "Make Request Failed", Toast.LENGTH_LONG).show();
+
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Need to remember to add this every time
+        Volley.newRequestQueue(this).add(jsonObjReq);
+
+
+    };
 
     protected void initialize() {
         bannerImg = findViewById(R.id.banner_image);
