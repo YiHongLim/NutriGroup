@@ -109,6 +109,7 @@ public class LoginScreen extends AppCompatActivity {
                 //uncomment to function
                 else {
                      makeJsonObjReq();
+                     startActivity(new Intent(LoginScreen.this, EditUserInfo.class));
                 }
             }
         });
@@ -134,6 +135,7 @@ public class LoginScreen extends AppCompatActivity {
                             */
                             if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
+
                             } else {
                                 Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
                             }

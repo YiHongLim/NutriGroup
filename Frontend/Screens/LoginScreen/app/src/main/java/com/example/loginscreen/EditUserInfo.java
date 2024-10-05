@@ -23,6 +23,7 @@ import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.w3c.dom.Text;
 
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
@@ -46,31 +47,41 @@ import android.view.MenuItem;
 
 public class EditUserInfo extends AppCompatActivity {
 
-    ImageView bannerImg;
-    Switch privacySwitch;
+    ImageView bannerImg, profileImg;
+
+    EditText editUsername, editFull, editDisc, editEmail, editPassword;
+    TextView username, fullName, description, email, password;
+    Button confirm;
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.edit_user_info);
+        // initialize helper for better organization due to number of elements
+        initialize();
+
+
+
+
+
+
+
+
+
+
+    }
+
+    protected void initialize() {
         bannerImg = findViewById(R.id.banner_image);
-        privacySwitch = findViewById(R.id.privacy_switch);
+        editUsername = findViewById(R.id.username_edit);
+        editDisc = findViewById(R.id.description_edit);
+        editEmail = findViewById(R.id.email_edit);
+        editPassword = findViewById(R.id.password_edit);
+        editFull = findViewById(R.id.name_edit);
+        confirm = findViewById(R.id.confirm_button);
+    }
 
-        // To change privacy
-        privacySwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if(isChecked) {
-
-            } else {
-
-            }
-        });
-
-
-
-
-
-
-
+    private void setEdit() {
 
     }
 
