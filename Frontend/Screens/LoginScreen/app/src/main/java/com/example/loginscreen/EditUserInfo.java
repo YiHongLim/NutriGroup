@@ -55,7 +55,8 @@ public class EditUserInfo extends AppCompatActivity {
     Button confirm;
 
     public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
-    public static final String URL_POST_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
+
+    public static final String URL_PUT_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=1";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,7 +65,10 @@ public class EditUserInfo extends AppCompatActivity {
         // initialize helper for better organization due to number of elements
         initialize();
 
+
+
         makeJsonObjReq();
+
 
 
 
@@ -74,40 +78,9 @@ public class EditUserInfo extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 // JSON Obj for post
-                JSONObject postData = new JSONObject();
-                try {
-                    postData.put("username", editUsername.getText().toString());
-                    postData.put("password", editUsername.getText().toString());
-                    postData.put("full_name", editUsername.getText().toString());
-                    postData.put("description", editUsername.getText().toString());
-                    postData.put("email", editUsername.getText().toString());
-                } catch (JSONException e) {
-                    throw new RuntimeException(e);
-                }
-
-                JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                        Request.Method.POST,
-                        URL_POST_REQ,
-                        postData,
-                        new Response.Listener<JSONObject>() {
-                            @Override
-                            public void onResponse(JSONObject response) {
-                                Log.d("VolleyResponse: ", response.toString());
-
-                            }
-                        },
-
-                        new Response.ErrorListener() {
-                            @Override
-                            public void onErrorResponse(VolleyError error) {
-                                Log.e("Volley Error:", error.toString());
-
-                            }
-                        }
-                );
 
 
-
+                makeJsonObjPut();
 
                 startActivity(new Intent(EditUserInfo.this, UserInfo.class));
             }
@@ -121,6 +94,62 @@ public class EditUserInfo extends AppCompatActivity {
 
 
 
+    }
+
+    private void makeJsonObjPut () {
+
+        JSONObject putData = new JSONObject();
+        try {
+            putData.put("username", editUsername.getText().toString());
+            putData.put("email", editEmail.getText().toString());
+            putData.put("password", editPassword.getText().toString());
+            putData.put("full_name", editFull.getText().toString());
+            putData.put("description", editDisc.getText().toString());
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+
+
+                Request.Method.PUT,
+                URL_PUT_REQ,
+                putData,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the response
+                        Log.d("VolleyResponse", response.toString());
+                        Toast.makeText(getApplicationContext(), "Response: " + response.toString(), Toast.LENGTH_LONG).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle the error
+                        Log.e("VolleyError", error.toString());
+                        Toast.makeText(getApplicationContext(), "Error: " + error.toString(), Toast.LENGTH_LONG).show();
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+        Volley.newRequestQueue(this).add(jsonObjectRequest);
     }
 
     // Get Method
