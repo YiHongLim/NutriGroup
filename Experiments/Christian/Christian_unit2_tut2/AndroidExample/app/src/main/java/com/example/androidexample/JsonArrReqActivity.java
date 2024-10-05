@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -25,7 +26,7 @@ import java.util.Map;
 
 public class JsonArrReqActivity extends AppCompatActivity {
 
-    private Button btnJsonArrReq;
+    private Button btnJsonArrReq, goBack;
     private ListAdapter adapter;
     private ListView listView;
 
@@ -38,10 +39,20 @@ public class JsonArrReqActivity extends AppCompatActivity {
 
         btnJsonArrReq = findViewById(R.id.btnJsonArr);
         listView = findViewById(R.id.listView);
+        goBack = (Button) findViewById(R.id.goBack);
+
 
         // Initialize the adapter with an empty list (data will be added later)
         adapter = new ListAdapter(this, new ArrayList<>());
         listView.setAdapter(adapter);
+
+
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(JsonArrReqActivity.this, MainActivity.class));
+            }
+        });
 
         btnJsonArrReq.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -65,14 +76,16 @@ public class JsonArrReqActivity extends AppCompatActivity {
                         Log.d("Volley Response", response.toString());
 
                         // Parse the JSON array and add data to the adapter
-                        for (int i = 0; i < response.length(); i++) {
+                        for (int i = 0; i < 5; i++) {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 String name = jsonObject.getString("name");
                                 String email = jsonObject.getString("email");
+                                int num = jsonObject.getInt("id");
+                                String id = Integer.toString(num);
 
-                                // Create a ListItemObject and add it to the adapter
-                                ListItemObject item = new ListItemObject(name, email);
+                                // Create a ListItemObjectNew and add it to the adapter
+                                ListItemObjectNew item = new ListItemObjectNew(name, email, id);
                                 adapter.add(item);
 
                             } catch (JSONException e) {

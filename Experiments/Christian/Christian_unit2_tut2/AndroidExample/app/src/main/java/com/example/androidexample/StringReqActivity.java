@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -27,12 +28,16 @@ import java.util.Map;
 public class StringReqActivity extends AppCompatActivity {
 
     private Button btnStringReq;
-    private Button btnStringReqWithBody;
+    private Button btnStringReqWithBody, goBack;
     private TextView msgResponse;
-
+    /**
+     * This will be testing the POSTMAN mock server.
+     */
+    private static final String URL_STRING_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
+    private static final String URL_STRING_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info";
     /** Uncomment to use: if sending a [GET] StringRequest */
     /** Use public API on the Internet */
-//    private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
+    // private static final String URL_STRING_REQ = "https://jsonplaceholder.typicode.com/users/1";
 
     /** Uncomment to use: if sending a [GET] StringRequest */
     /** Use API created with POSTMAN-mockserver */
@@ -45,7 +50,7 @@ public class StringReqActivity extends AppCompatActivity {
 
     /** Uncomment to use: if sending a [POST] StringRequest */
     /** Use backend: https://git.las.iastate.edu/cs309/tutorials/-/tree/springboot_unit2_1_onetoone */
-    public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users";
+    // public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,11 +60,20 @@ public class StringReqActivity extends AppCompatActivity {
         btnStringReq = (Button) findViewById(R.id.btnStringReq);
         btnStringReqWithBody = (Button) findViewById(R.id.btnStringReqWithBody);
         msgResponse = (TextView) findViewById(R.id.msgResponse);
+        goBack = (Button) findViewById(R.id.goBack);
 
         btnStringReq.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 makeStringReq();
+            }
+        });
+
+        // Adding go back listener
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(StringReqActivity.this, MainActivity.class));
             }
         });
 
@@ -69,8 +83,9 @@ public class StringReqActivity extends AppCompatActivity {
                 try{
                     // fields should match the attributes of the User Object at:
                     // https://git.las.iastate.edu/cs309/tutorials/-/blob/springboot_unit2_1_onetoone/springboot_example/src/main/java/onetoone/Users/User.java
+
                     JSONObject jsonBody = new JSONObject();
-                    jsonBody.put("name", "MY NAME");
+                    jsonBody.put("name", "Christian Ordaz");
                     jsonBody.put("emailId", 1);
                     jsonBody.put("ifActive", true);
                     makeStringReqWithBody(jsonBody);
@@ -140,7 +155,7 @@ public class StringReqActivity extends AppCompatActivity {
 
         StringRequest stringRequest = new StringRequest(
                 Request.Method.POST,
-                URL_STRING_REQ,
+                URL_STRING_POST,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
