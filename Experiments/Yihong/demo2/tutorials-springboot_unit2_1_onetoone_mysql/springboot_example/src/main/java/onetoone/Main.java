@@ -49,6 +49,8 @@ class Main {
             userRepository.save(user2);
             userRepository.save(user3);
 
+            System.out.println("Preloaded data into db");
+
         };
     }
 
