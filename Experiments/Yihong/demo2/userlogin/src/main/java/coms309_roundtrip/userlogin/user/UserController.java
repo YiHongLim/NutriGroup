@@ -3,6 +3,7 @@ package coms309_roundtrip.userlogin.user;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,6 +15,9 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     // List all users
     @GetMapping("/users")
     public ResponseEntity<List<User>> listAllUsers() {
@@ -21,11 +25,12 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    // Register a new user
+    // Register a new user with encoded password
     @PostMapping("/register")
     public ResponseEntity<User> registerUser(@RequestParam String username, @RequestParam String password, @RequestParam String email) {
-        // Create a new user and save it
-        User newUser = new User(username, password, email);
+        // Encode the password before saving
+        String encodedPassword = passwordEncoder.encode(password);
+        User newUser = new User(username, encodedPassword, email);
         User savedUser = userRepository.save(newUser);
         return ResponseEntity.ok(savedUser);
     }
@@ -36,7 +41,7 @@ public class UserController {
         Optional<User> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             // Check if the password matches
-            if (user.get().getPassword().equals(password)) {
+            if (passwordEncoder.matches(password, user.get().getPassword())) {
                 return ResponseEntity.ok("Login successful");
             } else {
                 return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
