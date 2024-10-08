@@ -76,6 +76,16 @@
         android:layout_gravity = "center"
         android:text="Sign Up" />
 
+    <Button android:id="@+id/deleteButton"
+        android:layout_width="200dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="20dp"
+        android:layout_gravity="center"
+        android:text="Delete Account"
+        android:backgroundTint="#FF7F7F"
+
+        />
     <TextView android:id="@+id/user"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

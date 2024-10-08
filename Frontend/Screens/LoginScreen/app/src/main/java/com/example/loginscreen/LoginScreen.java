@@ -46,6 +46,7 @@ public class LoginScreen extends AppCompatActivity {
 
     Button login;
     Button signUp;
+    Button delete;
     EditText username, password;
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
@@ -69,6 +70,7 @@ public class LoginScreen extends AppCompatActivity {
         password = (EditText) findViewById(R.id.password);
         login = (Button) findViewById(R.id.loginButton);
         signUp = (Button) findViewById(R.id.registerButton);
+        delete = (Button) findViewById(R.id.deleteButton);
 
         // uncomment to test tracking user and pass
         user = (TextView) findViewById(R.id.user);
@@ -98,6 +100,15 @@ public class LoginScreen extends AppCompatActivity {
 
         });
 
+        //When the user clicks on the Delete User button, it will send them to the delete user page.
+        delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View V) {
+                Intent intent = new Intent(LoginScreen.this, DeleteUser.class);
+                startActivity(intent);
+            }
+
+        });
         // Make json obj req when clicked
         login.setOnClickListener(new View.OnClickListener() {
 
