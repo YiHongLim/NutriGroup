@@ -45,6 +45,7 @@ import android.view.MenuItem;
 public class LoginScreen extends AppCompatActivity {
 
     Button login;
+    Button signUp;
     EditText username, password;
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
@@ -67,6 +68,7 @@ public class LoginScreen extends AppCompatActivity {
         username = (EditText) findViewById(R.id.username);
         password = (EditText) findViewById(R.id.password);
         login = (Button) findViewById(R.id.loginButton);
+        signUp = (Button) findViewById(R.id.registerButton);
 
         // uncomment to test tracking user and pass
         user = (TextView) findViewById(R.id.user);
@@ -84,6 +86,16 @@ public class LoginScreen extends AppCompatActivity {
                     userClicked = true;
                 }
             }
+        });
+
+        //When the user clicks on the register button, it will send them to the register page
+        signUp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View V) {
+                Intent intent = new Intent(LoginScreen.this, RegisterScreen.class);
+                startActivity(intent);
+            }
+
         });
 
         // Make json obj req when clicked
