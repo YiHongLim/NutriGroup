@@ -1,4 +1,4 @@
-package coms309_roundtrip;
+package coms309_roundtrip.userlogin;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

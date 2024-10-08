@@ -1,4 +1,4 @@
-package coms309_roundtrip.user;
+package coms309_roundtrip.userlogin.user;
 
 import jakarta.persistence.*;
 
