@@ -32,9 +32,40 @@ import android.widget.ImageView;
 
 public class RegisterScreen extends AppCompatActivity {
 
-    Button signup; //Initializes a signup button
-    Button return_to_login; //Initializes a button that returns to login
+    Button register, btlogin; //Initializes the buttons for the register page
+    TextView regtitle, fnametext, lnametext, usertext, passtext, emailtext; //Initializes the textviews for the page.
+    EditText fnameEdit, lnameedit, useredit, passedit, emailedit; //Initializes the edittext for the page.
 
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.register_screen); //Sets the screen to register screen
+
+        //Initializes the Buttons for the screen
+        btlogin = findViewById(R.id.backToLoginButton);
+        register = findViewById(R.id.signupButton);
+
+        //Initializes the Text for the textview
+        regtitle = findViewById(R.id.registrationTitle);
+        fnametext = findViewById(R.id.firstNameLabel);
+        lnametext = findViewById(R.id.lastNameLabel);
+        usertext = findViewById(R.id.usernameLabel);
+        passtext = findViewById(R.id.passwordLabel);
+        emailtext = findViewById(R.id.emailLabel);
+
+        //Initializes the Text for editText
+        fnameEdit = findViewById(R.id.firstNameInput);
+        lnameedit = findViewById(R.id.lastNameInput);
+        useredit = findViewById(R.id.usernameInput);
+        passedit = findViewById(R.id.passwordInput);
+        emailedit = findViewById(R.id.emailInput);
+
+
+
+
+
+
+    }
 
 
 }
