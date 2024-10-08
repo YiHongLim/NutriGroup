@@ -1,7 +1,7 @@
-package coms309_roundtrip.userlogin;
+package coms309_roundtrip;
 
-import coms309_roundtrip.userlogin.user.User;
-import coms309_roundtrip.userlogin.user.UserRepository;
+import coms309_roundtrip.user.User;
+import coms309_roundtrip.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;

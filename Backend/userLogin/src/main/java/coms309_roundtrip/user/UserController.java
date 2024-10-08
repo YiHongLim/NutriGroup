@@ -1,4 +1,4 @@
-package coms309_roundtrip.userlogin.user;
+package coms309_roundtrip.user;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
