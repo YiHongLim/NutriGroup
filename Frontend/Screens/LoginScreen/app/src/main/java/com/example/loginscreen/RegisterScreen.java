@@ -32,14 +32,14 @@ import android.widget.ImageView;
 
 public class RegisterScreen extends AppCompatActivity {
 
-    Boolean fnameClicked, lnameClicked, userClicked, passClicked, emailClicked = false; //sets the original value for if the user has clicked something or not
     Button register, btlogin; //Initializes the buttons for the register page
     TextView regtitle, fnametext, lnametext, usertext, passtext, emailtext; //Initializes the textviews for the page.
     EditText fnameEdit, lnameedit, useredit, passedit, emailedit; //Initializes the edittext for the page.
     String fname, lname, user, pass, email; //Initializes the string variables through the editText.
 
     //Initializes the postman server, doing this for now until the first table is complete
-    public static final String URL_POST_REQ = "https://d428f2d5-3e43-48a5-9379-1d37d64783d7.mock.pstmn.io";
+    //GIT WORKS, Just Need to work with Backend to Setup.
+    public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,59 +65,6 @@ public class RegisterScreen extends AppCompatActivity {
         passedit = findViewById(R.id.passwordInput);
         emailedit = findViewById(R.id.emailInput);
 
-        /*
-        Sets up focus changes for each field when the user inputs something.
-         */
-        fnameEdit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View view, boolean b) {
-                if (!fnameClicked) {
-                    fnameEdit.setText("");
-                    fnameClicked = true;
-                }
-            }
-        });
-
-        lnameedit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View view, boolean b) {
-                if (!lnameClicked) {
-                    lnameedit.setText("");
-                    lnameClicked = true;
-                }
-            }
-        });
-
-        useredit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View view, boolean b) {
-                if (!userClicked) {
-                    useredit.setText("");
-                    userClicked = true;
-                }
-            }
-        });
-
-        passedit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View view, boolean b) {
-                if (!passClicked) {
-                    passedit.setText("");
-                    passClicked = true;
-                }
-            }
-        });
-
-        emailedit.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View view, boolean b) {
-                if (!emailClicked) {
-                    emailedit.setText("");
-                    emailClicked = true;
-                }
-            }
-        });
-
         //When the user clicks the back to login menu, it brings them back to the login
         btlogin.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -131,6 +78,7 @@ public class RegisterScreen extends AppCompatActivity {
             @Override
             public void onClick(View V) {
                 //Converts all values to a string.
+
                 fname = fnameEdit.getText().toString();
                 lname = lnameedit.getText().toString();
                 user = useredit.getText().toString();
@@ -138,15 +86,15 @@ public class RegisterScreen extends AppCompatActivity {
                 email = emailedit.getText().toString();
 
                 //checks to make sure all values are in place, and that they are abiding to the rules.
-                if (fname.isEmpty() || !fnameClicked) {
+                if (fname.isEmpty()) {
                     Toast.makeText(getApplicationContext(), "Please enter a First Name", Toast.LENGTH_LONG).show();
-                } else if (lname.isEmpty() || !lnameClicked) {
+                } else if (lname.isEmpty()) {
                     Toast.makeText(getApplicationContext(), "Please enter a Last Name", Toast.LENGTH_LONG).show();
-                } else if (user.isEmpty() || !userClicked) {
+                } else if (user.isEmpty()) {
                     Toast.makeText(getApplicationContext(), "Please enter a Username", Toast.LENGTH_LONG).show();
-                } else if (pass.isEmpty() || !passClicked || pass.length() < 8) {
+                } else if (pass.isEmpty() || pass.length() < 8) {
                     Toast.makeText(getApplicationContext(), "Please enter a valid Password", Toast.LENGTH_LONG).show();
-                } else if (email.isEmpty() || !emailClicked || !email.contains("@")) {
+                } else if (email.isEmpty() || !email.contains("@")) {
                     Toast.makeText(getApplicationContext(), "Please enter a valid email", Toast.LENGTH_LONG).show();
                 } else {
                     postRequest();
@@ -157,17 +105,18 @@ public class RegisterScreen extends AppCompatActivity {
     }
 
     private void postRequest() {
-        //Converts the input into a JSONObject.
-        JSONObject postBody = null;
+        // Converts the input into a JSONObject.
+        JSONObject postBody = new JSONObject();
         try {
-            postBody = new JSONObject()
-                    .put("first name: ", fname)
-                    .put("last name: ", lname)
-                    .put("username: ", user)
-                    .put("password:", pass)
-                    .put("email address:", email);
-        } catch (Exception e) {
+            postBody.put("firstName", fname);
+            postBody.put("lastName", lname);
+            postBody.put("username", user);
+            postBody.put("password", pass);
+            postBody.put("emailaddress", email);
+        } catch (JSONException e) {
             e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
+            return;  // Exit method if an exception occurs
         }
 
         JsonObjectRequest request = new JsonObjectRequest(
@@ -183,24 +132,19 @@ public class RegisterScreen extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(getApplicationContext(), "Error Making your Account", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(), "Error Making your Account: " + error.getMessage(), Toast.LENGTH_LONG).show();
                     }
                 }
         ) {
             @Override
-            public Map<String, String> getHeaders () throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json");
                 return headers;
             }
-            @Override
-            protected Map<String, String> getParams () {
-                Map<String, String> params = new HashMap<String, String>();
-                return params;
-            }
-        } ;
+        };
 
-        //Adding request to the request queue (Always do this)
+        // Adding request to the request queue (Always do this)
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 }
-
