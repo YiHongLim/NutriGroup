@@ -100,15 +100,16 @@ public class LoginScreen extends AppCompatActivity {
 
         });
 
-        //When the user clicks on the Delete User button, it will send them to the delete user page.
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View V) {
                 Intent intent = new Intent(LoginScreen.this, DeleteUser.class);
                 startActivity(intent);
             }
-
         });
+
+
+
         // Make json obj req when clicked
         login.setOnClickListener(new View.OnClickListener() {
 
@@ -131,7 +132,7 @@ public class LoginScreen extends AppCompatActivity {
                 */
                 //uncomment to function
                 else {
-                     makeJsonObjReq();
+                    makeJsonObjReq();
 
                 }
             }
@@ -153,9 +154,9 @@ public class LoginScreen extends AppCompatActivity {
                             reqPassword = response.getString("password");
                             /**
                              * uncomment to test response text
-                            user1.setText(reqUsername);
-                            pass1.setText(reqPassword);
-                            */
+                             user1.setText(reqUsername);
+                             pass1.setText(reqPassword);
+                             */
                             if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
                                 startActivity(new Intent(LoginScreen.this, UserInfo.class));
