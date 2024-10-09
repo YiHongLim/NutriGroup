@@ -7,16 +7,32 @@
     android:layout_width="match_parent"
     android:orientation="vertical">
 
-    <TextView android:id="@+id/first_name"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
-        android:layout_marginBottom="10dp"
-        android:layout_marginLeft="10dp"
-        android:textSize="30sp"
-        android:textColor="@color/black"
-        android:text="Hello, {userFirstName}"
-        />
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/first_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_marginLeft="10dp"
+            android:textSize="30sp"
+            android:textColor="@color/black"
+            android:text="Hello, {userFirstName}"
+            />
+
+
+        <Button android:id="@+id/refresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="5dp"
+            android:text="Refresh"
+            android:textSize="13sp"
+            />
+    </LinearLayout>
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -43,14 +59,6 @@
             android:layout_toRightOf="@+id/cal"
             android:textColor="@color/black"
             android:text="0" />
-
-        <Button android:id="@+id/refresh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/cal_num"
-            android:layout_marginLeft="150dp"
-            android:text="Refresh"
-            />
 
     </RelativeLayout>
 
