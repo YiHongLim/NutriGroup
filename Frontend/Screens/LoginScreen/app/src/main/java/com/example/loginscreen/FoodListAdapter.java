@@ -35,7 +35,6 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject>{
 
         // Values that will change per food
         TextView name = convertView.findViewById(R.id.foodName);
-        TextView servings = convertView.findViewById(R.id.servingsValue);
         TextView calories = convertView.findViewById(R.id.foodCalsValue);
         TextView protein = convertView.findViewById(R.id.foodProteinValue);
         TextView carbs = convertView.findViewById(R.id.foodCarbsValue);
@@ -55,7 +54,6 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject>{
 
         // set text values to the values of the item (which is the food)
         name.setText(item.getName());
-        servings.setText(item.getServings());
         calories.setText(item.getCals());
         protein.setText(item.getProtein());
         carbs.setText(item.getCarbs());

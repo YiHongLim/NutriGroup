@@ -55,7 +55,7 @@ public class LoginScreen extends AppCompatActivity {
      * POSTMAN IS WORKING
      *     USE SQL ENDPOINT ONCE READY
      */
-    public static final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
+    public static final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//login?id=1";
 
 
     @Override
@@ -135,8 +135,8 @@ public class LoginScreen extends AppCompatActivity {
                             */
                             if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
-                                startActivity(new Intent(LoginScreen.this, UserInfo.class));
-
+                                //startActivity(new Intent(LoginScreen.this, UserInfo.class));
+                                startActivity(new Intent(LoginScreen.this, Dashboard.class));
                             } else {
                                 Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
                             }
