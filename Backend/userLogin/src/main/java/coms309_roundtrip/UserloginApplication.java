@@ -1,15 +1,17 @@
-package coms309_roundtrip.userlogin;
+package coms309_roundtrip;
 
-import coms309_roundtrip.userlogin.user.User;
-import coms309_roundtrip.userlogin.user.UserRepository;
+import coms309_roundtrip.ApplicationUsers.user.ApplicationUser;
+import coms309_roundtrip.ApplicationUsers.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
+@EntityScan(basePackages = {"coms309_rountrip.ApplicationUsers.user", "coms309_roundtrip.UserGroups"})
 public class UserloginApplication {
 
     public static void main(String[] args) {
@@ -24,20 +26,20 @@ public class UserloginApplication {
         return args -> {
             // Check if 'hong' already exists before inserting
             if (userRepository.findByUsername("hong").isEmpty()) {
-                User user1 = new User("hong", passwordEncoder.encode("hong123"), "hong@email.com");
-                userRepository.save(user1);
+                ApplicationUser applicationUser1 = new ApplicationUser("hong", passwordEncoder.encode("hong123"), "hong@email.com");
+                userRepository.save(applicationUser1);
             }
 
             // Check if 'jane_smith' already exists before inserting
             if (userRepository.findByUsername("jane_smith").isEmpty()) {
-                User user2 = new User("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com");
-                userRepository.save(user2);
+                ApplicationUser applicationUser2 = new ApplicationUser("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com");
+                userRepository.save(applicationUser2);
             }
 
             // Check if 'alice_jones' already exists before inserting
             if (userRepository.findByUsername("alice_jones").isEmpty()) {
-                User user3 = new User("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com");
-                userRepository.save(user3);
+                ApplicationUser applicationUser3 = new ApplicationUser("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com");
+                userRepository.save(applicationUser3);
             }
 
             System.out.println("Users have been preloaded into the database.");

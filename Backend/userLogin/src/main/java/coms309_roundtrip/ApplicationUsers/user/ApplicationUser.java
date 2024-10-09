@@ -1,10 +1,13 @@
-package coms309_roundtrip.userlogin.user;
+package coms309_roundtrip.ApplicationUsers.user;
 
+import coms309_roundtrip.UserGroups.UserGroup;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class ApplicationUser {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,10 +22,19 @@ public class User {
     @Column(nullable = false)
     private String email;
 
-    // Constructors
-    public User() {}
 
-    public User(String username, String password, String email) {
+    @ManyToMany
+    @JoinTable(
+            name = "user_group",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "group_id")
+    )
+    private List<UserGroup> userGroups;
+
+    // Constructors
+    public ApplicationUser() {}
+
+    public ApplicationUser(String username, String password, String email) {
         this.username = username;
         this.password = password;
         this.email = email;
@@ -60,4 +72,13 @@ public class User {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    public List<UserGroup> getGroups() {
+        return userGroups;
+    }
+
+    public void setGroups(List<UserGroup> userGroups) {
+        this.userGroups = userGroups;
+    }
+
 }
