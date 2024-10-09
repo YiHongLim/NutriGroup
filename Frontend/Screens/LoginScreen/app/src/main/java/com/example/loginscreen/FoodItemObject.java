@@ -6,15 +6,17 @@ public class FoodItemObject {
     private int protein;
     private int carbs;
     private int fat;
+    private int servings;
 
 
     // creates a new FoodItemObject, used in the adapter
-    public FoodItemObject (String name, int cals, int protein, int carbs, int fat){
+    public FoodItemObject (String name, int cals, int protein, int carbs, int fat, int servings){
         this.name = name;
         this.cals = cals;
         this.protein = protein;
         this.carbs = carbs;
         this.fat = fat;
+        this.servings = servings;
     }
 
 
@@ -28,4 +30,6 @@ public class FoodItemObject {
     public int getCarbs() { return carbs; }
 
     public int getFat() { return fat; }
+
+    public int getServings() { return servings; }
 }

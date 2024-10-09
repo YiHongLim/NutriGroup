@@ -46,19 +46,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
-            android:layout_marginRight="10dp"
             android:text="Modify"
-            android:textSize="16sp" />
+            android:textSize="10sp" />
 
         <Button
             android:id="@+id/deleteButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
-            android:layout_marginRight="139dp"
+            android:layout_marginRight="95dp"
             android:layout_toLeftOf="@id/modifyButton"
             android:text="Delete"
-            android:textSize="16sp" />
+            android:textSize="10sp" />
     </RelativeLayout>
 
     <RelativeLayout
