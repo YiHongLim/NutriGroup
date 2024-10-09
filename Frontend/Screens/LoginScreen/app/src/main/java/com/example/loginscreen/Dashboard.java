@@ -50,9 +50,7 @@ public class Dashboard extends AppCompatActivity {
     private static final String URL_JSON_NAME = "";
     // for food, its a get, del, put, and post
     private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
-    private static final String URL_JSON_ARRAY_DEL = "";
     private static final String URL_JSON_ARRAY_PUT = "";
-    private static final String URL_JSON_ARRAY_POST = "";
 
 
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,14 +80,6 @@ public class Dashboard extends AppCompatActivity {
             }
         });
 
-        /**
-        delete.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                deleteItemWithJson(URL_JSON_ARRAY_DEL);
-            }
-        });
-         */
 
     }
 
@@ -97,41 +87,6 @@ public class Dashboard extends AppCompatActivity {
 
 
 
-    private void deleteItemWithJson(String deleteUrl) {
-        JsonObjectRequest deleteRequest = new JsonObjectRequest(
-                Request.Method.DELETE,
-                deleteUrl,
-                null, // No request body
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        // Handle response from server after delete
-                        Log.d("Delete Response", response.toString());
-                        Toast.makeText(getApplicationContext(), "Item deleted successfully", Toast.LENGTH_SHORT).show();
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // Handle error
-                        Log.e("Delete Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "Failed to delete item", Toast.LENGTH_SHORT).show();
-                    }
-                }
-        ) {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                Map<String, String> headers = new HashMap<>();
-                headers.put("Content-Type", "application/json");
-                // If authentication is needed, add token or credentials
-                // headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                return headers;
-            }
-        };
-
-        // Add the request to the RequestQueue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(deleteRequest);
-    }
 
     // updates when refresh
     private void updateDashboard() {
