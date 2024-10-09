@@ -16,6 +16,7 @@ public class User
      * The annotation @ID marks the field below as the primary key for the table created by springboot
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
+
     @id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
