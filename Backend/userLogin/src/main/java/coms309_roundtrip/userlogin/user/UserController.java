@@ -25,16 +25,6 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    // Register a new user with encoded password
-    @PostMapping("/register")
-    public ResponseEntity<User> registerUser(@RequestParam String username, @RequestParam String password, @RequestParam String email) {
-        // Encode the password before saving
-        String encodedPassword = passwordEncoder.encode(password);
-        User newUser = new User(username, encodedPassword, email);
-        User savedUser = userRepository.save(newUser);
-        return ResponseEntity.ok(savedUser);
-    }
-
     // Log in a user
     @GetMapping("/login")
     public ResponseEntity<String> loginUser(@RequestParam String username, @RequestParam String password) {
