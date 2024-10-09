@@ -14,7 +14,11 @@ import androidx.annotation.NonNull;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.List;
 
@@ -46,7 +50,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         TextView carbs = convertView.findViewById(R.id.foodCarbsValue);
         TextView fat = convertView.findViewById(R.id.foodFatValue);
         Button deleteFood = convertView.findViewById(R.id.deleteButton);
-        Button modifyServings = convertView.findViewById(R.id.modifyButton);
+        Button modify = convertView.findViewById(R.id.modifyButton);
 
         assert item != null;  // Ensure item is not null
 
@@ -66,14 +70,63 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
             }
         });
 
+        //
+        modify.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Call method to update calories
+                String newCaloriesValue = "200";
+                updateFoodInDatabase(item.getName().toString(), item, newCaloriesValue);
+            }
+        });
+
         // Return the completed view to render on screen
         return convertView;
     }
 
+    private void updateFoodInDatabase(String foodName, FoodItemObject item, String newCaloriesValue) {
+        String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12";  // Replace with your API URL
+
+        // Create a JSONObject with the updated values
+        JSONObject params = new JSONObject();
+        try {
+            params.put("calories", newCaloriesValue);  // Update with other fields as necessary
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        // Create the PUT request
+        JsonObjectRequest putRequest = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                params,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle success response
+                        Toast.makeText(context, "Item updated successfully", Toast.LENGTH_SHORT).show();
+                        // Update local data or UI if necessary
+                        item.updateCals(newCaloriesValue);  // Update the item in the adapter
+                        notifyDataSetChanged();  // Refresh the ListView
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error response
+                        Toast.makeText(context, "Failed to update item", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        // Add the request to the request queue
+        VolleySingleton.getInstance(context).addToRequestQueue(putRequest);
+    }
+
+
     // Method to delete the item from the database and update the ListView
     private void deleteItemFromDatabase(String name, int position) {
         //String url = "YOUR_API_URL_HERE/foods/" + name;  // Replace with your API URL
-        String  URL_DEL = "";
+        String  URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
         StringRequest deleteRequest = new StringRequest(
                 Request.Method.DELETE,
                 URL_DEL,

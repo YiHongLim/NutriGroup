@@ -29,4 +29,14 @@ public class FoodItemObject {
 
     public String getFat() { return fat; }
 
+    public  void updateName(String newName) { name = newName; }
+
+    public  void updateCals(String newCals) { cals = newCals; }
+
+    public  void updateProtein(String newProtein) { protein = newProtein; }
+
+    public  void updateCarbs(String newCarbs) { carbs = newCarbs; }
+
+    public  void updateFat(String newFat) { fat = newFat; }
+
 }

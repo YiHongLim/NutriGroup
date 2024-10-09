@@ -76,6 +76,8 @@ public class Dashboard extends AppCompatActivity {
         addFood.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                // need to push the adapter to the add food class, so if successful it adds (or make refresh)
+
                 startActivity(new Intent(Dashboard.this, AddFood.class));
             }
         });

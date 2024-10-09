@@ -71,6 +71,7 @@ public class AddFood extends AppCompatActivity{
                         double carbohydrates = Double.parseDouble(carb.getText().toString());
                         double fats = Double.parseDouble(fat.getText().toString());
 
+
                         // If parsing was successful, proceed with adding the item
 
                         JSONObject postObj = new JSONObject();
@@ -79,6 +80,8 @@ public class AddFood extends AppCompatActivity{
                         postObj.put("carbohydrates", carb.getText().toString());
                         postObj.put("protein", pro.getText().toString());
                         postObj.put("fat", fat.getText().toString());
+
+
 
                         makeStringReqWithBody(postObj);
 
