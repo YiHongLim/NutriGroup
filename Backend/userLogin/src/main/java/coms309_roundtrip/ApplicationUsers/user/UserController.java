@@ -1,4 +1,4 @@
-package coms309_roundtrip.userlogin.user;
+package coms309_roundtrip.ApplicationUsers.user;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,15 +20,15 @@ public class UserController {
 
     // List all users
     @GetMapping("/users")
-    public ResponseEntity<List<User>> listAllUsers() {
-        List<User> users = userRepository.findAll();
-        return ResponseEntity.ok(users);
+    public ResponseEntity<List<ApplicationUser>> listAllUsers() {
+        List<ApplicationUser> applicationUsers = userRepository.findAll();
+        return ResponseEntity.ok(applicationUsers);
     }
 
     // Log in a user
     @GetMapping("/login")
     public ResponseEntity<String> loginUser(@RequestParam String username, @RequestParam String password) {
-        Optional<User> user = userRepository.findByUsername(username);
+        Optional<ApplicationUser> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             // Check if the password matches
             if (passwordEncoder.matches(password, user.get().getPassword())) {
@@ -42,20 +42,20 @@ public class UserController {
 
     // Update user details
     @PutMapping("/{id}/edit")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User updatedUserData) {
-        Optional<User> existingUser = userRepository.findById(id);
+    public ResponseEntity<ApplicationUser> updateUser(@PathVariable Long id, @RequestBody ApplicationUser updatedApplicationUserData) {
+        Optional<ApplicationUser> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
-            User user = existingUser.get();
+            ApplicationUser applicationUser = existingUser.get();
 
-            if (updatedUserData.getUsername() != null && !updatedUserData.getUsername().isEmpty()) {
-                user.setUsername(updatedUserData.getUsername());
+            if (updatedApplicationUserData.getUsername() != null && !updatedApplicationUserData.getUsername().isEmpty()) {
+                applicationUser.setUsername(updatedApplicationUserData.getUsername());
             }
 
-            if (updatedUserData.getEmail() != null && !updatedUserData.getEmail().isEmpty()) {
-                user.setEmail(updatedUserData.getEmail());
+            if (updatedApplicationUserData.getEmail() != null && !updatedApplicationUserData.getEmail().isEmpty()) {
+                applicationUser.setEmail(updatedApplicationUserData.getEmail());
             }
-            User updatedUser = userRepository.save(user);
-            return ResponseEntity.ok(updatedUser);
+            ApplicationUser updatedApplicationUser = userRepository.save(applicationUser);
+            return ResponseEntity.ok(updatedApplicationUser);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
