@@ -133,6 +133,7 @@ public class RegisterScreen extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(getApplicationContext(), "Error Making your Account: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                        error.printStackTrace();
                     }
                 }
         ) {
