@@ -2,22 +2,27 @@ package roundtrip1.user;
 
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 
+/**
+ *
+ * @author Mikhail McDade
+ *
+ */
+
+@Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findById(long id);
 
-    User findByEmail(String email);
-
     @Transactional
     void deleteById(long id);
 
-    @Transactional
-    void deleteByEmail(String email);
+    User findByEmailId(String emailId);
 
-    List<User> findAll();
+    @Transactional
+    void deleteByEmailId(String emailId);
 
 }

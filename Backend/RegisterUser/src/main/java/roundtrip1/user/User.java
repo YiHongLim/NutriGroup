@@ -1,6 +1,11 @@
 package roundtrip1.user;
 
-import jakarta.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 
 /**
@@ -9,6 +14,7 @@ import jakarta.persistence.*;
  *
  */
 
+@Entity
 public class User
 {
 
@@ -17,21 +23,21 @@ public class User
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
 
-    @id
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @Column(nullable = false)
-    public String lastName;
+    private String lastName;
 
     @Column(nullable = false, unique = true)
-    public String firstName;
+    private String firstName;
 
     @Column(nullable = false, unique = true)
     private String emailId;
 
     @Column(nullable = false, unique = true)
-    public String password;
+    private String password;
 
 
     public User(String lastName, String firstName, String emailId, String password) {
@@ -49,7 +55,7 @@ public class User
 
     public long getId(){ return id; }
 
-    public void setId(int id){
+    public void setId(long id){
         this.id = id;
     }
 

@@ -1,14 +1,20 @@
 package roundtrip1.user;
 
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
+
+/**
+ *
+ * @author Mikhail McDade
+ *
+ */
 
 @RestController
 public class UserController
@@ -18,10 +24,12 @@ public class UserController
 
     @Autowired
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
 
     @Autowired
-    public UserController(UserRepository userRepository, BCryptPasswordEncoder passwordEncoder) {
+    private final PasswordEncoder passwordEncoder;
+
+    @Autowired
+    public UserController(UserRepository userRepository, PasswordEncoder  passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -42,7 +50,7 @@ public class UserController
             @RequestParam String emailId, @RequestParam String password)
 
     {
-        User search = userRepository.findByEmail(emailId);
+        User search = userRepository.findByEmailId(emailId);
 
         if(search != null){
             return ResponseEntity.badRequest().body("Email Is already in Use");
