@@ -11,7 +11,7 @@ import roundtrip1.user.UserRepository;
 
 
 @SpringBootApplication
-@EnableJpaRepositories(basePackages = "roundtrip1.user")
+@EnableJpaRepositories
 public class UserRegister {
     public static void main(String[] args) { SpringApplication.run(UserRegister.class, args); }
 
