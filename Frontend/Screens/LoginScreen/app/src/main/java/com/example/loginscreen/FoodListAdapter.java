@@ -1,0 +1,155 @@
+package com.example.loginscreen;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.List;
+
+public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
+    private List<FoodItemObject> items;
+    private Context context;
+
+    public FoodListAdapter(Context context, List<FoodItemObject> items) {
+        super(context, 0, items);
+        this.items = items;
+        this.context = context;
+    }
+
+    @NonNull
+    @Override
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+        // Get the data item for this position
+        FoodItemObject item = getItem(position);
+
+        // Check if an existing view is being reused, otherwise inflate the view
+        if (convertView == null) {
+            convertView = LayoutInflater.from(getContext()).inflate(R.layout.food_list_layout, parent, false);
+        }
+
+        // Lookup views for data population
+        TextView name = convertView.findViewById(R.id.foodName);
+        TextView calories = convertView.findViewById(R.id.foodCalsValue);
+        TextView protein = convertView.findViewById(R.id.foodProteinValue);
+        TextView carbs = convertView.findViewById(R.id.foodCarbsValue);
+        TextView fat = convertView.findViewById(R.id.foodFatValue);
+        Button deleteFood = convertView.findViewById(R.id.deleteButton);
+        Button modify = convertView.findViewById(R.id.modifyButton);
+
+        assert item != null;  // Ensure item is not null
+
+        // Populate the data into the template view using the data object
+        name.setText(item.getName());
+        calories.setText(item.getCals());
+        protein.setText(item.getProtein());
+        carbs.setText(item.getCarbs());
+        fat.setText(item.getFat());
+
+        // Set the onClickListener for the delete button
+        deleteFood.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Call the method to delete the item from the database
+                deleteItemFromDatabase(item.getName(), position);
+            }
+        });
+
+        //
+        modify.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // Call method to update calories
+                String newCaloriesValue = "200";
+                updateFoodInDatabase(item.getName().toString(), item, newCaloriesValue);
+            }
+        });
+
+        // Return the completed view to render on screen
+        return convertView;
+    }
+
+    private void updateFoodInDatabase(String foodName, FoodItemObject item, String newCaloriesValue) {
+        String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12";  // Replace with your API URL
+
+        // Create a JSONObject with the updated values
+        JSONObject params = new JSONObject();
+        try {
+            params.put("calories", newCaloriesValue);  // Update with other fields as necessary
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        // Create the PUT request
+        JsonObjectRequest putRequest = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                params,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle success response
+                        Toast.makeText(context, "Item updated successfully", Toast.LENGTH_SHORT).show();
+                        // Update local data or UI if necessary
+                        item.updateCals(newCaloriesValue);  // Update the item in the adapter
+                        notifyDataSetChanged();  // Refresh the ListView
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error response
+                        Toast.makeText(context, "Failed to update item", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        // Add the request to the request queue
+        VolleySingleton.getInstance(context).addToRequestQueue(putRequest);
+    }
+
+
+    // Method to delete the item from the database and update the ListView
+    private void deleteItemFromDatabase(String name, int position) {
+        //String url = "YOUR_API_URL_HERE/foods/" + name;  // Replace with your API URL
+        String  URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
+        StringRequest deleteRequest = new StringRequest(
+                Request.Method.DELETE,
+                URL_DEL,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        // Handle success response
+                        Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
+
+                        // Remove item from the list and notify adapter
+                        items.remove(position);
+                        notifyDataSetChanged();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error
+                        Toast.makeText(context, "Failed to delete item", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        // Add the request to the request queue (assuming you have a VolleySingleton)
+        VolleySingleton.getInstance(context).addToRequestQueue(deleteRequest);
+    }
+}
