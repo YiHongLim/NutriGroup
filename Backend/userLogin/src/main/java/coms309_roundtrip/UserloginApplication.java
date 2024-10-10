@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
-@EntityScan(basePackages = {"coms309_rountrip.ApplicationUsers.user", "coms309_roundtrip.UserGroups"})
+@EntityScan(basePackages = {"coms309_roundtrip.ApplicationUsers.user", "coms309_roundtrip.UserGroups"})
 public class UserloginApplication {
 
     public static void main(String[] args) {

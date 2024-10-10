@@ -27,17 +27,20 @@ public class UserController {
 
     // Log in a user
     @GetMapping("/login")
-    public ResponseEntity<String> loginUser(@RequestParam String username, @RequestParam String password) {
+    public ResponseEntity<ApplicationUser> loginUser(@RequestParam String username, @RequestParam String password) {
         Optional<ApplicationUser> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             // Check if the password matches
             if (passwordEncoder.matches(password, user.get().getPassword())) {
-                return ResponseEntity.ok("Login successful");
+                ApplicationUser userResponse = new ApplicationUser();
+                userResponse.setUsername(user.get().getUsername());
+                userResponse.setEmail(user.get().getEmail());
+                return ResponseEntity.ok(userResponse);
             } else {
-                return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
+                return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
             }
         }
-        return new ResponseEntity<>("Invalid username or password", HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
     }
 
     // Update user details
