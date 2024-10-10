@@ -1,0 +1,104 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFCDD2"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/deleteUserTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete a User"
+        android:textSize="24sp"
+        android:textColor="#B71C1C"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp" />
+
+    <TextView
+        android:id="@+id/usernameLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Username"
+        android:textColor="#B71C1C"
+        android:layout_below="@id/deleteUserTitle"
+        android:layout_marginBottom="8dp"
+        android:layout_alignParentStart="true"/>
+
+    <EditText
+        android:id="@+id/usernameInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Username"
+        android:layout_below="@id/usernameLabel"
+        android:layout_marginBottom="16dp"
+        android:padding="12dp"
+        android:textColor="#B71C1C"
+        android:inputType="text" />
+
+    <TextView
+        android:id="@+id/passwordLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Password"
+        android:textColor="#B71C1C"
+        android:layout_below="@id/usernameInput"
+        android:layout_marginBottom="8dp"
+        android:layout_alignParentStart="true"/>
+
+    <EditText
+        android:id="@+id/passwordInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:layout_below="@id/passwordLabel"
+        android:layout_marginBottom="16dp"
+        android:padding="12dp"
+        android:textColor="#B71C1C"
+        android:inputType="textPassword" />
+
+    <TextView
+        android:id="@+id/confirmPasswordLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Confirm Password"
+        android:textColor="#B71C1C"
+        android:layout_below="@id/passwordInput"
+        android:layout_marginBottom="8dp"
+        android:layout_alignParentStart="true"/>
+
+    <EditText
+        android:id="@+id/confirmPasswordInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Confirm Password"
+        android:layout_below="@id/confirmPasswordLabel"
+        android:layout_marginBottom="32dp"
+        android:padding="12dp"
+        android:textColor="#B71C1C"
+        android:inputType="textPassword" />
+
+    <Button
+        android:id="@+id/deleteUserButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete User"
+        android:textColor="#FFFFFF"
+        android:background="#B71C1C"
+        android:layout_below="@id/confirmPasswordInput"
+        android:layout_alignParentStart="true"
+        android:layout_marginEnd="8dp"
+        android:padding="12dp"
+        android:layout_centerHorizontal="true"/>
+
+    <Button
+        android:id="@+id/backToLoginButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/deleteUserButton"
+        android:layout_marginTop="10dp"
+        android:background="#B71C1C"
+        android:padding="12dp"
+        android:text="Back to Login"
+        android:textColor="#FFFFFF" />
+</RelativeLayout>
