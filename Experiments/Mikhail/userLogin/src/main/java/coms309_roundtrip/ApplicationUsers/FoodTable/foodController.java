@@ -52,8 +52,8 @@ public class foodController
         return ResponseEntity.ok("Food saved successfully -> " + savedFood.toString());
     }
 
-    @PutMapping(path = "/{id}/edit")
-    public ResponseEntity<String> updateFood (@RequestBody long id, @RequestBody food newFood)
+    @PutMapping(path = "food/{id}/edit")
+    public ResponseEntity<food> updateFood (@RequestBody long id, @RequestBody food newFood)
     {
         Optional<food> existingFood = foodRepository.findById(id);
 
@@ -81,7 +81,7 @@ public class foodController
                 updatedFood.setName(newFood.getName());
             }
             food savedFood = foodRepository.save(updatedFood);
-            return ResponseEntity.ok("Food updated successfully -> " + savedFood.toString());
+            return ResponseEntity.ok(savedFood);
 
         }
 
