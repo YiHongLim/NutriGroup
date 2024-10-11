@@ -168,7 +168,7 @@ public class LoginScreen extends AppCompatActivity {
                                 //startActivity(new Intent(LoginScreen.this, UserInfo.class));
 
                                 // pass username/id into dashboard
-                                Intent intent = new Intent(LoginScreen.this, Dashboard.class);
+                                Intent intent = new Intent(LoginScreen.this, NavScreen.class);
                                 intent.putExtra("USERID", id);
                                 startActivity(intent);
                             } else {
