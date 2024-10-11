@@ -17,6 +17,7 @@ import java.util.Optional;
  */
 
 @RestController
+@RequestMapping("/food")
 public class foodController
 {
     //================================ for constructor-based Dependency Injection ===========================
@@ -28,10 +29,10 @@ public class foodController
 
     //=============================== section for handling adding and Delete food ===========================
 
-    @GetMapping(path = "/food")
+    @GetMapping()
     List<food> getALlFood(){ return foodRepository.findAll(); }
 
-    @PostMapping(path = "/newFood")
+    @PostMapping("/new")
     public ResponseEntity<String> newFood
             (@RequestBody int calories, @RequestBody int protein,
              @RequestBody int fat, @RequestBody int carbohydrates,
@@ -52,7 +53,7 @@ public class foodController
         return ResponseEntity.ok("Food saved successfully -> " + savedFood.toString());
     }
 
-    @PutMapping(path = "food/{id}/edit")
+    @PutMapping("/{id}/edit")
     public ResponseEntity<food> updateFood (@RequestBody long id, @RequestBody food newFood)
     {
         Optional<food> existingFood = foodRepository.findById(id);
@@ -89,7 +90,7 @@ public class foodController
 
     }
 
-    @DeleteMapping("/deleteFood/{foodId}")
+    @DeleteMapping("/delete/{foodId}")
     public String deleteUser(@PathVariable long foodId) {
         foodRepository.deleteById(foodId);
         return "food deleted successfully (id): " + foodId;
