@@ -31,7 +31,7 @@ public class UserController {
         Optional<ApplicationUser> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             // Check if the password matches
-            if (passwordEncoder.matches(password, user.get().getPassword())) {
+            if (password.equals(user.get().getPassword())) {
                 ApplicationUser userResponse = new ApplicationUser();
                 userResponse.setId(user.get().getId());
                 userResponse.setUsername(user.get().getUsername());

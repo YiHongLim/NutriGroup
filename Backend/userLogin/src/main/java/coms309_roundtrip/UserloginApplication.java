@@ -33,13 +33,13 @@ public class UserloginApplication {
         return args -> {
             // Preload users
             ApplicationUser hong = userRepository.findByUsername("hong")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("hong", passwordEncoder.encode("hong123"), "hong@email.com")));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("hong","hong123", "hong123@email.com")));
 
             ApplicationUser janeSmith = userRepository.findByUsername("jane_smith")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com")));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("jane_smith", "securepass", "jane@example.com")));
 
             ApplicationUser aliceJones = userRepository.findByUsername("alice_jones")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com")));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("alice_jones", "alicepwd", "alice@example.com")));
 
             // Preload groups
             if (groupRepository.findAll().isEmpty()) {
