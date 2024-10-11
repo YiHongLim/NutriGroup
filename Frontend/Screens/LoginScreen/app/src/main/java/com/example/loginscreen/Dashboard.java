@@ -39,7 +39,7 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, delete, modify;
+    private Button addFood, refresh, dashboard, groups;
 
     private FoodListAdapter adapter;
     private ListView listView;
@@ -82,12 +82,28 @@ public class Dashboard extends AppCompatActivity {
             }
         });
 
+        //when the user clicks on the dashboard button, it brings them to the dashboard class.
+        dashboard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                startActivity(new Intent(Dashboard.this, Dashboard.class));
+            }
+        });
+
+        //when the user clicks on groups, it brings them to the group dashboard.
+        groups.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                startActivity(new Intent(Dashboard.this, GroupDashboard.class));
+            }
+        });
+
+
+
 
     }
-
-
-
-
 
 
     // updates when refresh
@@ -200,6 +216,9 @@ public class Dashboard extends AppCompatActivity {
         refresh = findViewById(R.id.refresh);
 
         listView = findViewById(R.id.listView);
+
+        dashboard = findViewById(R.id.nav_dashboard);
+        groups = findViewById(R.id.nav_groups);
 
     }
 

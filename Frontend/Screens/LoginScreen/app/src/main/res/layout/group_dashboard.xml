@@ -29,7 +29,8 @@
             android:text="Refresh"
             android:textSize="14sp"
             android:backgroundTint="#4B0082"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"/>
+
     </LinearLayout>
 
     <TextView
@@ -42,6 +43,7 @@
         android:layout_marginTop="20dp"/>
 
     <TextView
+        android:id="@+id/currentGroupsHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Current Groups"
@@ -58,6 +60,7 @@
         android:dividerHeight="1dp"/>
 
     <TextView
+        android:id="@+id/allGroupsHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="All Groups"

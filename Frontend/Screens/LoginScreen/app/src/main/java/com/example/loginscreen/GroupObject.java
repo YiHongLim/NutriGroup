@@ -6,7 +6,7 @@ public class GroupObject {
     private String name;
     private String groupsize;
 
-    public GroupObject(String name, String desc, String members, String groupsize) {
+    public GroupObject(String name, String groupsize) {
         this.name = name;
         this.groupsize = groupsize;
     }
