@@ -1,7 +1,8 @@
 package coms309_roundtrip.ApplicationUsers.user;
 
-//import coms309_roundtrip.UserGroups.UserGroup;
 import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 
