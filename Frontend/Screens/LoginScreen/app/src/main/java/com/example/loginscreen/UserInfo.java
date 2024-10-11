@@ -1,5 +1,6 @@
 package com.example.loginscreen;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -27,6 +28,7 @@ import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class UserInfo extends AppCompatActivity {
 
@@ -34,22 +36,28 @@ public class UserInfo extends AppCompatActivity {
 
     TextView username, fullName, description, email, password;
     Button edit, goBack;
+    private String id = "";
 
-    public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
-
+    //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
+    public String URL_GET_REQ = "";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.user_info);
         // initialize helper for better organization due to number of elements
         initialize();
-        // req works
+
+        Bundle extras = getIntent().getExtras();
+        assert extras != null;
+        id = extras.getString("USERID");// req works
         makeJsonObjReq();
 
         edit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(UserInfo.this, EditUserInfo.class));
+                Intent intent = new Intent(UserInfo.this, EditUserInfo.class);
+                intent.putExtra("USERID", id);
+                startActivity(intent);
             }
         });
 
@@ -63,11 +71,13 @@ public class UserInfo extends AppCompatActivity {
     }
 
     private void makeJsonObjReq () {
+        URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + id;
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL_GET_REQ,
                 null, // Pass null as the request body since it's a GET request
                 new Response.Listener<JSONObject>() {
+                    @SuppressLint("SetTextI18n")
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
@@ -75,7 +85,7 @@ public class UserInfo extends AppCompatActivity {
                             username.setText(response.getString("username"));
                             password.setText(response.getString("password"));
                             description.setText(response.getString("description"));
-                            fullName.setText(response.getString("full_name"));
+                            fullName.setText(response.getString("firstName") + " " + response.getString("lastName") );
                             email.setText(response.getString("email"));
 
                         } catch (JSONException e) {

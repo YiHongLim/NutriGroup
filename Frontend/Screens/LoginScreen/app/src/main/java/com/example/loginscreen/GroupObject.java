@@ -9,6 +9,7 @@ public class GroupObject {
     private String groupsize;
     private String description;
 
+
     public GroupObject(String name, String groupsize, String description) {
         this.name = name;
         this.groupsize = groupsize;

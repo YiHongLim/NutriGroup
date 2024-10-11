@@ -32,19 +32,31 @@ public class NavScreen extends AppCompatActivity implements View.OnClickListener
 
     @Override
     public void onClick(View v) {
+        // Retrieve the USERID passed from the previous screen
+        String userId = getIntent().getStringExtra("USERID");
+
         int id = v.getId();
+        Intent intent = null;
+
         if (id == R.id.dashboard) {
-            startActivity(new Intent(NavScreen.this, Dashboard.class));
+            intent = new Intent(NavScreen.this, Dashboard.class);
         } else if (id == R.id.login) {
-            startActivity(new Intent(NavScreen.this, LoginScreen.class));
+            intent = new Intent(NavScreen.this, LoginScreen.class);
         } else if (id == R.id.register) {
-            startActivity(new Intent(NavScreen.this, RegisterScreen.class));
+            intent = new Intent(NavScreen.this, RegisterScreen.class);
         } else if (id == R.id.delete) {
-            startActivity(new Intent(NavScreen.this, DeleteUser.class));
+            intent = new Intent(NavScreen.this, DeleteUser.class);
         } else if (id == R.id.profile) {
-            startActivity(new Intent(NavScreen.this, UserInfo.class));
+            intent = new Intent(NavScreen.this, UserInfo.class);
+        }
+
+        // Check if an intent was created and put the USERID as an extra before starting the activity
+        if (intent != null) {
+            intent.putExtra("USERID", userId); // Pass the USERID to the next activity
+            startActivity(intent);
         }
     }
+
 
 
 

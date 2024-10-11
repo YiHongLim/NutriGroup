@@ -72,7 +72,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         deleteGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                deleteGroupDB(item.getName(), pos);
+                deleteGroupDB(item.getName());
             }
         });
 
@@ -80,7 +80,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
     }
 
     private void GroupUpdate(String groupSize, GroupObject item, String newGroupSize) {
-        String UPDATE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/increaseGroupSize"; //Place URL FROM HONG HERE.
+        String UPDATE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/joinGroup"; //Place URL FROM HONG HERE.
 
         JSONObject object = new JSONObject();
         try {
@@ -96,7 +96,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Toast.makeText(context, "Item was successfully updated", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "You have officially joined the group!", Toast.LENGTH_SHORT).show();
                         item.updateGroupSize(newGroupSize);
                         notifyDataSetChanged();
                     }
@@ -104,7 +104,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(context, "Error updating item: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Error joining the group " + error.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
 
@@ -112,32 +112,39 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
 
     }
 
-    private void deleteGroupDB(String name, int pos) {
-        String DELETE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteUser"; //GET THIS URL FROM HONG
-        StringRequest delete = new StringRequest(
+    private void deleteGroupDB(String name) {
+        String DELETE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteGroup"; //GET THIS URL FROM HONG
+
+        JSONObject deleteGroup = new JSONObject();
+        try {
+            deleteGroup.put("name", name);  // Change to deleteGroup instead of deleteBody
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context.getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+
+        JsonObjectRequest deleteRequest = new JsonObjectRequest(
                 Request.Method.DELETE,
                 DELETE_URL,
-                new Response.Listener<String>() {
+                deleteGroup,
+                new Response.Listener<JSONObject>() {
                     @Override
-                    public void onResponse(String response) {
-                        Toast.makeText(context, "Item has successfully been deleted", Toast.LENGTH_SHORT).show();
-                        items.remove(pos);
+                    public void onResponse(JSONObject response) {
+                        Toast.makeText(context, "Group has been deleted", Toast.LENGTH_SHORT).show();
                         notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(context, "Failed to delete the item", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Failed to delete the group", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
                     }
                 }
         );
 
-        Volley.newRequestQueue(context).add(delete);
+        Volley.newRequestQueue(context).add(deleteRequest);
     }
-
-
 }
-
-
-

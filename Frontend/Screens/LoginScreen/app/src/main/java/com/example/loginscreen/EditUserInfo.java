@@ -52,11 +52,10 @@ public class EditUserInfo extends AppCompatActivity {
 
     EditText editUsername, editFull, editDisc, editEmail, editPassword;
     Button confirm;
+    private String id;
 
-    public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
-
-    public static final String URL_PUT_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=1";
-
+    //public static final String URL_PUT_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/editInfo?id=1";
+    public String URL_PUT_REQ = "";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -64,52 +63,35 @@ public class EditUserInfo extends AppCompatActivity {
         // initialize helper for better organization due to number of elements
         initialize();
 
-
-
-        makeJsonObjReq();
-
-
-
-
-
+        Bundle extras = getIntent().getExtras();
+        assert extras != null;
+        id = extras.getString("USERID");
 
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 // JSON Obj for post
-
-
                 makeJsonObjPut();
-
                 startActivity(new Intent(EditUserInfo.this, UserInfo.class));
             }
         });
 
-
-
-
-
-
-
-
-
     }
 
     private void makeJsonObjPut () {
+
+        URL_PUT_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
 
         JSONObject putData = new JSONObject();
         try {
             putData.put("username", editUsername.getText().toString());
             putData.put("email", editEmail.getText().toString());
 
-
         } catch (JSONException e) {
             e.printStackTrace();
         }
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
-
-
                 Request.Method.PUT,
                 URL_PUT_REQ,
                 putData,
@@ -149,63 +131,6 @@ public class EditUserInfo extends AppCompatActivity {
         Volley.newRequestQueue(this).add(jsonObjectRequest);
     }
 
-    // Get Method
-    private void makeJsonObjReq () {
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET,
-                URL_GET_REQ,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
-                        try {
-                            editUsername.setText(response.getString("username"));
-                            editDisc.setText(response.getString("description"));
-                            editEmail.setText(response.getString("email"));
-                            editFull.setText(response.getString("full_name"));
-                            editPassword.setText(response.getString("password"));
-
-
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "Make Request Failed", Toast.LENGTH_LONG).show();
-
-                    }
-                }
-        ) {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-                return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
-            }
-        };
-
-        // Need to remember to add this every time
-        Volley.newRequestQueue(this).add(jsonObjReq);
-
-
-    };
-
-
-
     protected void initialize() {
         bannerImg = findViewById(R.id.banner_image);
         editUsername = findViewById(R.id.username_edit);
@@ -214,6 +139,13 @@ public class EditUserInfo extends AppCompatActivity {
         editPassword = findViewById(R.id.password_edit);
         editFull = findViewById(R.id.name_edit);
         confirm = findViewById(R.id.confirm_button);
+
+        editDisc.setVisibility(View.INVISIBLE);
+        editPassword.setVisibility(View.INVISIBLE);
+        editFull.setVisibility(View.INVISIBLE);
+
+
+
     }
 
 
