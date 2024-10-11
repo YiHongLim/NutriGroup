@@ -1,5 +1,6 @@
 package com.example.loginscreen;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,6 +36,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         this.context = context;
     }
 
+    @SuppressLint("SetTextI18n")
     @NonNull
     @Override
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
@@ -61,12 +63,12 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         assert item != null;  // Ensure item is not null
 
         // Populate the data into the template view using the data object
-        serv.setText(item.getServings());
+        serv.setText(String.valueOf(item.getServings()));
         name.setText(item.getName());
-        calories.setText(item.getCals());
-        protein.setText(item.getProtein());
-        carbs.setText(item.getCarbs());
-        fat.setText(item.getFat());
+        calories.setText(String.valueOf(item.getCals()));
+        protein.setText(String.valueOf(item.getProtein()));
+        carbs.setText(String.valueOf(item.getCarbs()));
+        fat.setText(String.valueOf(item.getFat()));
         editServings.setVisibility(View.INVISIBLE);
 
         // Set the onClickListener for the delete button
@@ -112,7 +114,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         return convertView;
     }
 
-    private void updateFoodInDatabase(String foodName, FoodItemObject item, String servings) {
+    private void updateFoodInDatabase(String foodName, FoodItemObject item, int servings) {
         String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12";  // Replace with your API URL
 
         // Create a JSONObject with the updated values
