@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
-                                .requestMatchers("/register", "/login", "/{id}/edit").permitAll()
+                                .requestMatchers("/register", "/login", "/{id}/edit", "/users/**", "/food").permitAll()
                                 .anyRequest().authenticated()
                 );
         return http.build();
