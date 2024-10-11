@@ -29,7 +29,8 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginBottom="10dp"
                     android:layout_marginLeft="10dp"
-                    android:textSize="30sp"
+                    android:textSize="20sp"
+                    android:layout_marginRight="10dp"
                     android:textColor="@color/black"
                     android:text="Hello, {userFirstName}" />
 
@@ -38,8 +39,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="5dp"
+                    android:layout_marginTop="10dp"
                     android:text="Refresh"
                     android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/goBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Back"
+                    android:textSize="13sp" />
+
+
             </LinearLayout>
 
             <RelativeLayout

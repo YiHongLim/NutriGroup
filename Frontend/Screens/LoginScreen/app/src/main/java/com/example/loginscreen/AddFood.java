@@ -43,9 +43,7 @@ public class AddFood extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_food);
-
         initialize();
-
         goBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

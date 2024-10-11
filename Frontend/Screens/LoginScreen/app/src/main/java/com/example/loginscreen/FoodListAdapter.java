@@ -153,16 +153,26 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     // Method to delete the item from the database and update the ListView
     private void deleteItemFromDatabase(String name, int position) {
         //String url = "YOUR_API_URL_HERE/foods/" + name;  // Replace with your API URL
-        String  URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
-        StringRequest deleteRequest = new StringRequest(
+        final String URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
+
+        JSONObject deleteBody = new JSONObject();
+        try {
+            deleteBody.put("name", name);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context.getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+         JsonObjectRequest deleteRequest = new JsonObjectRequest(
                 Request.Method.DELETE,
                 URL_DEL,
-                new Response.Listener<String>() {
+                deleteBody,
+                new Response.Listener<JSONObject>() {
                     @Override
-                    public void onResponse(String response) {
+                    public void onResponse(JSONObject response) {
                         // Handle success response
                         Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
-
                         // Remove item from the list and notify adapter
                         items.remove(position);
                         notifyDataSetChanged();

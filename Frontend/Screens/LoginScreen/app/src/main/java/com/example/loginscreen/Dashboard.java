@@ -39,7 +39,7 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, dashboard, groups;
+    private Button addFood, refresh, dashboard, groups, goBack;
 
     private FoodListAdapter adapter;
     private ListView listView;
@@ -61,6 +61,15 @@ public class Dashboard extends AppCompatActivity {
 
         adapter = new FoodListAdapter(this, new ArrayList<>());
         listView.setAdapter(adapter);
+
+
+
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Dashboard.this, NavScreen.class));
+            }
+        });
 
         // when the user refreshes, iterate through each food and add up macros then update dashboard
         refresh.setOnClickListener(new View.OnClickListener() {
@@ -223,6 +232,7 @@ public class Dashboard extends AppCompatActivity {
 
         dashboard = findViewById(R.id.nav_dashboard);
         groups = findViewById(R.id.nav_groups);
+        goBack = findViewById(R.id.goBack);
 
     }
 
