@@ -1,5 +1,7 @@
 package coms309_roundtrip.ApplicationUsers.user;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import coms309_roundtrip.ApplicationUsers.groups.Group;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -43,21 +45,19 @@ public class ApplicationUser {
     private boolean ifActive;
 
 
-//    @ManyToMany
-//    @JoinTable(
-//            name = "user_group",
-//            joinColumns = @JoinColumn(name = "user_id"),
-//            inverseJoinColumns = @JoinColumn(name = "group_id")
-//    )
-//    private List<UserGroup> userGroups;
+    @ManyToMany(mappedBy = "members")
+    @JsonManagedReference  // Use this to manage the serialization
+    private List<Group> groups;
 
     // Constructors
     public ApplicationUser() {}
 
-    public ApplicationUser(String username, String password, String email, boolean ifActive) {
+    public ApplicationUser(String username, String password, String email, String firstName, String lastName, boolean ifActive) {
         this.username = username;
         this.password = password;
         this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.ifActive = ifActive;
     }
 

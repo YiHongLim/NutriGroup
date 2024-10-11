@@ -26,7 +26,7 @@ public class UserController {
     }
 
     @GetMapping(path = "/users/{id}")
-    Optional<ApplicationUser> getUserById( @PathVariable Long id){
+    Optional<ApplicationUser> getUserById(@PathVariable Long id){
         return userRepository.findById(id);
     }
 
