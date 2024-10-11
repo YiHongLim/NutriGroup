@@ -13,7 +13,7 @@ public class GroupController {
     @Autowired
     private GroupRepository groupRepository;
 
-    @GetMapping
+    @GetMapping("/getAllGroups")
     public List<Group> getAllGroups() {
         return groupRepository.findAll();
     }
