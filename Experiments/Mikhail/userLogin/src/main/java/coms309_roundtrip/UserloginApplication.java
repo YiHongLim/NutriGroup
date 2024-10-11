@@ -2,8 +2,8 @@ package coms309_roundtrip;
 
 import coms309_roundtrip.ApplicationUsers.user.ApplicationUser;
 import coms309_roundtrip.ApplicationUsers.user.UserRepository;
-import coms309_roundtrip.groups.Group;
-import coms309_roundtrip.groups.GroupRepository;
+import coms309_roundtrip.ApplicationUsers.groups.Group;
+import coms309_roundtrip.ApplicationUsers.groups.GroupRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;

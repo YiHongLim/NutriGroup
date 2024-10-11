@@ -1,4 +1,4 @@
-package coms309_roundtrip.groups;
+package coms309_roundtrip.ApplicationUsers.groups;
 
 import org.springframework.stereotype.Repository;
 import org.springframework.data.jpa.repository.JpaRepository;

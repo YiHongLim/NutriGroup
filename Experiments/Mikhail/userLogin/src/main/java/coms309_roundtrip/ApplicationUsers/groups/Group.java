@@ -1,10 +1,14 @@
-package coms309_roundtrip.groups;
+package coms309_roundtrip.ApplicationUsers.groups;
 
 import coms309_roundtrip.ApplicationUsers.user.ApplicationUser;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "groups")
 public class Group {
@@ -30,27 +34,4 @@ public class Group {
         this.groupName = groupName;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public List<ApplicationUser> getMembers() {
-        return members;
-    }
-
-    public void setMembers(List<ApplicationUser> members) {
-        this.members = members;
-    }
-
-    public String getGroupName() {
-        return groupName;
-    }
-
-    public void setGroupName(String groupName) {
-        this.groupName = groupName;
-    }
 }

@@ -1,4 +1,4 @@
-package coms309_roundtrip.groups;
+package coms309_roundtrip.ApplicationUsers.groups;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
