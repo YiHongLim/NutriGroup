@@ -124,6 +124,7 @@ public class UserInfo extends AppCompatActivity {
         description = findViewById(R.id.description_text);
         fullName = findViewById(R.id.name_text);
         email = findViewById(R.id.email_text);
+        goBack = findViewById(R.id.goBack);
 
     }
 
