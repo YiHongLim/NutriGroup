@@ -1,0 +1,147 @@
+package com.example.loginscreen;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import android.widget.ImageView;
+import android.widget.Toast;
+import android.widget.ListView;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.UnsupportedEncodingException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+public class GroupDashboard extends AppCompatActivity {
+
+    private TextView greeting, currentGroups, currHeader, allGroups;
+    private Button addGroup, groups, dashboardButton, refresh;
+    private ListView current, all;
+    private GroupListAdapter adapter;
+    private ArrayList<GroupObject> groupList = new ArrayList<>();
+
+    private static final String USERNAME_URL = ""; //Ask backend guys for this.
+    private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/groups";
+
+    protected void onCreate(Bundle savedInstanceState){
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.group_dashboard);
+
+
+        //initializes the variables
+        greeting = findViewById(R.id.greetingText);
+        currentGroups = findViewById(R.id.currentGroupsText);
+        currHeader = findViewById(R.id.currentGroupsHeader);
+        allGroups = findViewById(R.id.allGroupsHeader);
+
+        addGroup = findViewById(R.id.addGroupButton);
+        groups = findViewById(R.id.groupsButton);
+        dashboardButton = findViewById(R.id.dashboardButton);
+        refresh = findViewById(R.id.refreshButton);
+
+        current = findViewById(R.id.currentGroupsListView);
+        all = findViewById(R.id.allGroupsListView);
+
+       adapter = new GroupListAdapter(this, new ArrayList<>());
+       current.setAdapter(adapter);
+       all.setAdapter(adapter);
+
+        //when the user clicks this button, it will bring them to the add group page.
+        addGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(GroupDashboard.this, AddGroup.class);
+                startActivity(intent);
+            }
+        });
+
+        //when the user clicks this button, it will bring them to the group page.
+        groups.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(GroupDashboard.this, GroupDashboard.class);
+                startActivity(intent);
+            }
+        });
+
+        //when the user clicks this button, it will bring them to the main dashboard.
+        dashboardButton.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View view) {
+                Intent intent = new Intent(GroupDashboard.this, Dashboard.class);
+                startActivity(intent);
+            }
+        });
+
+        //when the user clicks this button, it will get the groups and display them in the list.
+        refresh.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View view) {
+                getGroups();
+            }
+        });
+    }
+
+    private void getGroups() {
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+                Request.Method.GET,
+                JSONARRAY,
+                null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        groupList.clear();
+
+                        // Parse the JSON response and add it to the group list
+                        for (int i = 0; i < response.length(); i++) {
+                            try {
+                                JSONObject group = response.getJSONObject(i);
+                                String name = group.getString("name");
+                                String description = group.getString("description");
+
+                                // Create a GroupObject and add it to the list
+                                GroupObject groupObject = new GroupObject(name, description);
+                                groupList.add(groupObject);
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                                Toast.makeText(GroupDashboard.this, "Error parsing data", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(getApplicationContext(), "Failed to fetch groups", Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+        // Add the request to the Volley request queue
+        Volley.newRequestQueue(this).add(jsonArrayRequest);
+    }
+
+}
