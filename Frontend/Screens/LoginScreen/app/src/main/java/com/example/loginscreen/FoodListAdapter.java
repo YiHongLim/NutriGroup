@@ -97,7 +97,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                         modifyClicked = false;
                         serv.setText(editServings.getText());
                         editServings.setText("");
-                        updateFoodInDatabase(item.getName(), item, item.getServings());
+                        updateFoodInDatabase(Integer.toString(item.getId()), item, item.getServings());
 
                     } catch (NumberFormatException e) {
                         serv.setVisibility(View.VISIBLE);
@@ -114,13 +114,18 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         return convertView;
     }
 
-    private void updateFoodInDatabase(String foodName, FoodItemObject item, int servings) {
-        String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12";  // Replace with your API URL
+    private void updateFoodInDatabase(String id, FoodItemObject item, int servings) {
+        String url = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
 
         // Create a JSONObject with the updated values
         JSONObject params = new JSONObject();
         try {
-            params.put("calories", servings);  // Update with other fields as necessary
+            params.put("servingSize", servings);
+            params.put("calories", item.getCals());
+            params.put("protein", item.getProtein());
+            params.put("carbohydrates", item.getCarbs());
+            params.put("fat", item.getFat());
+            params.put("name", item.getName());  // Make sure the name is updated too
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -135,8 +140,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                     public void onResponse(JSONObject response) {
                         // Handle success response
                         Toast.makeText(context, "Item updated successfully", Toast.LENGTH_SHORT).show();
-                        // Update local data or UI if necessary
-                        item.updateServings(servings);  // Update the item in the adapter
+                        item.updateServings(servings);  // Update the item locally
                         notifyDataSetChanged();  // Refresh the ListView
                     }
                 },
@@ -151,6 +155,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         // Add the request to the request queue
         VolleySingleton.getInstance(context).addToRequestQueue(putRequest);
     }
+
 
 
     // Method to delete the item from the database and update the ListView

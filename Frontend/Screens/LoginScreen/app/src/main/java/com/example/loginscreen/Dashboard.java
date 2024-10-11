@@ -49,7 +49,9 @@ public class Dashboard extends AppCompatActivity {
     // get user name
     private static final String URL_JSON_NAME = "";
     // for food, its a get, del, put, and post
-    private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
+    private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
+
+    // private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
     private static final String URL_JSON_ARRAY_PUT = "";
 
 
@@ -140,9 +142,6 @@ public class Dashboard extends AppCompatActivity {
             carbs.setText(b);
             fat.setText(f);
 
-
-
-
         }
     }
 
@@ -166,14 +165,15 @@ public class Dashboard extends AppCompatActivity {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 String name = jsonObject.getString("name");
+                                int id = Integer.parseInt(jsonObject.getString("id"));
                                 double calories = Double.parseDouble(jsonObject.getString("calories"));
                                 double fat = Double.parseDouble(jsonObject.getString("fat"));
                                 double carbohydrates = Double.parseDouble(jsonObject.getString("carbohydrates"));
                                 double protein = Double.parseDouble(jsonObject.getString("protein"));
-                                int servings = Integer.parseInt(jsonObject.getString("servings"));
+                                int servings = Integer.parseInt(jsonObject.getString("servingSize"));
 
 
-                                FoodItemObject foodItem = new FoodItemObject(name, calories, protein, carbohydrates, fat, servings);
+                                FoodItemObject foodItem = new FoodItemObject(id, name, calories, protein, carbohydrates, fat, servings);
                                 totalList.add(foodItem);
                                 adapter.add(foodItem);
                             } catch (JSONException e) {
@@ -244,8 +244,4 @@ public class Dashboard extends AppCompatActivity {
         goBack = findViewById(R.id.goBack);
 
     }
-
-
-
-
 }

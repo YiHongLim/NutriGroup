@@ -38,8 +38,8 @@ public class AddFood extends AppCompatActivity{
 
     Button goBack, add;
     EditText name, cal, pro, carb, fat, serv;
-    //String URL_JSON_ARRAY_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info";
-    String URL_JSON_ARRAY_POST = "https://coms-3090-071.class.las.iastate.edu/newFood";
+    String URL_JSON_ARRAY_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/newFood";
+    //String URL_JSON_ARRAY_POST = "https://coms-3090-071.class.las.iastate.edu/newFood";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_food);
@@ -76,11 +76,11 @@ public class AddFood extends AppCompatActivity{
 
                         JSONObject postObj = new JSONObject();
                         postObj.put("name", name.getText().toString());
-                        postObj.put("calories", cal.getText().toString());
-                        postObj.put("carbohydrates", carb.getText().toString());
-                        postObj.put("protein", pro.getText().toString());
-                        postObj.put("fat", fat.getText().toString());
-                        postObj.put("servingSize", serv.getText().toString());
+                        postObj.put("calories", Integer.parseInt(cal.getText().toString()));
+                        postObj.put("carbohydrates", Integer.parseInt(carb.getText().toString()));
+                        postObj.put("protein", Integer.parseInt(pro.getText().toString()));
+                        postObj.put("fat", Integer.parseInt(fat.getText().toString()));
+                        postObj.put("servingSize", Integer.parseInt(serv.getText().toString()));
 
 
 

@@ -25,7 +25,6 @@
         android:layout_below="@id/banner_image"
         />
 
-    <!-- Username Label -->
     <TextView
         android:id="@+id/username_label"
         android:layout_width="wrap_content"
@@ -35,7 +34,6 @@
         android:layout_marginTop="16dp"
         android:layout_alignStart="@id/username_edit" />
 
-    <!-- Username EditText -->
     <EditText
         android:id="@+id/username_edit"
         android:layout_width="wrap_content"

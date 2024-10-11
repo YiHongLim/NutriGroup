@@ -169,7 +169,7 @@ public class LoginScreen extends AppCompatActivity {
 
                                 // pass username/id into dashboard
                                 Intent intent = new Intent(LoginScreen.this, NavScreen.class);
-                                intent.putExtra("USERID", id);
+                                intent.putExtra("USERID", "1");
                                 startActivity(intent);
                             } else {
                                 Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
