@@ -1,6 +1,6 @@
 package coms309_roundtrip.ApplicationUsers.user;
 
-import coms309_roundtrip.UserGroups.UserGroup;
+import coms309_roundtrip.groups.Group;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -22,14 +22,8 @@ public class ApplicationUser {
     @Column(nullable = false)
     private String email;
 
-
-    @ManyToMany
-    @JoinTable(
-            name = "user_group",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "group_id")
-    )
-    private List<UserGroup> userGroups;
+    @ManyToMany(mappedBy = "members")
+    private List<Group> groups;
 
     // Constructors
     public ApplicationUser() {}
@@ -73,12 +67,12 @@ public class ApplicationUser {
         this.email = email;
     }
 
-    public List<UserGroup> getGroups() {
-        return userGroups;
-    }
-
-    public void setGroups(List<UserGroup> userGroups) {
-        this.userGroups = userGroups;
-    }
+//    public List<UserGroup> getGroups() {
+//        return userGroups;
+//    }
+//
+//    public void setGroups(List<UserGroup> userGroups) {
+//        this.userGroups = userGroups;
+//    }
 
 }

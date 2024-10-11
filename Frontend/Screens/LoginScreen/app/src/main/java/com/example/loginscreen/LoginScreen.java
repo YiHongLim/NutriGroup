@@ -47,6 +47,7 @@ public class LoginScreen extends AppCompatActivity {
 
     Button login;
     Button signUp;
+    Button delete;
     EditText username, password;
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
@@ -66,6 +67,7 @@ public class LoginScreen extends AppCompatActivity {
         password = (EditText) findViewById(R.id.password);
         login = (Button) findViewById(R.id.loginButton);
         signUp = (Button) findViewById(R.id.registerButton);
+        delete = (Button) findViewById(R.id.deleteButton);
 
         // uncomment to test tracking user and pass
         user = (TextView) findViewById(R.id.user);
@@ -95,6 +97,16 @@ public class LoginScreen extends AppCompatActivity {
 
         });
 
+        delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View V) {
+                Intent intent = new Intent(LoginScreen.this, DeleteUser.class);
+                startActivity(intent);
+            }
+        });
+
+
+
         // Make json obj req when clicked
         login.setOnClickListener(new View.OnClickListener() {
 
@@ -117,7 +129,6 @@ public class LoginScreen extends AppCompatActivity {
                 */
                 //uncomment to function
                 else {
-                    // Use the username to set the API link
 
                     makeJsonObjReq();
 
@@ -149,9 +160,9 @@ public class LoginScreen extends AppCompatActivity {
 
                             /**
                              * uncomment to test response text
-                            user1.setText(reqUsername);
-                            pass1.setText(reqPassword);
-                            */
+                             user1.setText(reqUsername);
+                             pass1.setText(reqPassword);
+                             */
                             if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
                                 //startActivity(new Intent(LoginScreen.this, UserInfo.class));
