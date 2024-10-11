@@ -65,7 +65,6 @@ public class UserController {
         ApplicationUser user = new ApplicationUser();
         user.setFirstName(firstName);
         user.setLastName(lastName);
-        user.setEmailId(emailId);
         user.setPassword(encryptedPassword);
 
         ApplicationUser savedUser = userRepository.save(user);
@@ -88,6 +87,12 @@ public class UserController {
             if (updatedApplicationUserData.getEmail() != null && !updatedApplicationUserData.getEmail().isEmpty()) {
                 applicationUser.setEmail(updatedApplicationUserData.getEmail());
             }
+
+            // Update description if provided
+            if (updatedApplicationUserData.getDescription() != null) {
+                applicationUser.setDescription(updatedApplicationUserData.getDescription());
+            }
+
             ApplicationUser updatedApplicationUser = userRepository.save(applicationUser);
             return ResponseEntity.ok(updatedApplicationUser);
         }

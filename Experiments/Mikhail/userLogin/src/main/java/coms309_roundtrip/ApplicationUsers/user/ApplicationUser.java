@@ -32,6 +32,9 @@ public class ApplicationUser {
     @Column(nullable = false)
     private String email;
 
+    @Column(nullable = true)
+    private String description;
+
     @Setter
     @Getter
     private String firstName;
@@ -45,6 +48,7 @@ public class ApplicationUser {
     private boolean ifActive;
 
 
+
     @ManyToMany(mappedBy = "members")
     @JsonManagedReference  // Use this to manage the serialization
     private List<Group> groups;
@@ -52,12 +56,13 @@ public class ApplicationUser {
     // Constructors
     public ApplicationUser() {}
 
-    public ApplicationUser(String username, String password, String email, String firstName, String lastName, boolean ifActive) {
+    public ApplicationUser(String username, String password, String email, String firstName, String lastName, String description, boolean ifActive) {
         this.username = username;
         this.password = password;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.description = "";
         this.ifActive = ifActive;
     }
 
@@ -68,16 +73,12 @@ public class ApplicationUser {
         this.ifActive = ifActive;
     }
 
-    public void setEmailId(String emailId) { this.email = emailId; }
+    public List<Group> getGroups() {
+        return groups;
+    }
 
-    public String getEmailId() { return email; }
-
-    //    public List<UserGroup> getGroups() {
-//        return userGroups;
-//    }
-//
-//    public void setGroups(List<UserGroup> userGroups) {
-//        this.userGroups = userGroups;
-//    }
+    public void setGroups(List<Group> groups) {
+        this.groups = groups;
+    }
 
 }

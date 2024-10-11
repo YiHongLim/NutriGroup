@@ -39,13 +39,13 @@ public class UserloginApplication {
         return args -> {
             // Preload users
             ApplicationUser hong = userRepository.findByUsername("hong")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("hong", passwordEncoder.encode("hong123"), "hong@email.com", "Yi Hong", "Lim", true)));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("hong", passwordEncoder.encode("hong123"), "hong@email.com", "Yi Hong", "Lim", "i'm hong", true)));
 
             ApplicationUser janeSmith = userRepository.findByUsername("jane_smith")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com", "Jane", "Smith",true)));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com", "Jane", "Smith","i'm jane",true)));
 
             ApplicationUser aliceJones = userRepository.findByUsername("alice_jones")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com","Alice", "Jones", true)));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com","Alice", "Jones", "i'm alice", true)));
 
             // Preload groups
             if (groupRepository.findAll().isEmpty()) {
