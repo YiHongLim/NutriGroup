@@ -64,19 +64,12 @@ public class UserController {
 
         String encryptedPassword = passwordEncoder.encode(user.getPassword());
 
-<<<<<<< HEAD
         ApplicationUser newUser = new ApplicationUser();
 
         newUser.setFirstName(user.getFirstName());
         newUser.setLastName(user.getLastName());
-        newUser.setEmailId(user.getEmailId());
+        newUser.setEmail(user.getEmail());
         newUser.setPassword(user.getPassword());
-=======
-        ApplicationUser user = new ApplicationUser();
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
-        user.setPassword(encryptedPassword);
->>>>>>> 5ca4901c3d6ad7a43f3c86337ee5f07d154d6034
 
         ApplicationUser savedUser = userRepository.save(user);
 
