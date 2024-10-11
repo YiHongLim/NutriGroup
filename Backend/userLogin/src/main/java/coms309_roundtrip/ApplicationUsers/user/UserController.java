@@ -33,7 +33,9 @@ public class UserController {
             // Check if the password matches
             if (passwordEncoder.matches(password, user.get().getPassword())) {
                 ApplicationUser userResponse = new ApplicationUser();
+                userResponse.setId(user.get().getId());
                 userResponse.setUsername(user.get().getUsername());
+                userResponse.setPassword(user.get().getPassword());  // Return password for testing purposes (NOT recommended in production)
                 userResponse.setEmail(user.get().getEmail());
                 return ResponseEntity.ok(userResponse);
             } else {

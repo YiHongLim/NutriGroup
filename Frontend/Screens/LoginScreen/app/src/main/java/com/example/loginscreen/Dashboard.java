@@ -112,10 +112,13 @@ public class Dashboard extends AppCompatActivity {
 
         if (!totalList.isEmpty()) {
             for (FoodItemObject foodItem : totalList) {
-                calTotal += Double.parseDouble(foodItem.getCals());
-                proteinTotal += Double.parseDouble(foodItem.getProtein());
-                fatTotal += Double.parseDouble(foodItem.getFat());
-                carbTotal += Double.parseDouble(foodItem.getCarbs());
+                int multiplier = Integer.parseInt(foodItem.getServings());
+
+
+                calTotal += multiplier * Double.parseDouble(foodItem.getCals());
+                proteinTotal += multiplier * Double.parseDouble(foodItem.getProtein());
+                fatTotal += multiplier * Double.parseDouble(foodItem.getFat());
+                carbTotal += multiplier * Double.parseDouble(foodItem.getCarbs());
             }
 
             String c = String.valueOf(calTotal); // Convert to String
@@ -150,8 +153,9 @@ public class Dashboard extends AppCompatActivity {
                                 String fat = jsonObject.getString("fat");
                                 String carbohydrates = jsonObject.getString("carbohydrates");
                                 String protein = jsonObject.getString("protein");
+                                String servings = jsonObject.getString("servings");
 
-                                FoodItemObject foodItem = new FoodItemObject(name, calories, protein, carbohydrates, fat);
+                                FoodItemObject foodItem = new FoodItemObject(name, calories, protein, carbohydrates, fat, servings);
                                 totalList.add(foodItem);
                                 adapter.add(foodItem);
                             } catch (JSONException e) {

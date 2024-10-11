@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import com.android.volley.AuthFailureError;
+import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -51,13 +52,9 @@ public class LoginScreen extends AppCompatActivity {
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
     TextView user, pass, user1, pass1;
+    //public final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//login?id=1";
+    public String URL_GET_REQ = "";
 
-    /**
-     * Use the mock server on postman 1st, then use the SQL DB when it works
-     * POSTMAN IS WORKING
-     *     USE SQL ENDPOINT ONCE READY
-     */
-    public static final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//login?id=1";
 
 
     @Override
@@ -132,6 +129,7 @@ public class LoginScreen extends AppCompatActivity {
                 */
                 //uncomment to function
                 else {
+
                     makeJsonObjReq();
 
                 }
@@ -141,6 +139,10 @@ public class LoginScreen extends AppCompatActivity {
 
     // Set on click listener for login button, create GET methods.
     private void makeJsonObjReq () {
+        String usernameParam = enteredUser;
+        String passwordParam = enteredPass;
+        URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/login?username=" + usernameParam + "&password=" + passwordParam;
+
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL_GET_REQ,
@@ -150,8 +152,12 @@ public class LoginScreen extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         try {
-                            reqUsername = response.getString("username");
-                            reqPassword = response.getString("password");
+
+                              reqUsername = response.getString("username");
+                              reqPassword = response.getString("password");
+                              String id = response.getString("id");
+
+
                             /**
                              * uncomment to test response text
                              user1.setText(reqUsername);
@@ -160,7 +166,11 @@ public class LoginScreen extends AppCompatActivity {
                             if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
                                 //startActivity(new Intent(LoginScreen.this, UserInfo.class));
-                                startActivity(new Intent(LoginScreen.this, Dashboard.class));
+
+                                // pass username/id into dashboard
+                                Intent intent = new Intent(LoginScreen.this, NavScreen.class);
+                                intent.putExtra("USERID", id);
+                                startActivity(intent);
                             } else {
                                 Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
                             }
@@ -195,6 +205,8 @@ public class LoginScreen extends AppCompatActivity {
                 return params;
             }
         };
+
+
 
         // Need to remember to add this every time
         Volley.newRequestQueue(this).add(jsonObjReq);

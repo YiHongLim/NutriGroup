@@ -133,12 +133,34 @@
                 />
         </LinearLayout>
 
+        <LinearLayout android:id="@+id/servingSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            tools:ignore="MissingConstraints"
+            android:layout_below="@+id/fat"
+            android:layout_marginTop="20dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Serving Size: "
+                android:layout_marginTop="10dp"
+                android:textSize="30sp"
+                />
+
+            <EditText android:id="@+id/serving_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="10dp"
+                />
+        </LinearLayout>
+
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_below="@+id/fat"
+            android:layout_below="@+id/servingSize"
             android:layout_marginTop="50dp">
 
             <Button android:id="@+id/add_food_button"
