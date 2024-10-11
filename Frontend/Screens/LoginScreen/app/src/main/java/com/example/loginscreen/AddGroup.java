@@ -44,7 +44,8 @@ public class AddGroup extends AppCompatActivity {
         EditText descedit, nameedit;
         Button back, add;
         String gstring, dstring;
-        String URL_JSON_ARRAY_POST = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/addGroups";
+       //String URL_JSON_ARRAY_POST = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/addgroups";
+        String URL_JSON_ARRAY_POST = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
 
         protected void onCreate(Bundle SavedInstanceState) {
                 super.onCreate(SavedInstanceState);
@@ -78,7 +79,7 @@ public class AddGroup extends AppCompatActivity {
 
         private void addToDatabase() {
 
-                //first, change each edit text into a string
+                //changes edit text into a string
                 gstring = nameedit.toString();
                 dstring = descedit.toString();
 
@@ -91,7 +92,7 @@ public class AddGroup extends AppCompatActivity {
                 } catch (JSONException e) {
                         e.printStackTrace();
                         Toast.makeText(getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
-                        return;  // Exit method if an exception occurs
+                        return;
                 }
 
                 JsonObjectRequest request = new JsonObjectRequest(
