@@ -80,7 +80,8 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
     }
 
     private void GroupUpdate(String groupSize, GroupObject item, String newGroupSize) {
-        String UPDATE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/joinGroup"; //Place URL FROM HONG HERE.
+        String UPDATE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/joinGroup";
+        //String UPDATE_URL = "http://coms3090-071.class.las.iastate.edu:8080/groups/{id}";//Place URL FROM HONG HERE.
 
         JSONObject object = new JSONObject();
         try {
@@ -114,6 +115,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
 
     private void deleteGroupDB(String name) {
         String DELETE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteGroup"; //GET THIS URL FROM HONG
+        //String DELETE_URL = "http://coms3090-071.class.las.iastate.edu:8080/groups/{id}"
 
         JSONObject deleteGroup = new JSONObject();
         try {
