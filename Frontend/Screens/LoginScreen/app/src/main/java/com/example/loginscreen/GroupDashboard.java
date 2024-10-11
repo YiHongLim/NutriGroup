@@ -66,10 +66,6 @@ public class GroupDashboard extends AppCompatActivity {
         current = findViewById(R.id.currentGroupsListView);
         all = findViewById(R.id.allGroupsListView);
 
-       adapter = new GroupListAdapter(this, new ArrayList<>());
-       current.setAdapter(adapter);
-       all.setAdapter(adapter);
-
         //when the user clicks this button, it will bring them to the add group page.
         addGroup.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -131,6 +127,10 @@ public class GroupDashboard extends AppCompatActivity {
                                 Toast.makeText(GroupDashboard.this, "Error parsing data", Toast.LENGTH_SHORT).show();
                             }
                         }
+                        adapter = new GroupListAdapter(GroupDashboard.this, groupList);
+
+                        current.setAdapter(adapter);
+                        all.setAdapter(adapter);
                         adapter.notifyDataSetChanged();
                     }
                 },
@@ -143,6 +143,8 @@ public class GroupDashboard extends AppCompatActivity {
         );
         // Add the request to the Volley request queue
         Volley.newRequestQueue(this).add(jsonArrayRequest);
+
+
     }
 
 }

@@ -36,19 +36,19 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
 
     @NonNull
     @Override
-    public View getView(int pos, View v, @NonNull ViewGroup p) {
+    public View getView(int pos, View convertView, @NonNull ViewGroup p) {
         GroupObject item = getItem(pos);
 
-        if (v == null) {
-            v = LayoutInflater.from(getContext()).inflate(R.layout.group_list_layout, p, false);
+        if (convertView == null) {
+            convertView = LayoutInflater.from(getContext()).inflate(R.layout.group_list_layout, p, false);
 
         }
 
-        TextView name = v.findViewById(R.id.group_name);
-        TextView groupsize = v.findViewById(R.id.groupSizeValue);
-        TextView description = v.findViewById(R.id.description_text);
-        Button joinGroup = v.findViewById(R.id.joinButton);
-        Button deleteGroup = v.findViewById(R.id.deleteButton);
+        TextView name = convertView.findViewById(R.id.groupName);
+        TextView groupsize = convertView.findViewById(R.id.groupSizeValue);
+        TextView description = convertView.findViewById(R.id.description_text);
+        Button joinGroup = convertView.findViewById(R.id.joinButton);
+        Button deleteGroup = convertView.findViewById(R.id.deleteButton);
 
         assert item != null; //checks to ensure that the value of the item is not null
 
@@ -76,11 +76,11 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
             }
         });
 
-        return v;
+        return convertView;
     }
 
     private void GroupUpdate(String groupSize, GroupObject item, String newGroupSize) {
-        String UPDATE_URL = ""; //Place URL FROM HONG HERE.
+        String UPDATE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/increaseGroupSize"; //Place URL FROM HONG HERE.
 
         JSONObject object = new JSONObject();
         try {
@@ -113,7 +113,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
     }
 
     private void deleteGroupDB(String name, int pos) {
-        String DELETE_URL = ""; //GET THIS URL FROM HONG
+        String DELETE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteUser"; //GET THIS URL FROM HONG
         StringRequest delete = new StringRequest(
                 Request.Method.DELETE,
                 DELETE_URL,
