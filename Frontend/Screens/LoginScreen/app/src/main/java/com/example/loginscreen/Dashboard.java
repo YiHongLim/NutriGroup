@@ -121,16 +121,16 @@ public class Dashboard extends AppCompatActivity {
 
         if (!totalList.isEmpty()) {
             for (FoodItemObject foodItem : totalList) {
-                int multiplier = Integer.parseInt(foodItem.getServings());
 
 
-                calTotal += multiplier * Double.parseDouble(foodItem.getCals());
-                proteinTotal += multiplier * Double.parseDouble(foodItem.getProtein());
-                fatTotal += multiplier * Double.parseDouble(foodItem.getFat());
-                carbTotal += multiplier * Double.parseDouble(foodItem.getCarbs());
+
+                calTotal += foodItem.getCals();
+                proteinTotal += foodItem.getProtein();
+                fatTotal += foodItem.getFat();
+                carbTotal += foodItem.getCarbs();
             }
 
-            String c = String.valueOf(calTotal); // Convert to String
+            String c = String.valueOf(calTotal);
             String p = String.valueOf(proteinTotal);
             String f = String.valueOf(fatTotal);
             String b = String.valueOf(carbTotal);
@@ -139,6 +139,10 @@ public class Dashboard extends AppCompatActivity {
             protein.setText(p);
             carbs.setText(b);
             fat.setText(f);
+
+
+
+
         }
     }
 
@@ -162,11 +166,12 @@ public class Dashboard extends AppCompatActivity {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 String name = jsonObject.getString("name");
-                                String calories = jsonObject.getString("calories");
-                                String fat = jsonObject.getString("fat");
-                                String carbohydrates = jsonObject.getString("carbohydrates");
-                                String protein = jsonObject.getString("protein");
-                                String servings = jsonObject.getString("servings");
+                                double calories = Double.parseDouble(jsonObject.getString("calories"));
+                                double fat = Double.parseDouble(jsonObject.getString("fat"));
+                                double carbohydrates = Double.parseDouble(jsonObject.getString("carbohydrates"));
+                                double protein = Double.parseDouble(jsonObject.getString("protein"));
+                                int servings = Integer.parseInt(jsonObject.getString("servings"));
+
 
                                 FoodItemObject foodItem = new FoodItemObject(name, calories, protein, carbohydrates, fat, servings);
                                 totalList.add(foodItem);
