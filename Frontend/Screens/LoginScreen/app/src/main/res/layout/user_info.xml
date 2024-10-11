@@ -93,4 +93,15 @@
         android:text="Edit Profile"
         android:textColor="@android:color/white" />
 
+    <Button
+        android:id="@+id/goBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/edit_button"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="@color/design_default_color_primary"
+        android:text="Go Back"
+        android:textColor="@android:color/white" />
+
 </RelativeLayout>

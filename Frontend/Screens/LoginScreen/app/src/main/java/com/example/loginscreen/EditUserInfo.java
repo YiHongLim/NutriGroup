@@ -51,7 +51,6 @@ public class EditUserInfo extends AppCompatActivity {
     ImageView bannerImg, profileImg;
 
     EditText editUsername, editFull, editDisc, editEmail, editPassword;
-    TextView username, fullName, description, email, password;
     Button confirm;
 
     public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=1";
@@ -102,9 +101,7 @@ public class EditUserInfo extends AppCompatActivity {
         try {
             putData.put("username", editUsername.getText().toString());
             putData.put("email", editEmail.getText().toString());
-            putData.put("password", editPassword.getText().toString());
-            putData.put("full_name", editFull.getText().toString());
-            putData.put("description", editDisc.getText().toString());
+
 
         } catch (JSONException e) {
             e.printStackTrace();

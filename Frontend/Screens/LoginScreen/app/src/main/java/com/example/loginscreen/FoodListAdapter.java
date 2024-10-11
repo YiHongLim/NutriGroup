@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,6 +26,8 @@ import java.util.List;
 public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     private List<FoodItemObject> items;
     private Context context;
+    private boolean modifyClicked = false;
+
 
     public FoodListAdapter(Context context, List<FoodItemObject> items) {
         super(context, 0, items);
@@ -49,17 +52,22 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         TextView protein = convertView.findViewById(R.id.foodProteinValue);
         TextView carbs = convertView.findViewById(R.id.foodCarbsValue);
         TextView fat = convertView.findViewById(R.id.foodFatValue);
+        TextView serv = convertView.findViewById(R.id.servingsValue);
         Button deleteFood = convertView.findViewById(R.id.deleteButton);
         Button modify = convertView.findViewById(R.id.modifyButton);
+        EditText editServings = convertView.findViewById(R.id.modifyServings);
+
 
         assert item != null;  // Ensure item is not null
 
         // Populate the data into the template view using the data object
+        serv.setText(item.getServings());
         name.setText(item.getName());
         calories.setText(item.getCals());
         protein.setText(item.getProtein());
         carbs.setText(item.getCarbs());
         fat.setText(item.getFat());
+        editServings.setVisibility(View.INVISIBLE);
 
         // Set the onClickListener for the delete button
         deleteFood.setOnClickListener(new View.OnClickListener() {
@@ -75,8 +83,27 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
             @Override
             public void onClick(View view) {
                 // Call method to update calories
-                String newCaloriesValue = "200";
-                updateFoodInDatabase(item.getName().toString(), item, newCaloriesValue);
+                if(!modifyClicked) {
+                    serv.setVisibility(View.INVISIBLE);
+                    editServings.setVisibility(View.VISIBLE);
+                    modifyClicked = true;
+                } else {
+                    try {
+                        int newServings = Integer.parseInt(editServings.getText().toString());
+                        serv.setVisibility(View.VISIBLE);
+                        editServings.setVisibility(View.INVISIBLE);
+                        modifyClicked = false;
+                        editServings.setText("0");
+                        updateFoodInDatabase(item.getName(), item, item.getServings());
+
+                    } catch (NumberFormatException e) {
+                        serv.setVisibility(View.VISIBLE);
+                        editServings.setVisibility(View.INVISIBLE);
+                        modifyClicked = false;
+                        Toast.makeText(getContext().getApplicationContext(), "Enter a number", Toast.LENGTH_LONG).show();
+                    }
+                }
+
             }
         });
 
@@ -126,16 +153,26 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     // Method to delete the item from the database and update the ListView
     private void deleteItemFromDatabase(String name, int position) {
         //String url = "YOUR_API_URL_HERE/foods/" + name;  // Replace with your API URL
-        String  URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
-        StringRequest deleteRequest = new StringRequest(
+        final String URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
+
+        JSONObject deleteBody = new JSONObject();
+        try {
+            deleteBody.put("name", name);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context.getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+         JsonObjectRequest deleteRequest = new JsonObjectRequest(
                 Request.Method.DELETE,
                 URL_DEL,
-                new Response.Listener<String>() {
+                deleteBody,
+                new Response.Listener<JSONObject>() {
                     @Override
-                    public void onResponse(String response) {
+                    public void onResponse(JSONObject response) {
                         // Handle success response
                         Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
-
                         // Remove item from the list and notify adapter
                         items.remove(position);
                         notifyDataSetChanged();

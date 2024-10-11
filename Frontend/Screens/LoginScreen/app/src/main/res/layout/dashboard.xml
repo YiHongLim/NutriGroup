@@ -7,453 +7,461 @@
     android:layout_width="match_parent"
     android:orientation="vertical">
 
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/first_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="20sp"
+                    android:layout_marginRight="10dp"
+                    android:textColor="@color/black"
+                    android:text="Hello, {userFirstName}" />
+
+                <Button
+                    android:id="@+id/refresh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Refresh"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/goBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Back"
+                    android:textSize="13sp" />
+
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/cal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:textColor="@color/black"
+                    android:text="Calories: " />
+
+                <TextView
+                    android:id="@+id/cal_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:layout_toRightOf="@+id/cal"
+                    android:textColor="@color/black"
+                    android:text="0" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/cal_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Goal: " />
+
+                <TextView
+                    android:id="@+id/cal_goal_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/cal_goal"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="10" />
+
+                <TextView
+                    android:id="@+id/cal_perc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_toRightOf="@+id/cal_goal_num"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Percent of Goal: " />
+
+                <TextView
+                    android:id="@+id/cal_perc_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/cal_perc"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="10" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/cal_perc_num"
+                    android:textSize="20sp"
+                    android:text="%"
+                    android:textColor="@color/black" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/protein"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:textColor="@color/black"
+                    android:text="Protein: " />
+
+                <TextView
+                    android:id="@+id/protein_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:layout_toRightOf="@+id/protein"
+                    android:textColor="@color/black"
+                    android:text="0" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/protein_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Goal: " />
+
+                <TextView
+                    android:id="@+id/protein_goal_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/protein_goal"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="10000" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/protein_goal_num"
+                    android:textSize="20sp"
+                    android:text="g"
+                    android:layout_marginLeft="2dp"
+                    android:textColor="@android:color/darker_gray" />
+
+                <TextView
+                    android:id="@+id/protein_perc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_toRightOf="@+id/protein_goal_num"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Percent of Goal: " />
+
+                <TextView
+                    android:id="@+id/protein_perc_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/protein_perc"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="10" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/protein_perc_num"
+                    android:textSize="20sp"
+                    android:text="%"
+                    android:textColor="@color/black" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/carbs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:textColor="@color/black"
+                    android:text="Carbohydrates: " />
+
+                <TextView
+                    android:id="@+id/carbs_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:layout_toRightOf="@+id/carbs"
+                    android:textColor="@color/black"
+                    android:text="0" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/carb_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Goal: " />
+
+                <TextView
+                    android:id="@+id/carb_goal_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/carb_goal"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="200" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/carb_goal_num"
+                    android:textSize="20sp"
+                    android:text="g"
+                    android:layout_marginLeft="2dp"
+                    android:textColor="@android:color/darker_gray" />
+
+                <TextView
+                    android:id="@+id/carb_perc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_toRightOf="@+id/carb_goal_num"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Percent of Goal: " />
+
+                <TextView
+                    android:id="@+id/carb_perc_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/carb_perc"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="10" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/carb_perc_num"
+                    android:textSize="20sp"
+                    android:text="%"
+                    android:textColor="@android:color/darker_gray" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/fat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:textColor="@color/black"
+                    android:text="Fat: " />
+
+                <TextView
+                    android:id="@+id/fat_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="30sp"
+                    android:layout_toRightOf="@+id/fat"
+                    android:textColor="@color/black"
+                    android:text="0" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/fat_goal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Goal: " />
+
+                <TextView
+                    android:id="@+id/fat_goal_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/fat_goal"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="70" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/fat_goal_num"
+                    android:textSize="20sp"
+                    android:text="g"
+                    android:layout_marginLeft="2dp"
+                    android:textColor="@android:color/darker_gray" />
+
+                <TextView
+                    android:id="@+id/fat_perc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_toRightOf="@+id/fat_goal_num"
+                    android:textSize="20sp"
+                    android:textColor="@color/black"
+                    android:text="Percent of Goal: " />
+
+                <TextView
+                    android:id="@+id/fat_perc_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_toRightOf="@+id/fat_perc"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:text="10" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/fat_perc_num"
+                    android:textSize="20sp"
+                    android:text="%"
+                    android:textColor="@android:color/darker_gray" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp">
+
+
+                <TextView
+                    android:id="@+id/food_list"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Foods List: "
+                    android:textColor="@color/black"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/add_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="179dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toRightOf="@+id/food_list"
+                    android:text="Add Food"
+                    android:textSize="10sp" />
+
+                <ListView
+                    android:id="@+id/listView"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="80dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@android:color/darker_gray" />
+            </RelativeLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Navbar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <TextView android:id="@+id/first_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:text="Hello, {userFirstName}"
-            />
-
-
-        <Button android:id="@+id/refresh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="5dp"
-            android:text="Refresh"
-            android:textSize="13sp"
-            />
-    </LinearLayout>
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        >
-        <TextView android:id="@+id/cal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:text="Calories: " />
-
-        <TextView
-            android:id="@+id/cal_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:layout_toRightOf="@+id/cal"
-            android:textColor="@color/black"
-            android:text="0" />
-
-    </RelativeLayout>
-
-
-
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-
-
-        <TextView
-            android:id="@+id/cal_goal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Goal: "
-            />
-
-        <TextView
-            android:id="@+id/cal_goal_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/cal_goal"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="10"
-            />
-
-        <TextView
-            android:id="@+id/cal_perc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:layout_toRightOf="@+id/cal_goal_num"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Percent of Goal: "
-            />
-
-        <TextView
-            android:id="@+id/cal_perc_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/cal_perc"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="10"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/cal_perc_num"
-            android:textSize="20sp"
-            android:text="%"
-            android:textColor="@color/black"
-            />
-    </RelativeLayout>
-
-    <!-- Protein Section -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        >
-        <TextView android:id="@+id/protein"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:text="Protein: " />
-
-        <TextView
-            android:id="@+id/protein_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:layout_toRightOf="@+id/protein"
-            android:textColor="@color/black"
-            android:text="0" />
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-        <TextView
-            android:id="@+id/protein_goal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Goal: "
-            />
-
-        <TextView
-            android:id="@+id/protein_goal_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/protein_goal"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="10000"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/protein_goal_num"
-            android:textSize="20sp"
-            android:text="g"
-            android:layout_marginLeft="2dp"
-            android:textColor="@android:color/darker_gray"
-            />
-
-        <TextView
-            android:id="@+id/protein_perc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:layout_toRightOf="@+id/protein_goal_num"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Percent of Goal: "
-            />
-
-        <TextView
-            android:id="@+id/protein_perc_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/protein_perc"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="10"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/protein_perc_num"
-            android:textSize="20sp"
-            android:text="%"
-            android:textColor="@android:color/darker_gray"
-            />
-    </RelativeLayout>
-
-    <!-- Carbohydrates Section -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        >
-        <TextView android:id="@+id/carbs"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:text="Carbohydrates: " />
-
-        <TextView
-            android:id="@+id/carbs_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:layout_toRightOf="@+id/carbs"
-            android:textColor="@color/black"
-            android:text="0" />
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-        <TextView
-            android:id="@+id/carb_goal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Goal: "
-            />
-
-        <TextView
-            android:id="@+id/carb_goal_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/carb_goal"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="300"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/carb_goal_num"
-            android:textSize="20sp"
-            android:text="g"
-            android:layout_marginLeft="2dp"
-            android:textColor="@android:color/darker_gray"
-            />
-
-        <TextView
-            android:id="@+id/carb_perc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:layout_toRightOf="@+id/carb_goal_num"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Percent of Goal: "
-            />
-
-        <TextView
-            android:id="@+id/carb_perc_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/carb_perc"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="10"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/carb_perc_num"
-            android:textSize="20sp"
-            android:text="%"
-            android:textColor="@android:color/darker_gray"
-            />
-    </RelativeLayout>
-
-    <!-- Fat Section -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        >
-        <TextView android:id="@+id/fat"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:text="Fat: " />
-
-        <TextView
-            android:id="@+id/fat_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="30sp"
-            android:layout_toRightOf="@+id/fat"
-
-            android:textColor="@color/black"
-            android:text="0" />
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-        <TextView
-            android:id="@+id/fat_goal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Goal: "
-            />
-
-        <TextView
-            android:id="@+id/fat_goal_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/fat_goal"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="70"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/fat_goal_num"
-            android:textSize="20sp"
-            android:text="g"
-            android:layout_marginLeft="2dp"
-            android:textColor="@android:color/darker_gray"
-            />
-
-        <TextView
-            android:id="@+id/fat_perc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:layout_toRightOf="@+id/fat_goal_num"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Percent of Goal: "
-            />
-
-        <TextView
-            android:id="@+id/fat_perc_num"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:layout_toRightOf="@+id/fat_perc"
-            android:textSize="20sp"
-            android:textColor="@android:color/darker_gray"
-            android:text="10"
-            />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/fat_perc_num"
-            android:textSize="20sp"
-            android:text="%"
-            android:textColor="@android:color/darker_gray"
-            />
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        >
-        <TextView android:id="@+id/food_list"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:layout_marginLeft="10dp"
-            android:textSize="20sp"
-            android:textColor="@color/black"
-            android:text="Foods List: "
-            />
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_gravity="bottom">
 
         <Button
-            android:id="@+id/add_button"
-            android:layout_width="wrap_content"
-            android:layout_height="33dp"
-            android:layout_alignParentTop="true"
-            android:layout_marginLeft="186dp"
-            android:layout_toRightOf="@+id/food_list"
-            android:text="Add Food"
-            android:textSize="10sp" />
+            android:id="@+id/nav_dashboard"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Dashboard" />
 
-
-
-            <ListView android:id="@+id/listView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:layout_marginTop="40dp"
-                android:background="@android:color/darker_gray"
-                >
-
-            </ListView>
-
-
-
-    </RelativeLayout>
-
-
-
+        <Button
+            android:id="@+id/nav_groups"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Groups" />
+    </LinearLayout>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

@@ -39,7 +39,7 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, delete, modify;
+    private Button addFood, refresh, dashboard, groups, goBack;
 
     private FoodListAdapter adapter;
     private ListView listView;
@@ -62,6 +62,15 @@ public class Dashboard extends AppCompatActivity {
         adapter = new FoodListAdapter(this, new ArrayList<>());
         listView.setAdapter(adapter);
 
+
+
+        goBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Dashboard.this, NavScreen.class));
+            }
+        });
+
         // when the user refreshes, iterate through each food and add up macros then update dashboard
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -82,12 +91,28 @@ public class Dashboard extends AppCompatActivity {
             }
         });
 
+        //when the user clicks on the dashboard button, it brings them to the dashboard class.
+        dashboard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                startActivity(new Intent(Dashboard.this, Dashboard.class));
+            }
+        });
+
+        //when the user clicks on groups, it brings them to the group dashboard.
+        groups.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                startActivity(new Intent(Dashboard.this, GroupDashboard.class));
+            }
+        });
+
+
+
 
     }
-
-
-
-
 
 
     // updates when refresh
@@ -96,10 +121,13 @@ public class Dashboard extends AppCompatActivity {
 
         if (!totalList.isEmpty()) {
             for (FoodItemObject foodItem : totalList) {
-                calTotal += Double.parseDouble(foodItem.getCals());
-                proteinTotal += Double.parseDouble(foodItem.getProtein());
-                fatTotal += Double.parseDouble(foodItem.getFat());
-                carbTotal += Double.parseDouble(foodItem.getCarbs());
+                int multiplier = Integer.parseInt(foodItem.getServings());
+
+
+                calTotal += multiplier * Double.parseDouble(foodItem.getCals());
+                proteinTotal += multiplier * Double.parseDouble(foodItem.getProtein());
+                fatTotal += multiplier * Double.parseDouble(foodItem.getFat());
+                carbTotal += multiplier * Double.parseDouble(foodItem.getCarbs());
             }
 
             String c = String.valueOf(calTotal); // Convert to String
@@ -134,8 +162,9 @@ public class Dashboard extends AppCompatActivity {
                                 String fat = jsonObject.getString("fat");
                                 String carbohydrates = jsonObject.getString("carbohydrates");
                                 String protein = jsonObject.getString("protein");
+                                String servings = jsonObject.getString("servings");
 
-                                FoodItemObject foodItem = new FoodItemObject(name, calories, protein, carbohydrates, fat);
+                                FoodItemObject foodItem = new FoodItemObject(name, calories, protein, carbohydrates, fat, servings);
                                 totalList.add(foodItem);
                                 adapter.add(foodItem);
                             } catch (JSONException e) {
@@ -200,6 +229,10 @@ public class Dashboard extends AppCompatActivity {
         refresh = findViewById(R.id.refresh);
 
         listView = findViewById(R.id.listView);
+
+        dashboard = findViewById(R.id.nav_dashboard);
+        groups = findViewById(R.id.nav_groups);
+        goBack = findViewById(R.id.goBack);
 
     }
 
