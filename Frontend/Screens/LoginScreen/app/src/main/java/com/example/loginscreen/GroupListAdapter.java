@@ -1,0 +1,135 @@
+package com.example.loginscreen;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.List;
+
+public class GroupListAdapter extends ArrayAdapter<GroupObject> {
+
+    private List<GroupObject> items;
+    private Context context;
+
+    public GroupListAdapter(Context context, List<GroupObject> items) {
+        super(context, 0, items);
+        this.context = context;
+        this.items = items;
+    }
+
+    public View getListView(int pos, View v, @NonNull ViewGroup p) {
+        GroupObject item = getItem(pos);
+
+        if (v == null) {
+            v = LayoutInflater.from(getContext()).inflate(R.layout.group_list_layout, p, false);
+
+        }
+
+        TextView name = v.findViewById(R.id.group_name);
+        TextView groupsize = v.findViewById(R.id.groupSizeValue);
+        Button joinGroup = v.findViewById(R.id.joinButton);
+        Button deleteGroup = v.findViewById(R.id.deleteButton);
+
+        assert item != null; //checks to ensure that the value of the item is not null
+
+        name.setText(item.getName());
+        groupsize.setText(item.getGroupsize());
+
+        //sets an on click listener for when a user clicks on the join group button
+        joinGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String gs = groupsize.getText().toString();
+                int ngs = Integer.parseInt(gs);
+                ngs = ngs + 1;
+                groupsize.setText(String.valueOf(ngs));
+                GroupUpdate(item.getName().toString(), item, groupsize.toString());
+            }
+        });
+
+        //sets a click listener for when the user wants to delete a group
+        deleteGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                deleteGroupDB(item.getName(), pos);
+            }
+        });
+
+        return v;
+    }
+
+    private void GroupUpdate(String groupSize, GroupObject item, String newGroupSize) {
+        String UPDATE_URL = ""; //Place URL FROM HONG HERE.
+
+        JSONObject object = new JSONObject();
+        try {
+            object.put("groupsize", newGroupSize);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest put = new JsonObjectRequest(
+                Request.Method.PUT,
+                UPDATE_URL,
+                object,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Toast.makeText(context, "Item was successfully updated", Toast.LENGTH_SHORT).show();
+                        item.updateGroupSize(newGroupSize);
+                        notifyDataSetChanged();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(context, "Error updating item: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        Volley.newRequestQueue(context).add(put);
+
+    }
+
+    private void deleteGroupDB(String name, int pos) {
+        String DELETE_URL = ""; //GET THIS URL FROM HONG
+        StringRequest delete = new StringRequest(
+                Request.Method.DELETE,
+                DELETE_URL,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(context, "Item has successfully been deleted", Toast.LENGTH_SHORT).show();
+                        items.remove(pos);
+                        notifyDataSetChanged();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(context, "Failed to delete the item", Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+
+        Volley.newRequestQueue(context).add(delete);
+    }
+}
+
