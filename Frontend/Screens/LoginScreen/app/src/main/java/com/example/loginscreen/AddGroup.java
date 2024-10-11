@@ -87,6 +87,7 @@ public class AddGroup extends AppCompatActivity {
                 try {
                        postBody.put("group name", gstring);
                        postBody.put("description:", dstring);
+                       postBody.put("groupsize:", "1"); //sets the value as 1, since you created the group, you are the only member.
                 } catch (JSONException e) {
                         e.printStackTrace();
                         Toast.makeText(getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
