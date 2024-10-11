@@ -75,7 +75,7 @@ public class UserController {
     }
 
     // Update user details
-    @PutMapping("/{id}/edit")
+    @PutMapping("user/{id}/edit")
     public ResponseEntity<ApplicationUser> updateUser(@PathVariable Long id, @RequestBody ApplicationUser updatedApplicationUserData) {
         Optional<ApplicationUser> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
