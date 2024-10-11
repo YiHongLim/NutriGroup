@@ -40,7 +40,7 @@ public class RegisterScreen extends AppCompatActivity {
     //Initializes the postman server, doing this for now until the first table is complete
     //GIT WORKS, Just Need to work with Backend to Setup.
     public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
-
+    // public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/register";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -1,20 +1,19 @@
 package com.example.loginscreen;
 
 public class FoodItemObject {
-    private String name;
-    private String cals;
-    private String protein;
-    private String carbs;
-    private String fat;
+    private String name, cals, protein, carbs, fat, servings;
+
+
 
 
     // creates a new FoodItemObject, used in the adapter
-    public FoodItemObject (String name, String cals, String protein, String carbs, String fat){
+    public FoodItemObject (String name, String cals, String protein, String carbs, String fat, String servings){
         this.name = name;
         this.cals = cals;
         this.protein = protein;
         this.carbs = carbs;
         this.fat = fat;
+        this.servings = servings;
     }
 
 
@@ -29,6 +28,8 @@ public class FoodItemObject {
 
     public String getFat() { return fat; }
 
+    public String getServings(){ return servings; }
+
     public  void updateName(String newName) { name = newName; }
 
     public  void updateCals(String newCals) { cals = newCals; }
@@ -38,5 +39,7 @@ public class FoodItemObject {
     public  void updateCarbs(String newCarbs) { carbs = newCarbs; }
 
     public  void updateFat(String newFat) { fat = newFat; }
+
+    public void updateServings(String newServings) { servings = newServings; }
 
 }

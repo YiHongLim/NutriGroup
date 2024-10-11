@@ -37,9 +37,9 @@ import java.util.Map;
 public class AddFood extends AppCompatActivity{
 
     Button goBack, add;
-    EditText name, cal, pro, carb, fat;
-    String URL_JSON_ARRAY_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info";
-
+    EditText name, cal, pro, carb, fat, serv;
+    //String URL_JSON_ARRAY_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info";
+    String URL_JSON_ARRAY_POST = "https://coms-3090-071.class.las.iastate.edu/newFood";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_food);
@@ -60,7 +60,8 @@ public class AddFood extends AppCompatActivity{
                 cal.getText().toString().isEmpty() ||
                 pro.getText().toString().isEmpty() ||
                 carb.getText().toString().isEmpty() ||
-                fat.getText().toString().isEmpty()) {
+                fat.getText().toString().isEmpty() ||
+                serv.getText().toString().isEmpty()) {
                     Toast.makeText(getApplicationContext(), "At least one field is empty", Toast.LENGTH_LONG).show();
                 } else {
                     // Now check if the macros (cal, pro, carb, fat) contain valid numbers
@@ -70,6 +71,7 @@ public class AddFood extends AppCompatActivity{
                         double protein = Double.parseDouble(pro.getText().toString());
                         double carbohydrates = Double.parseDouble(carb.getText().toString());
                         double fats = Double.parseDouble(fat.getText().toString());
+                        double seringSize = Double.parseDouble(serv.getText().toString());
 
 
                         // If parsing was successful, proceed with adding the item
@@ -80,6 +82,7 @@ public class AddFood extends AppCompatActivity{
                         postObj.put("carbohydrates", carb.getText().toString());
                         postObj.put("protein", pro.getText().toString());
                         postObj.put("fat", fat.getText().toString());
+                        postObj.put("servingSize", serv.getText().toString());
 
 
 
@@ -171,6 +174,7 @@ public class AddFood extends AppCompatActivity{
         pro = findViewById(R.id.user_protein);
         carb = findViewById(R.id.user_carbs);
         fat = findViewById(R.id.user_fat);
+        serv = findViewById(R.id.serving_size);
 
     }
 }
