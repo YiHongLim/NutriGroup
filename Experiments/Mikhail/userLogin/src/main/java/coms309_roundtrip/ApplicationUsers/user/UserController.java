@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/users")
 public class UserController {
 
     @Autowired
@@ -19,14 +20,14 @@ public class UserController {
     private PasswordEncoder passwordEncoder;
 
     // List all users
-    @GetMapping("/users")
+    @GetMapping()
     public ResponseEntity<List<ApplicationUser>> listAllUsers() {
         List<ApplicationUser> applicationUsers = userRepository.findAll();
         return ResponseEntity.ok(applicationUsers);
     }
 
-    @GetMapping(path = "/users/{id}")
-    Optional<ApplicationUser> getUserById(@PathVariable Long id){
+    @GetMapping(path = "/{id}")
+    Optional<ApplicationUser> getUserById( @PathVariable Long id){
         return userRepository.findById(id);
     }
 
@@ -36,9 +37,11 @@ public class UserController {
         Optional<ApplicationUser> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             // Check if the password matches
-            if (passwordEncoder.matches(password, user.get().getPassword())) {
+            if (password.equals(user.get().getPassword())) {
                 ApplicationUser userResponse = new ApplicationUser();
+                userResponse.setId(user.get().getId());
                 userResponse.setUsername(user.get().getUsername());
+                userResponse.setPassword(user.get().getPassword());  // Return password for testing purposes (NOT recommended in production)
                 userResponse.setEmail(user.get().getEmail());
                 return ResponseEntity.ok(userResponse);
             } else {
@@ -74,7 +77,7 @@ public class UserController {
     }
 
     // Update user details
-    @PutMapping("user/{id}/edit")
+    @PutMapping("{id}/edit")
     public ResponseEntity<ApplicationUser> updateUser(@PathVariable Long id, @RequestBody ApplicationUser updatedApplicationUserData) {
         Optional<ApplicationUser> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
