@@ -39,8 +39,8 @@ public class RegisterScreen extends AppCompatActivity {
 
     //Initializes the postman server, doing this for now until the first table is complete
     //GIT WORKS, Just Need to work with Backend to Setup.
-    // public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
-    public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/register";
+    public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
+    //public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/register";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -108,7 +108,7 @@ public class RegisterScreen extends AppCompatActivity {
         // Converts the input into a JSONObject.
         JSONObject postBody = new JSONObject();
         try {
-            postBody.put("firstName", fname);
+            postBody.put("firstName",fname);
             postBody.put("lastName", lname);
             postBody.put("username", user);
             postBody.put("password", pass);
@@ -127,6 +127,8 @@ public class RegisterScreen extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Toast.makeText(getApplicationContext(), "Account Successfully Created", Toast.LENGTH_SHORT).show();
+                        Intent intent = new Intent(RegisterScreen.this, NavScreen.class);
+                        startActivity(intent);
                     }
                 },
                 new Response.ErrorListener() {

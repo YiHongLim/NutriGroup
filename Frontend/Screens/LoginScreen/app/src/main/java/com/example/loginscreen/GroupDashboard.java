@@ -45,7 +45,7 @@ public class GroupDashboard extends AppCompatActivity {
     private ArrayList<GroupObject> groupList = new ArrayList<>();
 
     private static final String USERNAME_URL = ""; //Ask backend guys for this.
-    private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/groups";
+    private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getGroups";
 
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
@@ -112,7 +112,7 @@ public class GroupDashboard extends AppCompatActivity {
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
-                        groupList.clear();
+
 
                         // Parse the JSON response and add it to the group list
                         for (int i = 0; i < response.length(); i++) {
@@ -120,9 +120,10 @@ public class GroupDashboard extends AppCompatActivity {
                                 JSONObject group = response.getJSONObject(i);
                                 String name = group.getString("name");
                                 String description = group.getString("description");
+                                String groupsize = group.getString("groupsize");
 
                                 // Create a GroupObject and add it to the list
-                                GroupObject groupObject = new GroupObject(name, description);
+                                GroupObject groupObject = new GroupObject(name, groupsize, description);
                                 groupList.add(groupObject);
 
                             } catch (JSONException e) {
@@ -130,7 +131,7 @@ public class GroupDashboard extends AppCompatActivity {
                                 Toast.makeText(GroupDashboard.this, "Error parsing data", Toast.LENGTH_SHORT).show();
                             }
                         }
-
+                        adapter.notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {

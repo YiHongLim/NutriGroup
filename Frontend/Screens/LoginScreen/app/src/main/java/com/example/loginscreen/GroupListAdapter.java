@@ -34,7 +34,9 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         this.items = items;
     }
 
-    public View getListView(int pos, View v, @NonNull ViewGroup p) {
+    @NonNull
+    @Override
+    public View getView(int pos, View v, @NonNull ViewGroup p) {
         GroupObject item = getItem(pos);
 
         if (v == null) {
@@ -44,12 +46,14 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
 
         TextView name = v.findViewById(R.id.group_name);
         TextView groupsize = v.findViewById(R.id.groupSizeValue);
+        TextView description = v.findViewById(R.id.description_text);
         Button joinGroup = v.findViewById(R.id.joinButton);
         Button deleteGroup = v.findViewById(R.id.deleteButton);
 
         assert item != null; //checks to ensure that the value of the item is not null
 
         name.setText(item.getName());
+        description.setText(item.getDescription());
         groupsize.setText(item.getGroupsize());
 
         //sets an on click listener for when a user clicks on the join group button
@@ -131,5 +135,9 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
 
         Volley.newRequestQueue(context).add(delete);
     }
+
+
 }
+
+
 

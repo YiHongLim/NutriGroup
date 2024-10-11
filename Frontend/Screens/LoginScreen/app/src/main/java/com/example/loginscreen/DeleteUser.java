@@ -27,8 +27,8 @@ public class DeleteUser extends AppCompatActivity {
     EditText useredit, passedit, passconfedit;
     String username, password, confirmedpass;
 
-    public static final String URL_GET_USERS = "http://coms-3090-071.class.las.iastate.edu:8080/users";
-    public static final String URL_DELETE_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users";
+    public static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
+    public static final String URL_DELETE_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,7 +86,7 @@ public class DeleteUser extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         try {
-                            String fetchedUsername = response.getString("username");
+                            String fetchedUsername = response.getString(username);
                             if (fetchedUsername.equals(username)) {
                                 deleteUser();  // Call the delete function if username matches
                             } else {

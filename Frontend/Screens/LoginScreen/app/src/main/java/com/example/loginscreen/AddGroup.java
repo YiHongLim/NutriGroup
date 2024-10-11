@@ -44,7 +44,7 @@ public class AddGroup extends AppCompatActivity {
         EditText descedit, nameedit;
         Button back, add;
         String gstring, dstring;
-        String URL_JSON_ARRAY_POST = "URL GOES HERE";
+        String URL_JSON_ARRAY_POST = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/addGroups";
 
         protected void onCreate(Bundle SavedInstanceState) {
                 super.onCreate(SavedInstanceState);
