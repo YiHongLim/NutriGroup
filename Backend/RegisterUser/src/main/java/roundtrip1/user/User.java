@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.Getter;
+import lombok.Setter;
 
 
 /**
@@ -14,6 +16,8 @@ import jakarta.persistence.Id;
  *
  */
 
+@Setter
+@Getter
 @Entity
 public class User
 {
@@ -39,12 +43,15 @@ public class User
     @Column(nullable = false, unique = true)
     private String password;
 
+    private boolean ifActive;
 
-    public User(String lastName, String firstName, String emailId, String password) {
+
+    public User(String lastName, String firstName, String emailId, String password, boolean ifActive) {
         this.lastName = lastName;
         this.firstName = firstName;
         this.emailId = emailId;
         this.password = password;
+        this.ifActive = ifActive;
     }
 
     public User() {
@@ -53,36 +60,6 @@ public class User
     // =============================== Getters and Setters for each field ================================== //
 
 
-    public long getId(){ return id; }
-
-    public void setId(long id){
-        this.id = id;
-    }
-
-    public String getFirstName(){
-        return firstName;
-    }
-
-    public void setFirstName(String firstName){
-        this.firstName = firstName;
-    }
-
-    public String getLastName(){ return lastName; }
-
-    public void setLastName(String lastName){ this.lastName = lastName; }
-
     public String getUsername(){ return firstName + lastName; }
-
-    public String getEmailId(){
-        return emailId;
-    }
-
-    public void setEmailId(String emailId){
-        this.emailId = emailId;
-    }
-
-    public String getPassword(){return password; }
-
-    public void setPassword(String password){ this.password = password; }
 
 }
