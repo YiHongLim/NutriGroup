@@ -37,9 +37,11 @@ public class UserController {
         Optional<ApplicationUser> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             // Check if the password matches
-            if (passwordEncoder.matches(password, user.get().getPassword())) {
+            if (password.equals(user.get().getPassword())) {
                 ApplicationUser userResponse = new ApplicationUser();
+                userResponse.setId(user.get().getId());
                 userResponse.setUsername(user.get().getUsername());
+                userResponse.setPassword(user.get().getPassword());  // Return password for testing purposes (NOT recommended in production)
                 userResponse.setEmail(user.get().getEmail());
                 return ResponseEntity.ok(userResponse);
             } else {
@@ -62,12 +64,19 @@ public class UserController {
 
         String encryptedPassword = passwordEncoder.encode(user.getPassword());
 
+<<<<<<< HEAD
         ApplicationUser newUser = new ApplicationUser();
 
         newUser.setFirstName(user.getFirstName());
         newUser.setLastName(user.getLastName());
         newUser.setEmailId(user.getEmailId());
         newUser.setPassword(user.getPassword());
+=======
+        ApplicationUser user = new ApplicationUser();
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setPassword(encryptedPassword);
+>>>>>>> 5ca4901c3d6ad7a43f3c86337ee5f07d154d6034
 
         ApplicationUser savedUser = userRepository.save(user);
 
@@ -89,6 +98,12 @@ public class UserController {
             if (updatedApplicationUserData.getEmail() != null && !updatedApplicationUserData.getEmail().isEmpty()) {
                 applicationUser.setEmail(updatedApplicationUserData.getEmail());
             }
+
+            // Update description if provided
+            if (updatedApplicationUserData.getDescription() != null) {
+                applicationUser.setDescription(updatedApplicationUserData.getDescription());
+            }
+
             ApplicationUser updatedApplicationUser = userRepository.save(applicationUser);
             return ResponseEntity.ok(updatedApplicationUser);
         }

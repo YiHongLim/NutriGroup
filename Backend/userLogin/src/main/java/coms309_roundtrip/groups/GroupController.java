@@ -14,7 +14,6 @@ public class GroupController {
     private GroupRepository groupRepository;
 
     @GetMapping
-
     public List<Group> getAllGroups() {
         return groupRepository.findAll();
     }

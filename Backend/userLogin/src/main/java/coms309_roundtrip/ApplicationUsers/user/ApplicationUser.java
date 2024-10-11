@@ -76,7 +76,4 @@ public class ApplicationUser {
     public void setGroups(List<Group> groups) {
         this.groups = groups;
     }
-
-
-
 }

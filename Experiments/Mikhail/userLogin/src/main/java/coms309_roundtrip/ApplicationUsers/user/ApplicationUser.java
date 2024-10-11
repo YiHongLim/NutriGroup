@@ -46,6 +46,9 @@ public class ApplicationUser {
     private boolean ifActive;
 
 
+
+    private String description;
+
     @ManyToMany(mappedBy = "members")
     @JsonManagedReference  // Use this to manage the serialization
     private List<Group> groups;
@@ -69,23 +72,5 @@ public class ApplicationUser {
         this.ifActive = ifActive;
     }
 
-    public ApplicationUser(String username, String password, String email, boolean ifActive) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.ifActive = ifActive;
-    }
-
-    public void setEmailId(String emailId) { this.email = emailId; }
-
-    public String getEmailId() { return email; }
-
-    //    public List<UserGroup> getGroups() {
-//        return userGroups;
-//    }
-//
-//    public void setGroups(List<UserGroup> userGroups) {
-//        this.userGroups = userGroups;
-//    }
 
 }
