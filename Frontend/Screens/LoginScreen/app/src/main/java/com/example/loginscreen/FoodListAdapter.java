@@ -93,7 +93,8 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                         serv.setVisibility(View.VISIBLE);
                         editServings.setVisibility(View.INVISIBLE);
                         modifyClicked = false;
-                        editServings.setText("0");
+                        serv.setText(editServings.getText());
+                        editServings.setText("");
                         updateFoodInDatabase(item.getName(), item, item.getServings());
 
                     } catch (NumberFormatException e) {
@@ -111,13 +112,13 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
         return convertView;
     }
 
-    private void updateFoodInDatabase(String foodName, FoodItemObject item, String newCaloriesValue) {
+    private void updateFoodInDatabase(String foodName, FoodItemObject item, String servings) {
         String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12";  // Replace with your API URL
 
         // Create a JSONObject with the updated values
         JSONObject params = new JSONObject();
         try {
-            params.put("calories", newCaloriesValue);  // Update with other fields as necessary
+            params.put("calories", servings);  // Update with other fields as necessary
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -133,7 +134,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                         // Handle success response
                         Toast.makeText(context, "Item updated successfully", Toast.LENGTH_SHORT).show();
                         // Update local data or UI if necessary
-                        item.updateCals(newCaloriesValue);  // Update the item in the adapter
+                        item.updateServings(servings);  // Update the item in the adapter
                         notifyDataSetChanged();  // Refresh the ListView
                     }
                 },

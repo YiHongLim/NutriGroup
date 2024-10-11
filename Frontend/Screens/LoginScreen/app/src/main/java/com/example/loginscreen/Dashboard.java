@@ -154,6 +154,10 @@ public class Dashboard extends AppCompatActivity {
                     public void onResponse(JSONArray response) {
                         Log.d("Volley Response: ", response.toString());
                         // for loop to iterate each JSON arr object
+
+                        adapter.clear();
+                        totalList.clear();
+
                         for(int i = 0; i < response.length(); i++) {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
