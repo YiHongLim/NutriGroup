@@ -2,6 +2,7 @@ package coms309_roundtrip.ApplicationUsers.FoodTable;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,6 @@ import java.util.Optional;
 public class foodController
 {
     //================================ for constructor-based Dependency Injection ===========================
-
     @Autowired
     private final foodRepository foodRepository;
 
@@ -31,18 +31,11 @@ public class foodController
     @GetMapping(path = "/food")
     List<food> getALlFood(){ return foodRepository.findAll(); }
 
-    @GetMapping(path = "/food/{name}")
-    List<food> getFood(@PathVariable String name){ return foodRepository.findByName(name); }
-
-    @GetMapping(path = "/food/{id}")
-    Optional<food> getFood(@PathVariable int id){ return foodRepository.findById(id); }
-
     @PostMapping(path = "/newFood")
     public ResponseEntity<String> newFood
             (@RequestBody int calories, @RequestBody int protein,
              @RequestBody int fat, @RequestBody int carbohydrates,
-             @RequestBody int servingSize, @RequestBody String name,
-             @RequestBody String type, @RequestBody String description)
+             @RequestBody int servingSize, @RequestBody String name)
     {
 
         food newFood = new food();
@@ -53,12 +46,47 @@ public class foodController
         newFood.setCarbohydrates(carbohydrates);
         newFood.setServingSize(servingSize);
         newFood.setName(name);
-        newFood.setType(type);
-        newFood.setDescription(description);
 
         food savedFood = foodRepository.save(newFood);
 
         return ResponseEntity.ok("Food saved successfully -> " + savedFood.toString());
+    }
+
+    @PutMapping(path = "/{id}/edit")
+    public ResponseEntity<String> updateFood (@RequestBody long id, @RequestBody food newFood)
+    {
+        Optional<food> existingFood = foodRepository.findById(id);
+
+        if (existingFood.isPresent())
+        {
+
+            food updatedFood = existingFood.get();
+
+            if (updatedFood.getCalories() != 0){
+                updatedFood.setCalories(newFood.getCalories());
+            }
+            if (updatedFood.getProtein() != 0){
+                updatedFood.setProtein(newFood.getProtein());
+            }
+            if (updatedFood.getFat() != 0){
+                updatedFood.setFat(newFood.getFat());
+            }
+            if (updatedFood.getCarbohydrates() != 0){
+                updatedFood.setCarbohydrates(newFood.getCarbohydrates());
+            }
+            if (updatedFood.getServingSize() != 0){
+                updatedFood.setServingSize(newFood.getServingSize());
+            }
+            if (updatedFood.getName() != null && !updatedFood.getName().isEmpty()){
+                updatedFood.setName(newFood.getName());
+            }
+            food savedFood = foodRepository.save(updatedFood);
+            return ResponseEntity.ok("Food updated successfully -> " + savedFood.toString());
+
+        }
+
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
     }
 
     @DeleteMapping("/deleteFood/{foodId}")
