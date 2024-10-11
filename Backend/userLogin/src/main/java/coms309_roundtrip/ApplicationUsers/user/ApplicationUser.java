@@ -67,12 +67,14 @@ public class ApplicationUser {
         this.email = email;
     }
 
-//    public List<UserGroup> getGroups() {
-//        return userGroups;
-//    }
-//
-//    public void setGroups(List<UserGroup> userGroups) {
-//        this.userGroups = userGroups;
-//    }
+    public List<Group> getGroups() {
+        return groups;
+    }
+
+    public void setGroups(List<Group> groups) {
+        this.groups = groups;
+    }
+
+
 
 }

@@ -13,7 +13,7 @@ public class GroupController {
     @Autowired
     private GroupRepository groupRepository;
 
-    @GetMapping
+    @GetMapping("/getAllGroups")
     public List<Group> getAllGroups() {
         return groupRepository.findAll();
     }
@@ -27,6 +27,28 @@ public class GroupController {
     public ResponseEntity<Group> getGroupById(@PathVariable Long id) {
         return groupRepository.findById(id)
                 .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Group> updateGroup(@PathVariable Long id, @RequestBody Group group) {
+        return groupRepository.findById(id)
+                .map(existingGroup -> {
+                    existingGroup.setGroupName(group.getGroupName());
+                    existingGroup.setMembers(group.getMembers());
+                    Group updatedGroup = groupRepository.save(existingGroup);
+                    return ResponseEntity.ok(updatedGroup);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteGroup(@PathVariable Long id) {
+        return groupRepository.findById(id)
+                .map(group -> {
+                    groupRepository.delete(group);
+                    return ResponseEntity.ok().<Void>build();
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 }
