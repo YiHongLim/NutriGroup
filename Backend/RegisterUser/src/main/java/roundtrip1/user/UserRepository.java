@@ -25,4 +25,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Transactional
     void deleteByEmailId(String emailId);
 
+    void deleteByUsername(String userName);
 }

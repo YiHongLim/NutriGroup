@@ -18,9 +18,9 @@ public class UserRegister {
     @Bean
     CommandLineRunner initUser(UserRepository userRepository) {
         return args -> {
-            User user1 = new User("John", "doe", "john@somemail.com", "DontLookAtMyPassword");
-            User user2 = new User("Jane", "Johnson", "jane@somemail.com", "password");
-            User user3 = new User("Justin", "Juli", "justin@somemail.com", "juli2Cool");
+            User user1 = new User("John", "doe", "john@somemail.com", "DontLookAtMyPassword", true);
+            User user2 = new User("Jane", "Johnson", "jane@somemail.com", "password", true);
+            User user3 = new User("Justin", "Juli", "justin@somemail.com", "juli2Cool", true);
             userRepository.save(user1);
             userRepository.save(user2);
             userRepository.save(user3);
