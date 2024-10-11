@@ -1,5 +1,6 @@
 package coms309_roundtrip.ApplicationUsers.user;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import coms309_roundtrip.groups.Group;
 import jakarta.persistence.*;
 
@@ -23,6 +24,7 @@ public class ApplicationUser {
     private String email;
 
     @ManyToMany(mappedBy = "members")
+    @JsonManagedReference  // Use this to manage the serialization
     private List<Group> groups;
 
     // Constructors

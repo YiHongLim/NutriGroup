@@ -1,5 +1,6 @@
 package coms309_roundtrip.groups;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import coms309_roundtrip.ApplicationUsers.user.ApplicationUser;
 import jakarta.persistence.*;
 
@@ -22,6 +23,7 @@ public class Group {
             joinColumns = @JoinColumn(name = "group_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )
+    @JsonBackReference  // Use this to prevent the loop
     private List<ApplicationUser> members;
 
     public Group() {}
