@@ -17,7 +17,6 @@ import java.util.Optional;
 @Repository
 public interface foodRepository extends JpaRepository<food, Long>
 {
-
     Optional<food> findById(long id);
 
     @Transactional

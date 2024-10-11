@@ -71,9 +71,21 @@ public class UserController
     }
 
     @DeleteMapping("/delete/{userId}")
-    public String deleteUser(@PathVariable long userId) {
+    public String deleteUserID(@PathVariable long userId) {
         userRepository.deleteById(userId);
         return "User deleted successfully (id): " + userId;
+    }
+
+    @DeleteMapping("/userName/{userName}")
+    public String deleteUserUN(@PathVariable String userName) {
+        userRepository.deleteByUsername(userName);
+        return "User deleted successfully (userName): " + userName;
+    }
+
+    @DeleteMapping("/userName/{eMail}")
+    public String deleteUserEM(@PathVariable String eMail) {
+        userRepository.deleteByEmailId(eMail);
+        return "User deleted successfully (eMail): " + eMail;
     }
 
     //=======================================================================================================
