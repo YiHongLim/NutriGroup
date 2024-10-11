@@ -18,11 +18,7 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @SpringBootApplication
-<<<<<<< HEAD
 @EntityScan(basePackages = {"coms309_roundtrip.ApplicationUsers.**"})
-=======
-@EntityScan(basePackages = {"coms309_roundtrip.ApplicationUsers.FoodTable", "coms309_roundtrip.ApplicationUsers.user", "coms309_roundtrip.ApplicationUsers.groups"})
->>>>>>> 2c604190868476a69ab08d824f2ca869a12f93a4
 public class UserloginApplication {
 
     public static void main(String[] args) {
@@ -43,13 +39,13 @@ public class UserloginApplication {
         return args -> {
             // Preload users
             ApplicationUser hong = userRepository.findByUsername("hong")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("hong", passwordEncoder.encode("hong123"), "hong@email.com", "Yi Hong", "Lim", true)));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("hong", passwordEncoder.encode("hong123"), "hong@email.com", true)));
 
             ApplicationUser janeSmith = userRepository.findByUsername("jane_smith")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com", "Jane", "Smith",true)));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("jane_smith", passwordEncoder.encode("securepass"), "jane@example.com", true)));
 
             ApplicationUser aliceJones = userRepository.findByUsername("alice_jones")
-                    .orElseGet(() -> userRepository.save(new ApplicationUser("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com","Alice", "Jones", true)));
+                    .orElseGet(() -> userRepository.save(new ApplicationUser("alice_jones", passwordEncoder.encode("alicepwd"), "alice@example.com", true)));
 
             // Preload groups
             if (groupRepository.findAll().isEmpty()) {

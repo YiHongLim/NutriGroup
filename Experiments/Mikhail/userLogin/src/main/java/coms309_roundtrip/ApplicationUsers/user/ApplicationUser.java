@@ -68,6 +68,13 @@ public class ApplicationUser {
         this.ifActive = ifActive;
     }
 
+    public ApplicationUser(String username, String password, String email, boolean ifActive) {
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.ifActive = ifActive;
+    }
+
     public void setEmailId(String emailId) { this.email = emailId; }
 
     public String getEmailId() { return email; }
