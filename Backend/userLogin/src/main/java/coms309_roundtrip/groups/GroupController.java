@@ -14,8 +14,14 @@ public class GroupController {
     private GroupRepository groupRepository;
 
     @GetMapping
-    public List<Group> getAllGroups() {
-        return groupRepository.findAll();
+    public ResponseEntity<List<Group>> getAllGroups() {
+        List<Group> groups = groupRepository.findAll();
+        if (groups.isEmpty()) {
+            // Return a 204 No Content if the list is empty
+            return ResponseEntity.noContent().build();
+        }
+        // Return the list of groups along with an HTTP 200 OK
+        return ResponseEntity.ok(groups);
     }
 
     @PostMapping
@@ -34,8 +40,17 @@ public class GroupController {
     public ResponseEntity<Group> updateGroup(@PathVariable Long id, @RequestBody Group group) {
         return groupRepository.findById(id)
                 .map(existingGroup -> {
-                    existingGroup.setGroupName(group.getGroupName());
-                    existingGroup.setMembers(group.getMembers());
+                    // Update group name if provided
+                    if (group.getGroupName() != null && !group.getGroupName().isEmpty()) {
+                        existingGroup.setGroupName(group.getGroupName());
+                    }
+
+                    // Update members if provided (optional, check if non-null)
+                    if (group.getMembers() != null) {
+                        existingGroup.setMembers(group.getMembers());  // Ensure the members exist and are valid
+                    }
+
+                    // Save updated group
                     Group updatedGroup = groupRepository.save(existingGroup);
                     return ResponseEntity.ok(updatedGroup);
                 })

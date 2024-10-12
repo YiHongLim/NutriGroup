@@ -69,6 +69,8 @@ public class UserController {
             if (updatedApplicationUserData.getEmail() != null && !updatedApplicationUserData.getEmail().isEmpty()) {
                 applicationUser.setEmail(updatedApplicationUserData.getEmail());
             }
+
+
             ApplicationUser updatedApplicationUser = userRepository.save(applicationUser);
             return ResponseEntity.ok(updatedApplicationUser);
         }
