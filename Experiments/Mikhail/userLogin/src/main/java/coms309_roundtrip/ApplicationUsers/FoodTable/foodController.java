@@ -33,28 +33,28 @@ public class foodController
     List<food> getALlFood(){ return foodRepository.findAll(); }
 
     @PostMapping("/new")
-    public ResponseEntity<String> newFood
-            (@RequestBody int calories, @RequestBody int protein,
-             @RequestBody int fat, @RequestBody int carbohydrates,
-             @RequestBody int servingSize, @RequestBody String name)
-    {
+    public ResponseEntity<String> newFood(@RequestBody food foodDto) {
 
         food newFood = new food();
 
-        newFood.setCalories(calories);
-        newFood.setProtein(protein);
-        newFood.setFat(fat);
-        newFood.setCarbohydrates(carbohydrates);
-        newFood.setServingSize(servingSize);
-        newFood.setName(name);
+        newFood.setCalories(foodDto.getCalories());
+        newFood.setProtein(foodDto.getProtein());
+        newFood.setFat(foodDto.getFat());
+        newFood.setCarbohydrates(foodDto.getCarbohydrates());
+        newFood.setServingSize(foodDto.getServingSize());
+        newFood.setName(foodDto.getName());
 
         food savedFood = foodRepository.save(newFood);
 
         return ResponseEntity.ok("Food saved successfully -> " + savedFood.toString());
     }
 
-    @PutMapping("/{id}/edit")
-    public ResponseEntity<food> updateFood (@RequestBody long id, @RequestBody food newFood)
+    @PutMapping("/edit/{id}/{newFood}")
+    public ResponseEntity<food> updateFood
+            (@RequestBody long id, @RequestParam int calories,
+             @RequestParam int protein, @RequestParam int fat,
+             @RequestParam int carbohydrates, @RequestParam int servingSize,
+             @RequestParam String name)
     {
         Optional<food> existingFood = foodRepository.findById(id);
 
@@ -63,23 +63,23 @@ public class foodController
 
             food updatedFood = existingFood.get();
 
-            if (updatedFood.getCalories() != 0){
-                updatedFood.setCalories(newFood.getCalories());
+            if (updatedFood.getCalories() > 0){
+                updatedFood.setCalories(calories);
             }
-            if (updatedFood.getProtein() != 0){
-                updatedFood.setProtein(newFood.getProtein());
+            if (updatedFood.getProtein() > 0){
+                updatedFood.setProtein(protein);
             }
-            if (updatedFood.getFat() != 0){
-                updatedFood.setFat(newFood.getFat());
+            if (updatedFood.getFat() > 0){
+                updatedFood.setFat(fat);
             }
-            if (updatedFood.getCarbohydrates() != 0){
-                updatedFood.setCarbohydrates(newFood.getCarbohydrates());
+            if (updatedFood.getCarbohydrates() > 0){
+                updatedFood.setCarbohydrates(carbohydrates);
             }
-            if (updatedFood.getServingSize() != 0){
-                updatedFood.setServingSize(newFood.getServingSize());
+            if (updatedFood.getServingSize() > 0){
+                updatedFood.setServingSize(servingSize);
             }
             if (updatedFood.getName() != null && !updatedFood.getName().isEmpty()){
-                updatedFood.setName(newFood.getName());
+                updatedFood.setName(name);
             }
             food savedFood = foodRepository.save(updatedFood);
             return ResponseEntity.ok(savedFood);

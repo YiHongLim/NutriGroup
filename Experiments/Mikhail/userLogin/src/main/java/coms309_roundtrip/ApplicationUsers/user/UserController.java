@@ -53,22 +53,23 @@ public class UserController {
 
     @PostMapping(path = "/register")
     public ResponseEntity<String> registerUser(
-            @RequestParam String lastName, @RequestParam String firstName,
-            @RequestParam String emailId, @RequestParam String password)
+            @RequestParam ApplicationUser user)
 
     {
-        Optional<ApplicationUser> search = userRepository.findByUsername(lastName + firstName);
+        Optional<ApplicationUser> search = userRepository.findByUsername(user.getLastName() + user.getFirstName());
 
         if(search.isPresent()){
             return ResponseEntity.badRequest().body("Email Is already in Use");
         }
 
-        String encryptedPassword = passwordEncoder.encode(password);
+        String encryptedPassword = passwordEncoder.encode(user.getPassword());
 
-        ApplicationUser user = new ApplicationUser();
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
-        user.setPassword(encryptedPassword);
+        ApplicationUser newUser = new ApplicationUser();
+
+        newUser.setFirstName(user.getFirstName());
+        newUser.setLastName(user.getLastName());
+        newUser.setEmail(user.getEmail());
+        newUser.setPassword(user.getPassword());
 
         ApplicationUser savedUser = userRepository.save(user);
 
