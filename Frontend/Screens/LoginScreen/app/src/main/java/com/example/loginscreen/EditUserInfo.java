@@ -54,8 +54,8 @@ public class EditUserInfo extends AppCompatActivity {
     Button confirm;
     private String id;
 
-    //public static final String URL_PUT_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/editInfo?id=1";
-    public String URL_PUT_REQ = "";
+    public static final String URL_PUT_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12";
+    //public String URL_PUT_REQ = "";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -64,8 +64,13 @@ public class EditUserInfo extends AppCompatActivity {
         initialize();
 
         Bundle extras = getIntent().getExtras();
-        assert extras != null;
-        id = extras.getString("USERID");
+        if (extras != null) {
+            id = extras.getString("USERID");
+        } else {
+            Log.e("UserInfo", "No USERID passed with intent");
+            // Optionally, handle this case with a default value or error message
+        }
+
 
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -80,7 +85,7 @@ public class EditUserInfo extends AppCompatActivity {
 
     private void makeJsonObjPut () {
 
-        URL_PUT_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
+        //URL_PUT_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
 
         JSONObject putData = new JSONObject();
         try {

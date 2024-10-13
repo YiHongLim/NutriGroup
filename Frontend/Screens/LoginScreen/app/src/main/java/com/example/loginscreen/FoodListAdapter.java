@@ -115,8 +115,8 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     }
 
     private void updateFoodInDatabase(String id, FoodItemObject item, int servings) {
-        String url = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
-
+        //String url = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
+        String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//put?id=1";
         // Create a JSONObject with the updated values
         JSONObject params = new JSONObject();
         try {
