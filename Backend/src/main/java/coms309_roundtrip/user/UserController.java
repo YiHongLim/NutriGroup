@@ -1,4 +1,4 @@
-package coms309_roundtrip.ApplicationUsers.user;
+package coms309_roundtrip.user;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/users")
 public class UserController {
 
     @Autowired
@@ -19,14 +20,14 @@ public class UserController {
     private PasswordEncoder passwordEncoder;
 
     // List all users
-    @GetMapping("/users")
+    @GetMapping()
     public ResponseEntity<List<ApplicationUser>> listAllUsers() {
         List<ApplicationUser> applicationUsers = userRepository.findAll();
         return ResponseEntity.ok(applicationUsers);
     }
 
     // TODO: Get user by ID
-    @GetMapping("/users/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ApplicationUser> getUserById(@PathVariable Long id) {
         Optional<ApplicationUser> user = userRepository.findById(id);
         if (user.isPresent()) {
@@ -55,8 +56,37 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
     }
 
+    @PostMapping("/register")
+    public ResponseEntity<String> registerUser(
+            @RequestParam String firstName, @RequestParam String lastName,
+            @RequestParam String password, @RequestParam String email)
+
+    {
+        Optional<ApplicationUser> search = userRepository.findByUsername(lastName + firstName);
+
+        if(search.isPresent()){
+            return ResponseEntity.badRequest().body("Username Is already in Use");
+        }
+
+        String encryptedPassword = passwordEncoder.encode(password);
+
+        ApplicationUser newUser = new ApplicationUser();
+
+        newUser.setFirstName(firstName);
+        newUser.setLastName(lastName);
+        newUser.setUsername(lastName + firstName);
+        newUser.setEmail(email);
+        newUser.setPassword(encryptedPassword);
+        newUser.setIfActive(true);
+
+        ApplicationUser savedUser = userRepository.save(newUser);
+
+        return ResponseEntity.ok("User registered successfully with ID: " + savedUser.getId());
+
+    }
+
     // Update user details
-    @PutMapping("/{id}/edit")
+    @PutMapping("edit/{id}")
     public ResponseEntity<ApplicationUser> updateUser(@PathVariable Long id, @RequestBody ApplicationUser updatedApplicationUserData) {
         Optional<ApplicationUser> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
@@ -70,10 +100,27 @@ public class UserController {
                 applicationUser.setEmail(updatedApplicationUserData.getEmail());
             }
 
+            // Update description if provided
+            if (updatedApplicationUserData.getDescription() != null) {
+                applicationUser.setDescription(updatedApplicationUserData.getDescription());
+            }
 
             ApplicationUser updatedApplicationUser = userRepository.save(applicationUser);
             return ResponseEntity.ok(updatedApplicationUser);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
+    @DeleteMapping("/delete")
+    public String deleteUser(@RequestParam(required = false) Long userId, @RequestParam(required = false) String username) {
+        if (userId != null) {
+            userRepository.deleteById(userId);
+            return "User deleted successfully (id): " + userId;
+        } else if (username != null) {
+            userRepository.deleteByUsername(username);
+            return "User deleted successfully (username): " + username;
+        }
+        return "Invalid parameters provided!";
+    }
+
 }

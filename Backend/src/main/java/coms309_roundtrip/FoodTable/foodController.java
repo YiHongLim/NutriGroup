@@ -1,4 +1,4 @@
-package coms309_roundtrip.ApplicationUsers.FoodTable;
+package coms309_roundtrip.FoodTable;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,26 +32,32 @@ public class foodController
     @GetMapping()
     List<food> getALlFood(){ return foodRepository.findAll(); }
 
+    @GetMapping("/{id}")
+    Optional<food> getByID(@PathVariable long id){ return foodRepository.findById(id); }
+
     @PostMapping("/new")
-    public ResponseEntity<String> newFood(@RequestBody food foodDto) {
+    public ResponseEntity<String> newFood
+            (@RequestParam int calories, @RequestParam int protein,
+             @RequestParam int fat, @RequestParam int carbohydrates,
+             @RequestParam int servingSize, @RequestParam String name) {
 
         food newFood = new food();
 
-        newFood.setCalories(foodDto.getCalories());
-        newFood.setProtein(foodDto.getProtein());
-        newFood.setFat(foodDto.getFat());
-        newFood.setCarbohydrates(foodDto.getCarbohydrates());
-        newFood.setServingSize(foodDto.getServingSize());
-        newFood.setName(foodDto.getName());
+        newFood.setCalories(calories);
+        newFood.setProtein(protein);
+        newFood.setFat(fat);
+        newFood.setCarbohydrates(carbohydrates);
+        newFood.setServingSize(servingSize);
+        newFood.setName(name);
 
         food savedFood = foodRepository.save(newFood);
 
-        return ResponseEntity.ok("Food saved successfully -> " + savedFood.toString());
+        return ResponseEntity.ok("food created successfully: " + savedFood);
     }
 
-    @PutMapping("/edit/{id}/{newFood}")
+    @PutMapping("/edit/{id}")
     public ResponseEntity<food> updateFood
-            (@RequestBody long id, @RequestParam int calories,
+            (@PathVariable long id, @RequestParam int calories,
              @RequestParam int protein, @RequestParam int fat,
              @RequestParam int carbohydrates, @RequestParam int servingSize,
              @RequestParam String name)

@@ -1,7 +1,7 @@
 package coms309_roundtrip;
 
-import coms309_roundtrip.ApplicationUsers.user.ApplicationUser;
-import coms309_roundtrip.ApplicationUsers.user.UserRepository;
+import coms309_roundtrip.user.*;
+import coms309_roundtrip.FoodTable.*;
 import coms309_roundtrip.groups.Group;
 import coms309_roundtrip.groups.GroupRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @SpringBootApplication
-@EntityScan(basePackages = {"coms309_roundtrip.ApplicationUsers.user", "coms309_roundtrip.groups"})
+@EntityScan(basePackages = {"coms309_roundtrip.user", "coms309_roundtrip.groups", "coms309_roundtrip.FoodTable"})
 public class UserloginApplication {
 
     public static void main(String[] args) {
@@ -28,6 +28,10 @@ public class UserloginApplication {
 
     @Autowired
     private GroupRepository groupRepository;
+
+    @Autowired
+    private foodRepository foodRepository;
+
     @Bean
     CommandLineRunner initDatabase(UserRepository userRepository) {
         return args -> {
@@ -57,6 +61,16 @@ public class UserloginApplication {
 
                 System.out.println("Groups have been preloaded into the database.");
             }
+
+            if (foodRepository.findAll().isEmpty()) {
+                food pizza = new food(300, 12, 15, 36, 1, "Pizza");
+                food salad = new food(150, 5, 10, 8, 1, "Salad");
+
+                foodRepository.saveAll(Arrays.asList(pizza, salad));
+
+                System.out.println("Food items have been preloaded into the database.");
+            }
+
         };
     }
 }

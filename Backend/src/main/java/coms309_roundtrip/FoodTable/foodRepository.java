@@ -1,4 +1,5 @@
-package coms309_roundtrip.ApplicationUsers.FoodTable;
+package coms309_roundtrip.FoodTable;
+
 
 
 import jakarta.transaction.Transactional;

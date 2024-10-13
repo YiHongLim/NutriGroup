@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>coms309_roundtrip</groupId>
-    <artifactId>userlogin</artifactId>
+    <artifactId>Backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>userlogin</name>
     <description>userlogin</description>

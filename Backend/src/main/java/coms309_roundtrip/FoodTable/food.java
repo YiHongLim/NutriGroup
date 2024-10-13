@@ -1,4 +1,4 @@
-package coms309_roundtrip.ApplicationUsers.FoodTable;
+package coms309_roundtrip.FoodTable;
 
 
 import jakarta.persistence.*;
@@ -25,10 +25,10 @@ public class food
     private long id;
 
     @Column(nullable = false)
-    private int calories;
+    private int Calories;
 
     @Column(nullable = false)
-    private int protein;
+    private int Protein;
 
     @Column(nullable = false)
     private int Fat;
@@ -40,18 +40,18 @@ public class food
     private int ServingSize;
 
     @Column(nullable = false, unique = true)
-    private String name;
+    private String Name;
 
     public food(){}
 
     public food(int calories, int protein, int fat, int carbohydrates, int servingSize, String name)
     {
-        this.calories = calories;
-        this.protein = protein;
+        this.Calories = calories;
+        this.Protein = protein;
         this.Fat = fat;
         this.Carbohydrates = carbohydrates;
         this.ServingSize = servingSize;
-        this.name = name;
+        this.Name = name;
     }
 
 }
