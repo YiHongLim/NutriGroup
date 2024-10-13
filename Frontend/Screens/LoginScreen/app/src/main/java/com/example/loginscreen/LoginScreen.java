@@ -52,7 +52,7 @@ public class LoginScreen extends AppCompatActivity {
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
     TextView user, pass, user1, pass1;
-    public final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//login?id=1";
+    public final String URL_GET_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//login";
     //public String URL_GET_REQ = "";
 
 

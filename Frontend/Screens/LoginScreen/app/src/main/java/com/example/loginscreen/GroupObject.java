@@ -8,12 +8,14 @@ public class GroupObject {
     private String name;
     private String groupsize;
     private String description;
+    private Long id;
 
 
-    public GroupObject(String name, String groupsize, String description) {
+    public GroupObject(String name, Long id) {
         this.name = name;
         this.groupsize = groupsize;
         this.description = description;
+        this.id = id;
     }
 
     public String getName() {
@@ -26,6 +28,10 @@ public class GroupObject {
 
     public String getGroupsize() {
         return groupsize;
+    }
+
+    public long getID() {
+        return id;
     }
 
     public String updateGroupSize(String newGroupSize) {

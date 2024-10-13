@@ -44,8 +44,8 @@ public class AddGroup extends AppCompatActivity {
         EditText descedit, nameedit;
         Button back, add;
         String gstring, dstring;
-        String URL_JSON_ARRAY_POST = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/addgroups";
-        //String URL_JSON_ARRAY_POST = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
+        //String URL_JSON_ARRAY_POST = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/addgroups";
+        String URL_JSON_ARRAY_POST = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
 
         protected void onCreate(Bundle SavedInstanceState) {
                 super.onCreate(SavedInstanceState);
@@ -86,7 +86,7 @@ public class AddGroup extends AppCompatActivity {
                 // Converts the input into a JSONObject.
                 JSONObject postBody = new JSONObject();
                 try {
-                       postBody.put("group name", gstring);
+                       postBody.put("groupName", gstring.toString());
                        postBody.put("description:", dstring);
                        postBody.put("groupsize:", "1"); //sets the value as 1, since you created the group, you are the only member.
                 } catch (JSONException e) {

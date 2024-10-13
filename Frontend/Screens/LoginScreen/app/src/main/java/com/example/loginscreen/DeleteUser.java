@@ -8,6 +8,7 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.Request;
 import com.android.volley.Response;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -27,10 +28,10 @@ public class DeleteUser extends AppCompatActivity {
     EditText useredit, passedit, passconfedit;
     String username, password, confirmedpass;
 
-    //public static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/users";
-    //public static final String URL_DELETE_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/username";
-    //public stat final String URL_GET_USERS =  "http://coms-3090-071.class.las.iastate.edu:8080/users"
-    //public stat final String URL_DELETE_REQ = "https://http://coms-3090-071.class.las.iastate.edu:8080/users/delete/username
+    //private static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
+    //private static final String URL_DELETE_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
+    public static final String URL_GET_USERS =  "http://coms-3090-071.class.las.iastate.edu:8080/users";
+    public static final String URL_DELETE_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/delete";
 
 
     @Override
@@ -81,23 +82,16 @@ public class DeleteUser extends AppCompatActivity {
     }
 
     private void fetchAllUsersAndDelete() {
-        JsonObjectRequest getUsersRequest = new JsonObjectRequest(
+        StringRequest getUsersRequest = new StringRequest(
                 Request.Method.GET,
                 URL_GET_USERS,
-                null,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        try {
-                            String fetchedUsername = response.getString(username);
-                            if (fetchedUsername.equals(username)) {
-                                deleteUser();  // Call the delete function if username matches
-                            } else {
-                                Toast.makeText(getApplicationContext(), "User not found", Toast.LENGTH_LONG).show();
-                            }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                            Toast.makeText(getApplicationContext(), "Error parsing user data", Toast.LENGTH_LONG).show();
+                    public void onResponse(String response) {
+                        if (response.contains(username)) {
+                            deleteUser();
+                        } else {
+                            Toast.makeText(getApplicationContext(), "User not found", Toast.LENGTH_LONG).show();
                         }
                     }
                 },
@@ -105,7 +99,6 @@ public class DeleteUser extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(getApplicationContext(), "Error fetching users: " + error.getMessage(), Toast.LENGTH_LONG).show();
-                        error.printStackTrace();
                     }
                 }
         );
@@ -114,22 +107,15 @@ public class DeleteUser extends AppCompatActivity {
     }
 
     private void deleteUser() {
-        JSONObject deleteBody = new JSONObject();
-        try {
-            deleteBody.put("username", username);
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
-            return;
-        }
 
-        JsonObjectRequest deleteRequest = new JsonObjectRequest(
+        String usernameToDelete = useredit.getText().toString();
+
+        StringRequest deleteRequest = new StringRequest(
                 Request.Method.DELETE,
                 URL_DELETE_REQ,
-                deleteBody,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
+                    public void onResponse(String response) {
                         Toast.makeText(getApplicationContext(), "User deleted successfully", Toast.LENGTH_SHORT).show();
                     }
                 },
@@ -137,13 +123,21 @@ public class DeleteUser extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(getApplicationContext(), "Error deleting user: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                        error.printStackTrace();
                     }
                 }
         ) {
             @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("username", usernameToDelete);
+                return params;
+            }
+
+            @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();
-                headers.put("Content-Type", "application/json");
+                headers.put("Content-Type", "application/x-www-form-urlencoded");
                 return headers;
             }
         };
@@ -151,3 +145,4 @@ public class DeleteUser extends AppCompatActivity {
         Volley.newRequestQueue(getApplicationContext()).add(deleteRequest);
     }
 }
+

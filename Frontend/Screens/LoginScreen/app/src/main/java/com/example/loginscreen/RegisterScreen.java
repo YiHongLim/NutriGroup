@@ -21,6 +21,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
@@ -39,8 +41,9 @@ public class RegisterScreen extends AppCompatActivity {
 
     //Initializes the postman server, doing this for now until the first table is complete
     //GIT WORKS, Just Need to work with Backend to Setup.
-    public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
-    //public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/register";
+    //public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
+    public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/register";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -105,27 +108,12 @@ public class RegisterScreen extends AppCompatActivity {
     }
 
     private void postRequest() {
-        // Converts the input into a JSONObject.
-        JSONObject postBody = new JSONObject();
-        try {
-            postBody.put("firstName",fname);
-            postBody.put("lastName", lname);
-            postBody.put("username", user);
-            postBody.put("password", pass);
-            postBody.put("emailaddress", email);
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        JsonObjectRequest request = new JsonObjectRequest(
+        StringRequest request = new StringRequest(
                 Request.Method.POST,
                 URL_POST_REQ,
-                postBody,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
+                    public void onResponse(String response) {
                         Toast.makeText(getApplicationContext(), "Account Successfully Created", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(RegisterScreen.this, NavScreen.class);
                         startActivity(intent);
@@ -140,14 +128,29 @@ public class RegisterScreen extends AppCompatActivity {
                 }
         ) {
             @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("firstName", fname);
+                params.put("lastName", lname);
+                params.put("username", user);
+                params.put("password", pass);
+                params.put("email", email);
+                return params;
+            }
+
+            @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<>();
-                headers.put("Content-Type", "application/json");
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/x-www-form-urlencoded");
+
                 return headers;
             }
         };
 
-        // Adding request to the request queue (Always do this)
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 }
+
+
+
+

@@ -45,8 +45,8 @@ public class GroupDashboard extends AppCompatActivity {
     private ArrayList<GroupObject> groupList = new ArrayList<>();
 
     private static final String USERNAME_URL = ""; //Ask backend guys for this.
-    //private static final String JSONARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
-    private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getGroups";
+    private static final String JSONARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
+    //private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getGroups";
 
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
@@ -110,16 +110,18 @@ public class GroupDashboard extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONArray response) {
 
+
+
                         // Parse the JSON response and add it to the group list
                         for (int i = 0; i < response.length(); i++) {
                             try {
                                 JSONObject group = response.getJSONObject(i);
-                                String name = group.getString("name");
-                                String description = group.getString("description");
-                                String groupsize = group.getString("groupsize");
+                                String groupName = group.getString("groupName");
+                                Long id = group.getLong("id");
+
 
                                 // Create a GroupObject and add it to the list
-                                GroupObject groupObject = new GroupObject(name, groupsize, description);
+                                GroupObject groupObject = new GroupObject(groupName, id);
                                 groupList.add(groupObject);
 
                             } catch (JSONException e) {
