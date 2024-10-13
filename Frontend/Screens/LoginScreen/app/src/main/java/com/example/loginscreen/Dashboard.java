@@ -49,10 +49,10 @@ public class Dashboard extends AppCompatActivity {
     // get user name
     private static final String URL_JSON_NAME = "";
     // for food, its a get, del, put, and post
-    //private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
+    private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
 
-    private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=11";
-    private static final String URL_JSON_ARRAY_PUT = "";
+    //private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=11";
+    //private static final String URL_JSON_ARRAY_PUT = "";
 
 
     protected void onCreate(Bundle savedInstanceState) {

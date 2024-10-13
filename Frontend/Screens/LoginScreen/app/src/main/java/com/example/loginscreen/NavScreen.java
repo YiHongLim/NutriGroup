@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class NavScreen extends AppCompatActivity implements View.OnClickListener {
 
     Button dash, login, reg, del, profile;
+    private String userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +34,9 @@ public class NavScreen extends AppCompatActivity implements View.OnClickListener
     @Override
     public void onClick(View v) {
         // Retrieve the USERID passed from the previous screen
-        String userId = getIntent().getStringExtra("USERID");
+        Bundle extras = getIntent().getExtras();
+        assert extras != null;
+        userId = extras.getString("USERID");
 
         int id = v.getId();
         Intent intent = null;

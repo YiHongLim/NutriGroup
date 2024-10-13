@@ -27,10 +27,10 @@ public class DeleteUser extends AppCompatActivity {
     EditText useredit, passedit, passconfedit;
     String username, password, confirmedpass;
 
-    //public static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/users";
+    public static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/users";
     //public static final String URL_DELETE_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/username";
     //public stat final String URL_GET_USERS =  "http://coms-3090-071.class.las.iastate.edu:8080/users"
-    //public stat final String URL_DELETE_REQ = "https://http://coms-3090-071.class.las.iastate.edu:8080/users/delete/username
+    public static final String URL_DELETE_REQ = "https://http://coms-3090-071.class.las.iastate.edu:8080/users/delete/username";
 
 
     @Override

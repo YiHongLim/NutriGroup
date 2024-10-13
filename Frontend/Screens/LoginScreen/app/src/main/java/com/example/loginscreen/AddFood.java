@@ -38,8 +38,8 @@ public class AddFood extends AppCompatActivity{
 
     Button goBack, add;
     EditText name, cal, pro, carb, fat, serv;
-    String URL_JSON_ARRAY_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/newFood";
-    //String URL_JSON_ARRAY_POST = "https://coms-3090-071.class.las.iastate.edu/newFood";
+    //String URL_JSON_ARRAY_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/newFood";
+    String URL_JSON_ARRAY_POST = "https://coms-3090-071.class.las.iastate.edu/food/new";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_food);
@@ -55,47 +55,41 @@ public class AddFood extends AppCompatActivity{
             @Override
             public void onClick(View view) {
                 if (name.getText().toString().isEmpty() ||
-                cal.getText().toString().isEmpty() ||
-                pro.getText().toString().isEmpty() ||
-                carb.getText().toString().isEmpty() ||
-                fat.getText().toString().isEmpty() ||
-                serv.getText().toString().isEmpty()) {
+                        cal.getText().toString().isEmpty() ||
+                        pro.getText().toString().isEmpty() ||
+                        carb.getText().toString().isEmpty() ||
+                        fat.getText().toString().isEmpty() ||
+                        serv.getText().toString().isEmpty()) {
                     Toast.makeText(getApplicationContext(), "At least one field is empty", Toast.LENGTH_LONG).show();
                 } else {
-                    // Now check if the macros (cal, pro, carb, fat) contain valid numbers
                     try {
-                        // Try to parse them as doubles
-                        double calories = Double.parseDouble(cal.getText().toString());
-                        double protein = Double.parseDouble(pro.getText().toString());
-                        double carbohydrates = Double.parseDouble(carb.getText().toString());
-                        double fats = Double.parseDouble(fat.getText().toString());
-                        double seringSize = Double.parseDouble(serv.getText().toString());
+                        // Parse inputs and make sure they are in the correct type
+                        String foodName = name.getText().toString();
+                        int calories = Integer.parseInt(cal.getText().toString());   // Parse as int
+                        int protein = Integer.parseInt(pro.getText().toString());   // Parse as int
+                        int carbohydrates = Integer.parseInt(carb.getText().toString()); // Parse as int
+                        int fats = Integer.parseInt(fat.getText().toString());      // Parse as int
+                        int servingSize = Integer.parseInt(serv.getText().toString()); // Parse as double (if needed)
 
-
-                        // If parsing was successful, proceed with adding the item
-
+                        // Create JSON object with the appropriate types
                         JSONObject postObj = new JSONObject();
-                        postObj.put("name", name.getText().toString());
-                        postObj.put("calories", Integer.parseInt(cal.getText().toString()));
-                        postObj.put("carbohydrates", Integer.parseInt(carb.getText().toString()));
-                        postObj.put("protein", Integer.parseInt(pro.getText().toString()));
-                        postObj.put("fat", Integer.parseInt(fat.getText().toString()));
-                        postObj.put("servingSize", Integer.parseInt(serv.getText().toString()));
+                        postObj.put("name", foodName);
+                        postObj.put("calories", calories);           // int type
+                        postObj.put("carbohydrates", carbohydrates); // int type
+                        postObj.put("protein", protein);             // int type
+                        postObj.put("fat", fats);                    // int type
+                        postObj.put("servingSize", servingSize);     // double type (if serving size can be a fraction)
 
-
-
-                        makeStringReqWithBody(postObj);
-
+                        // Call the method to send the JSON request
+                        makeJsonObjectReqWithBody(postObj);
 
                     } catch (NumberFormatException e) {
-                        // If any of the inputs is not a valid double, show an error message
+                        // Show an error if there's an issue with number formatting
                         Toast.makeText(getApplicationContext(), "Please enter valid numbers for the macros", Toast.LENGTH_LONG).show();
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
                     }
                 }
-
-
             }
         });
 
@@ -103,17 +97,16 @@ public class AddFood extends AppCompatActivity{
 
 
 
-    private void makeStringReqWithBody(JSONObject jsonBody) {
-        final String mRequestBody = jsonBody.toString();
-
-        StringRequest stringRequest = new StringRequest(
+    private void makeJsonObjectReqWithBody(JSONObject jsonBody) {
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.POST,
                 URL_JSON_ARRAY_POST,
-                new Response.Listener<String>() {
+                jsonBody, // This is the JSON body
+                new Response.Listener<JSONObject>() {
                     @Override
-                    public void onResponse(String response) {
+                    public void onResponse(JSONObject response) {
                         // Handle the successful response here
-                        Log.d("Volley Response", response);
+                        Log.d("Volley Response", response.toString());
                         Toast.makeText(getApplicationContext(), "Item added successfully", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(AddFood.this, Dashboard.class));
                     }
@@ -123,44 +116,20 @@ public class AddFood extends AppCompatActivity{
                     public void onErrorResponse(VolleyError error) {
                         // Handle any errors that occur during the request
                         Log.e("Volley Error", error.toString());
+                        Toast.makeText(getApplicationContext(), "Error adding food item: " + error.toString(), Toast.LENGTH_LONG).show();
                     }
                 }
         ) {
-
             @Override
-            public String getBodyContentType() {
-                return "application/json; charset=utf-8";
-            }
-
-            @Override
-            public byte[] getBody() throws AuthFailureError {
-                try {
-                    return mRequestBody == null ? null : mRequestBody.getBytes("utf-8");
-                } catch (UnsupportedEncodingException uee) {
-                    VolleyLog.d("Unsupported Encoding while trying to get the bytes of %s using %s", mRequestBody, "utf-8");
-                    return null;
-                }
-            }
-
-            @Override
-            public Map<String, String> getHeaders() {
+            public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
+                headers.put("Content-Type", "application/json; charset=utf-8");
                 return headers;
-            }
-
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
             }
         };
 
-        // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
+        // Adding request to the queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjectRequest);
     }
 
     private void initialize() {

@@ -38,13 +38,14 @@ public class UserInfo extends AppCompatActivity {
     Button edit, goBack;
     private String id = "";
 
-    public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
-    //public String URL_GET_REQ = "";
+    //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
+    public String URL_GET_REQ = "";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.user_info);
         // initialize helper for better organization due to number of elements
+
         initialize();
 
         makeJsonObjReq();
@@ -70,7 +71,7 @@ public class UserInfo extends AppCompatActivity {
     }
 
     private void makeJsonObjReq () {
-        //URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + id;
+        URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/1";
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL_GET_REQ,
