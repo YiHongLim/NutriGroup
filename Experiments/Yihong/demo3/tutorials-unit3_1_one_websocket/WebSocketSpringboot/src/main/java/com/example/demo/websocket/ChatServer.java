@@ -67,7 +67,7 @@ public class ChatServer {
             usernameSessionMap.put(username, session);
 
             // send to the user joining in
-            sendMessageToPArticularUser(username, "Welcome to the chat , "+username);
+            sendMessageToPArticularUser(username, "Welcome to the chat, "+username);
 
             // send to everyone in the chat
             broadcast("User: " + username + " has Joined the Chat");
