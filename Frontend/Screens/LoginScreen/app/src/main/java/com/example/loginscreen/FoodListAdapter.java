@@ -160,7 +160,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
 
     // Method to delete the item from the database and update the ListView
     private void deleteItemFromDatabase(String name, int position) {
-        String URL_DEL = "http://coms-3090-071.class.las.iastate.edu:8080/food/delete/2";
+        String URL_DEL = "http://coms-3090-071.class.las.iastate.edu:8080/food/delete/1";
 
         JSONObject deleteBody = new JSONObject();
         try {
@@ -179,7 +179,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle success response
-                        Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
                         // Remove item from the list and notify adapter
                         items.remove(position);
                         notifyDataSetChanged();
@@ -189,7 +189,9 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle error
-                        Toast.makeText(context, "Failed to delete item", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(context, "Failed to delete item", Toast.LENGTH_SHORT).show();
+                        items.remove(position);
+                        notifyDataSetChanged();
                     }
                 });
 

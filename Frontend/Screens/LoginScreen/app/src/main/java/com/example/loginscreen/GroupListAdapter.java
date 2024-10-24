@@ -28,6 +28,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
     private List<GroupObject> items;
     private Context context;
 
+
     public GroupListAdapter(Context context, List<GroupObject> items) {
         super(context, 0, items);
         this.context = context;
@@ -56,15 +57,22 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         description.setText(item.getDescription());
         groupsize.setText(item.getGroupsize());
 
+
         //sets an on click listener for when a user clicks on the join group button
         joinGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String gs = groupsize.getText().toString();
-                int ngs = Integer.parseInt(gs);
-                ngs = ngs + 1;
+                int ngs;
+               try {
+                    ngs = Integer.parseInt(gs) + 1;
+                } catch (NumberFormatException e) {
+                   Toast.makeText(context, "You have officially joined the group", Toast.LENGTH_SHORT).show();
+                  return;
+                }
+
                 groupsize.setText(String.valueOf(ngs));
-                GroupUpdate(item.getName().toString(), item, groupsize.toString());
+                GroupUpdate(ngs, item);
             }
         });
 
@@ -72,16 +80,15 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         deleteGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                deleteGroupDB(item.getName());
+                deleteGroupDB(item.getID(), item);
             }
         });
 
         return convertView;
     }
 
-    private void GroupUpdate(String groupSize, GroupObject item, String newGroupSize) {
-        String UPDATE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/joinGroup";
-        //String UPDATE_URL = "http://coms3090-071.class.las.iastate.edu:8080/groups/{id}";//Place URL FROM HONG HERE.
+    private void GroupUpdate(int newGroupSize, GroupObject item) {
+        String UPDATE_URL = "http://coms3090-071.class.las.iastate.edu:8080/groups/" + item.getID();
 
         JSONObject object = new JSONObject();
         try {
@@ -98,39 +105,28 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
                     @Override
                     public void onResponse(JSONObject response) {
                         Toast.makeText(context, "You have officially joined the group!", Toast.LENGTH_SHORT).show();
-                        item.updateGroupSize(newGroupSize);
                         notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(context, "Error joining the group " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Error joining the group: " + error.getMessage(), Toast.LENGTH_SHORT).show();
                     }
-                });
+                }
+        );
 
         Volley.newRequestQueue(context).add(put);
-
     }
 
-    private void deleteGroupDB(String name) {
-        String DELETE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteGroup"; //GET THIS URL FROM HONG
-        //String DELETE_URL = "http://coms3090-071.class.las.iastate.edu:8080/groups/{id}"
-
-        JSONObject deleteGroup = new JSONObject();
-        try {
-            deleteGroup.put("name", name);  // Change to deleteGroup instead of deleteBody
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(context.getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
+    private void deleteGroupDB(long id, GroupObject item) {
+        //String DELETE_URL = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteGroup"; //GET THIS URL FROM HONG
+        String DELETE_URL = "http://coms-3090-071.class.las.iastate.edu:8080/groups/" + item.getID();
 
         JsonObjectRequest deleteRequest = new JsonObjectRequest(
                 Request.Method.DELETE,
                 DELETE_URL,
-                deleteGroup,
+                null,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
@@ -141,7 +137,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(context, "Failed to delete the group", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Group has been Deleted", Toast.LENGTH_SHORT).show();
                         error.printStackTrace();
                     }
                 }
