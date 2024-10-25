@@ -10,22 +10,18 @@ import java.net.URI;
 /**
  * Singleton WebSocketManager instance used for managing WebSocket connections
  * in the Android application.
- *
- * This instance ensures that there is only one WebSocketManager throughout
- * the application's lifecycle, allowing for centralized WebSocket handling.
  */
 public class WebSocketManager {
 
     private static WebSocketManager instance;
     private MyWebSocketClient webSocketClient;
     private WebSocketListener webSocketListener;
+    private String entranceMessage; // New field to store entrance message
 
     private WebSocketManager() {}
 
     /**
-     * Retrieves a synchronized instance of the WebSocketManager, ensuring that
-     * only one instance of the WebSocketManager exists throughout the application.
-     * Synchronization ensures thread safety when accessing or creating the instance.
+     * Retrieves a synchronized instance of the WebSocketManager.
      *
      * @return A synchronized instance of WebSocketManager.
      */
@@ -37,26 +33,23 @@ public class WebSocketManager {
     }
 
     /**
-     * Sets the WebSocketListener for this WebSocketManager instance. The WebSocketListener
-     * is responsible for handling WebSocket events, such as received messages and errors.
+     * Sets the WebSocketListener for this WebSocketManager instance.
      *
-     * @param listener The WebSocketListener to be set for this WebSocketManager.
+     * @param listener The WebSocketListener to be set.
      */
     public void setWebSocketListener(WebSocketListener listener) {
         this.webSocketListener = listener;
     }
 
     /**
-     * Removes the currently set WebSocketListener from this WebSocketManager instance.
-     * This action effectively disconnects the listener from handling WebSocket events.
+     * Removes the currently set WebSocketListener.
      */
     public void removeWebSocketListener() {
         this.webSocketListener = null;
     }
 
     /**
-     * Initiates a WebSocket connection to the specified server URL. This method
-     * establishes a connection with the WebSocket server located at the given URL.
+     * Initiates a WebSocket connection to the specified server URL.
      *
      * @param serverUrl The URL of the WebSocket server to connect to.
      */
@@ -71,9 +64,7 @@ public class WebSocketManager {
     }
 
     /**
-     * Sends a WebSocket message to the connected WebSocket server. This method allows
-     * the application to send a message to the server through the established WebSocket
-     * connection.
+     * Sends a WebSocket message to the connected WebSocket server.
      *
      * @param message The message to be sent to the WebSocket server.
      */
@@ -84,8 +75,7 @@ public class WebSocketManager {
     }
 
     /**
-     * Disconnects the WebSocket connection, terminating the communication with the
-     * WebSocket server.
+     * Disconnects the WebSocket connection.
      */
     public void disconnectWebSocket() {
         if (webSocketClient != null) {
@@ -93,42 +83,30 @@ public class WebSocketManager {
         }
     }
 
+    // Method to set entrance message
+    public void setEntranceMessage(String message) {
+        this.entranceMessage = message;
+    }
 
-    /**
-     * A private inner class that extends WebSocketClient and represents a WebSocket
-     * client instance tailored for specific functionalities within the WebSocketManager.
-     * This class encapsulates the WebSocketClient and provides custom behavior or
-     * handling for WebSocket communication as needed by the application.
-     */
     private class MyWebSocketClient extends WebSocketClient {
 
         private MyWebSocketClient(URI serverUri) {
             super(serverUri);
         }
 
-        /**
-         * Called when the WebSocket connection is successfully opened and a handshake
-         * with the server has been completed. This method is invoked to handle the event
-         * when the WebSocket connection becomes ready for sending and receiving messages.
-         *
-         * @param handshakedata The ServerHandshake object containing details about the
-         *                      handshake with the server.
-         */
         @Override
         public void onOpen(ServerHandshake handshakedata) {
             Log.d("WebSocket", "Connected");
+
+            // Log the entrance message
+            String entranceMessage = WebSocketManager.getInstance().entranceMessage;
+            Log.d("WebSocket", "Entrance message: " + entranceMessage);
+
             if (webSocketListener != null) {
                 webSocketListener.onWebSocketOpen(handshakedata);
             }
         }
 
-        /**
-         * Called when a WebSocket message is received from the server. This method is
-         * invoked to handle incoming WebSocket messages and allows the application to
-         * process and respond to messages as needed.
-         *
-         * @param message The WebSocket message received from the server as a string.
-         */
         @Override
         public void onMessage(String message) {
             Log.d("WebSocket", "Received message: " + message);
@@ -137,17 +115,6 @@ public class WebSocketManager {
             }
         }
 
-        /**
-         * Called when the WebSocket connection is closed, either due to a client request
-         * or a server-initiated close. This method is invoked to handle the WebSocket
-         * connection closure event and provides details about the closure, such as the
-         * closing code, reason, and whether it was initiated remotely.
-         *
-         * @param code   The WebSocket closing code indicating the reason for closure.
-         * @param reason A human-readable explanation for the WebSocket connection closure.
-         * @param remote A boolean flag indicating whether the closure was initiated remotely.
-         *               'true' if initiated remotely, 'false' if initiated by the client.
-         */
         @Override
         public void onClose(int code, String reason, boolean remote) {
             Log.d("WebSocket", "Closed");
@@ -156,13 +123,6 @@ public class WebSocketManager {
             }
         }
 
-        /**
-         * Called when an error occurs during WebSocket communication. This method is
-         * invoked to handle WebSocket-related errors and allows the application to
-         * respond to and log error details.
-         *
-         * @param ex The Exception representing the WebSocket communication error.
-         */
         @Override
         public void onError(Exception ex) {
             Log.d("WebSocket", "Error");

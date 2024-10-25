@@ -1,11 +1,11 @@
-# websocket_unit3_1
+# websocket_unit3_1 
 
 ### What is this example
 
 Simple Implementation of websocket.
 For this example, the user has three options to connect to the public chat room
 1. Open the index.html file in `Client_JS` folder
-2. Run the adroid app in `WebSocketAndorid` folder
+2. Run the android app in `WebSocketAndorid` folder
 3. Connect to `ws://localhost:8080/chat/{username}` in Postman
 
 ### Important Notes
