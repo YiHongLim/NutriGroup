@@ -12,6 +12,7 @@ import org.java_websocket.handshake.ServerHandshake;
 
 public class ChatActivity extends AppCompatActivity implements WebSocketListener{
 
+    private String msg;
     private Button sendBtn;
     private EditText msgEtx;
     private TextView msgTv;
@@ -25,10 +26,11 @@ public class ChatActivity extends AppCompatActivity implements WebSocketListener
         sendBtn = (Button) findViewById(R.id.sendBtn);
         msgEtx = (EditText) findViewById(R.id.msgEdt);
         msgTv = (TextView) findViewById(R.id.tx1);
+        msg = getIntent().getStringExtra("MESSAGE");
 
         /* connect this activity to the websocket instance */
         WebSocketManager.getInstance().setWebSocketListener(ChatActivity.this);
-
+        WebSocketManager.getInstance().sendMessage(msg);
         /* send button listener */
         sendBtn.setOnClickListener(v -> {
             try {
@@ -65,7 +67,8 @@ public class ChatActivity extends AppCompatActivity implements WebSocketListener
     }
 
     @Override
-    public void onWebSocketOpen(ServerHandshake handshakedata) {}
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+    }
 
     @Override
     public void onWebSocketError(Exception ex) {}

@@ -12,7 +12,7 @@ import org.java_websocket.handshake.ServerHandshake;
 public class MainActivity extends AppCompatActivity implements WebSocketListener{
 
     private Button connectBtn;
-    private EditText serverEtx, usernameEtx;
+    private EditText serverEtx, usernameEtx, msgEtx;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,17 +23,24 @@ public class MainActivity extends AppCompatActivity implements WebSocketListener
         connectBtn = (Button) findViewById(R.id.connectBtn);
         serverEtx = (EditText) findViewById(R.id.serverEdt);
         usernameEtx = (EditText) findViewById(R.id.unameEdt);
+        msgEtx = (EditText) findViewById(R.id.message);
+
+
 
         /* connect button listener */
         connectBtn.setOnClickListener(view -> {
+
             String serverUrl = serverEtx.getText().toString() + usernameEtx.getText().toString();
 
             // Establish WebSocket connection and set listener
             WebSocketManager.getInstance().connectWebSocket(serverUrl);
             WebSocketManager.getInstance().setWebSocketListener(MainActivity.this);
+            WebSocketManager.getInstance().sendMessage(usernameEtx.getText().toString() + ": " + msgEtx.getText().toString());
+
 
             // got to chat activity
             Intent intent = new Intent(this, ChatActivity.class);
+            intent.putExtra("MESSAGE", msgEtx.getText().toString());
             startActivity(intent);
         });
     }
