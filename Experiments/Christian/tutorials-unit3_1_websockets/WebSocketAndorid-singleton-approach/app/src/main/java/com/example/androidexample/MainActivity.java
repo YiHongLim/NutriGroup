@@ -27,6 +27,8 @@ public class MainActivity extends AppCompatActivity{
         serverEtx2 = (EditText) findViewById(R.id.serverEdt2);
         usernameEtx2 = (EditText) findViewById(R.id.unameEdt2);
 
+
+
         /* connect button listener */
         connectBtn.setOnClickListener(view -> {
             String serverUrl = serverEtx.getText().toString() + usernameEtx.getText().toString();
@@ -36,6 +38,8 @@ public class MainActivity extends AppCompatActivity{
 
             // got to chat activity
             Intent intent = new Intent(this, ChatActivity1.class);
+            // pass in username for user 1
+            intent.putExtra("USER1", usernameEtx.getText().toString());
             startActivity(intent);
         });
 
@@ -48,6 +52,8 @@ public class MainActivity extends AppCompatActivity{
 
             // got to chat activity
             Intent intent = new Intent(this, ChatActivity2.class);
+            // pass in username for user 2
+            intent.putExtra("USER2", usernameEtx2.getText().toString());
             startActivity(intent);
         });
 
@@ -62,6 +68,7 @@ public class MainActivity extends AppCompatActivity{
         backBtn2.setOnClickListener(view -> {
             // got to chat activity
             Intent intent = new Intent(this, ChatActivity2.class);
+            intent.putExtra("USER2", usernameEtx2.getText().toString());
             startActivity(intent);
         });
     }

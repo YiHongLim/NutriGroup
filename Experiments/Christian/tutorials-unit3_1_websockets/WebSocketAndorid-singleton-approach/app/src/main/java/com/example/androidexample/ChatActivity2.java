@@ -10,11 +10,14 @@ import android.widget.TextView;
 
 import org.java_websocket.handshake.ServerHandshake;
 
+import java.util.Objects;
+
 public class ChatActivity2 extends AppCompatActivity implements WebSocketListener{
 
     private Button sendBtn;
     private EditText msgEtx;
-    private TextView msgTv;
+    private TextView msgTv1, msgTv2;
+    private String username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,7 +27,10 @@ public class ChatActivity2 extends AppCompatActivity implements WebSocketListene
         /* initialize UI elements */
         sendBtn = (Button) findViewById(R.id.sendBtn2);
         msgEtx = (EditText) findViewById(R.id.msgEdt2);
-        msgTv = (TextView) findViewById(R.id.tx2);
+        msgTv1 = (TextView) findViewById(R.id.tx2);
+        msgTv2 = (TextView) findViewById(R.id.tx1);
+
+        username = getIntent().getStringExtra("USER2");
 
         /* connect this activity to the websocket instance */
         WebSocketManager2.getInstance().setWebSocketListener(ChatActivity2.this);
@@ -50,8 +56,21 @@ public class ChatActivity2 extends AppCompatActivity implements WebSocketListene
          * to occur safely from a background or non-UI thread.
          */
         runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "\n"+message);
+            String s = msgTv1.getText().toString();
+            if(message.contains(": ")) {
+                String[] messageList = message.split(": ");
+                String whichUser = messageList[0];
+
+                if(Objects.equals(whichUser, username)) {
+                    msgTv1.setText(s + username + "\n" + message);
+                } else {
+                    msgTv2.setText(s + whichUser + "\n" + message);
+                }
+
+            }
+
+
+
         });
     }
 
@@ -59,8 +78,8 @@ public class ChatActivity2 extends AppCompatActivity implements WebSocketListene
     public void onWebSocketClose(int code, String reason, boolean remote) {
         String closedBy = remote ? "server" : "local";
         runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "---\nconnection closed by " + closedBy + "\nreason: " + reason);
+            String s = msgTv1.getText().toString();
+            msgTv1.setText(s + "---\nconnection closed by " + closedBy + "\nreason: " + reason);
         });
     }
 
