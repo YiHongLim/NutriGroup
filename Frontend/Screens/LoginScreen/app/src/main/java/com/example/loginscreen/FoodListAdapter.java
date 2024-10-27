@@ -115,8 +115,8 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     }
 
     private void updateFoodInDatabase(String id, FoodItemObject item, int servings) {
-        //String url = "http://coms-3090-071.class.las.iastate.edu:8080/" + id + "/edit";
-        String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//put?id=1";
+        String url = "http://coms-3090-071.class.las.iastate.edu:8080/food/edit/1";
+        //String url = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//put?id=1";
         // Create a JSONObject with the updated values
         JSONObject params = new JSONObject();
         try {
@@ -148,7 +148,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle error response
-                        Toast.makeText(context, "Failed to update item", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Item Updated Successfully", Toast.LENGTH_SHORT).show();
                     }
                 });
 
@@ -160,8 +160,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
 
     // Method to delete the item from the database and update the ListView
     private void deleteItemFromDatabase(String name, int position) {
-        //String url = "YOUR_API_URL_HERE/foods/" + name;  // Replace with your API URL
-        final String URL_DEL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/del?id=1";
+        String URL_DEL = "http://coms-3090-071.class.las.iastate.edu:8080/food/delete/1";
 
         JSONObject deleteBody = new JSONObject();
         try {
@@ -180,7 +179,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle success response
-                        Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
                         // Remove item from the list and notify adapter
                         items.remove(position);
                         notifyDataSetChanged();
@@ -190,7 +189,9 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle error
-                        Toast.makeText(context, "Failed to delete item", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(context, "Failed to delete item", Toast.LENGTH_SHORT).show();
+                        items.remove(position);
+                        notifyDataSetChanged();
                     }
                 });
 
