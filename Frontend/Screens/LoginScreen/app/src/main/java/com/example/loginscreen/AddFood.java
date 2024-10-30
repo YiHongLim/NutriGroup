@@ -12,6 +12,7 @@ import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -69,10 +70,8 @@ public class AddFood extends AppCompatActivity {
                         postObj.put("servingSize", servingSize);     // int type
 
                         // Convert the JSONObject to a string
-                        jsonBody = postObj.toString();
-
                         // Call the method to send the JSON request as a string
-                        makeStringReqWithBody(jsonBody);
+                        makeJsonReq(postObj);
 
                     } catch (NumberFormatException e) {
                         // Show an error if there's an issue with number formatting
@@ -85,15 +84,17 @@ public class AddFood extends AppCompatActivity {
         });
     }
 
-    private void makeStringReqWithBody(String jsonBody) {
-        StringRequest stringRequest = new StringRequest(
+
+    private void makeJsonReq(JSONObject postBody) {
+
+        JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.POST,
                 URL_JSON_ARRAY_POST,
-                new Response.Listener<String>() {
+                postBody,
+                new Response.Listener<JSONObject>() {
                     @Override
-                    public void onResponse(String response) {
-                        // Handle the successful response here
-                        Log.d("Volley Response", response);
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
                         Toast.makeText(getApplicationContext(), "Item added successfully", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(AddFood.this, Dashboard.class));
                     }
@@ -101,38 +102,24 @@ public class AddFood extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle any errors that occur during the request
                         Log.e("Volley Error", error.toString());
                         Toast.makeText(getApplicationContext(), "Error adding food item: " + error.toString(), Toast.LENGTH_LONG).show();
                     }
                 }
         ) {
             @Override
-            public String getBodyContentType() {
-                return "application/json; charset=utf-8";
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json");
+                return headers;
+
             }
 
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("name", jsonBody );
-                return params;
-            }
-
-            @Override
-            public byte[] getBody() throws AuthFailureError {
-                try {
-                    return jsonBody == null ? null : jsonBody.getBytes("utf-8");
-                } catch (UnsupportedEncodingException uee) {
-                    VolleyLog.d("Unsupported Encoding while trying to get the bytes of %s using %s", jsonBody, "utf-8");
-                    return null;
-                }
-            }
         };
-
-        // Adding the request to the queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
+
+
 
     private void initialize() {
         goBack = findViewById(R.id.go_back_button);
