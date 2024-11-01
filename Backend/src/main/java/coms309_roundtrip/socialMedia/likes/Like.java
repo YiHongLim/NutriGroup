@@ -1,5 +1,6 @@
 package coms309_roundtrip.socialMedia.likes;
 
+import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.user.ApplicationUser;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -18,6 +19,10 @@ public class Like {
     @ManyToOne
     @JoinColumn(name="user_id", nullable = false)
     private ApplicationUser user;
+
+    @ManyToOne
+    @JoinColumn(name="post_id", nullable = false)
+    private Post post;
 
 
 }
