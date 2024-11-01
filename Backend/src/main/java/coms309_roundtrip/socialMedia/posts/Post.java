@@ -1,5 +1,6 @@
 package coms309_roundtrip.socialMedia.posts;
 
+import coms309_roundtrip.socialMedia.comments.Comment;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import coms309_roundtrip.user.ApplicationUser;
@@ -31,6 +32,8 @@ public class Post {
     @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Comment> comments;
+
+
 
     public Post() {}
 
