@@ -78,6 +78,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
             @Override
             public void onClick(View view) {
                 // go to comments screen (can view add or delete comments)
+
             }
         });
 
