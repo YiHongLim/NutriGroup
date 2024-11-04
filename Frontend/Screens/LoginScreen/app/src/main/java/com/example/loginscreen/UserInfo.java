@@ -35,7 +35,7 @@ public class UserInfo extends AppCompatActivity {
     ImageView bannerImg, profileImg;
 
     TextView username, fullName, description, email, password;
-    Button edit, goBack;
+    Button edit, goBack, post;
     private String id = "";
 
     //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
@@ -65,6 +65,13 @@ public class UserInfo extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(UserInfo.this, NavScreen.class));
+            }
+        });
+
+        post.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(UserInfo.this, AddPost.class));
             }
         });
 
@@ -135,6 +142,7 @@ public class UserInfo extends AppCompatActivity {
         fullName = findViewById(R.id.name_text);
         email = findViewById(R.id.email_text);
         goBack = findViewById(R.id.goBack);
+        post = findViewById(R.id.add_post);
 
     }
 
