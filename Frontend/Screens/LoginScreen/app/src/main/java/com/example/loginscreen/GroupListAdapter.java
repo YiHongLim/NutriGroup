@@ -46,7 +46,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         }
 
         TextView name = convertView.findViewById(R.id.groupName);
-        TextView groupsize = convertView.findViewById(R.id.groupSizeValue);
+        TextView groupSize = convertView.findViewById(R.id.groupSizeValue);
         TextView description = convertView.findViewById(R.id.description_text);
         Button joinGroup = convertView.findViewById(R.id.joinButton);
         Button deleteGroup = convertView.findViewById(R.id.deleteButton);
@@ -55,14 +55,14 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
 
         name.setText(item.getName());
         description.setText(item.getDescription());
-        groupsize.setText(item.getGroupsize());
+        groupSize.setText(item.getGroupsize());
 
 
         //sets an on click listener for when a user clicks on the join group button
         joinGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String gs = groupsize.getText().toString();
+                String gs = groupSize.getText().toString();
                 int ngs;
                try {
                     ngs = Integer.parseInt(gs) + 1;
@@ -71,7 +71,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
                   return;
                 }
 
-                groupsize.setText(String.valueOf(ngs));
+                groupSize.setText(String.valueOf(ngs));
                 GroupUpdate(ngs, item);
             }
         });

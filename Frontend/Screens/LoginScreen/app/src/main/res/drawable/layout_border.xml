@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- res/drawable/linear_layout_border.xml -->
+    <shape >
+        <!-- Background color (optional) -->
+        <solid android:color="#FFFFFF" />
+
+        <!-- Border settings -->
+        <stroke
+            android:width="2dp"
+            android:color="#000000" /> <!-- Red border, 2dp width -->
+
+        <!-- Corner radius (optional, for rounded corners) -->
+        <corners android:radius="8dp" />
+    </shape>
+
+</selector>

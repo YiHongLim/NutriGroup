@@ -1,0 +1,186 @@
+package com.example.loginscreen;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import android.widget.ImageView;
+import android.widget.Toast;
+import android.widget.ListView;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.UnsupportedEncodingException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+public class SocialMedia extends AppCompatActivity{
+
+    private ImageButton notiButton, dmButton;
+    private ListView postList;
+    private Button social, group, dashboard, profile, refresh;
+
+    private PostListAdapter adapter;
+
+    private static final String URL_JSON_ARRAY = "";
+
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.social_media);
+        initialize();
+
+        postList.setAdapter(adapter);
+
+        // get all posts
+        getPosts();
+
+
+        // on clicks
+        social.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                refresh();
+            }
+        });
+
+        refresh.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                refresh();
+            }
+        });
+
+        dashboard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(SocialMedia.this, Dashboard.class));
+            }
+        });
+
+        profile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(SocialMedia.this, UserInfo.class));
+            }
+        });
+
+        group.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(SocialMedia.this, GroupDashboard.class));
+            }
+        });
+
+    }
+
+    private void refresh() {
+        getPosts();
+    }
+
+    // get method to get all posts (might need one for following
+    private void getPosts() {
+        JsonArrayRequest jsonArrayReq = new JsonArrayRequest(
+                Request.Method.GET,
+                URL_JSON_ARRAY,
+                null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        Log.d("Volley Response: ", response.toString());
+
+                        adapter.clear();
+
+                        // loop that iterates through each response
+                        for (int i = 0; i < response.length(); i++) {
+                            try {
+                                JSONObject jsonObject = response.getJSONObject(i);
+
+
+                                String username = jsonObject.getString("username");
+                                String caption = jsonObject.getString("caption");
+                                int likes = Integer.parseInt(jsonObject.getString("likes"));
+                                int comments = Integer.parseInt(jsonObject.getString("comments"));
+                                int id = Integer.parseInt(jsonObject.getString("post_id"));
+
+                                PostItemObject postItem = new PostItemObject(id, username, caption, likes, comments);
+                                adapter.add(postItem);
+
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error: ", error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);
+    }
+
+
+
+    /**
+     * method to initialize all variables
+     */
+    private void initialize() {
+        notiButton = findViewById(R.id.notification_button);
+        dmButton = findViewById(R.id.dm_button);
+
+        postList = findViewById(R.id.list);
+
+        social = findViewById(R.id.social);
+        group = findViewById(R.id.group);
+        dashboard = findViewById(R.id.dashboard);
+        profile = findViewById(R.id.profile);
+        refresh = findViewById(R.id.refresh);
+
+        adapter = new PostListAdapter(this, new ArrayList<>());
+
+    }
+
+
+}
