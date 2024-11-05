@@ -24,6 +24,9 @@ public class Post {
 
     private String imageUrl;
 
+    @Column(nullable = false)
+    private int likeCount = 0;
+
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     @JsonBackReference
@@ -32,8 +35,6 @@ public class Post {
     @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Comment> comments;
-
-
 
     public Post() {}
 

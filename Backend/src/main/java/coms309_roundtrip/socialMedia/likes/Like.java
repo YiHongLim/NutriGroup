@@ -6,10 +6,15 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.sql.Timestamp;
+
 @Setter
 @Getter
 @Entity
-@Table(name = "likes")
+@Table(name = "likes",
+uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"user_id", "post_id"})
+})
 public class Like {
 
     @Id
@@ -24,5 +29,17 @@ public class Like {
     @JoinColumn(name="post_id", nullable = false)
     private Post post;
 
+    @Column(name = "created_at", nullable = false)
+    private Timestamp createdAt;
+
+    public Like() {
+        this.createdAt = new Timestamp(System.currentTimeMillis());
+    }
+
+    public Like(ApplicationUser user, Post post) {
+        this.user = user;
+        this.post = post;
+        this.createdAt = new Timestamp(System.currentTimeMillis());
+    }
 
 }
