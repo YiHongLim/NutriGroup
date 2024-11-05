@@ -30,7 +30,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
     private List<PostItemObject> posts;
     private Context context;
-    private int postId;
+    private long postId;
 
     /**
      * Constructer for PostListAdapter
