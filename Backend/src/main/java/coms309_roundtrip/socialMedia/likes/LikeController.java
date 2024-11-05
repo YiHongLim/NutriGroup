@@ -50,10 +50,7 @@ public class LikeController {
         likeRepository.delete(like);
         post.setLikeCount(post.getLikeCount() - 1);
         postRepository.save(post);
-
         return new ResponseEntity<>("Like removed successfully", HttpStatus.OK);
     }
-
-
 
 }
