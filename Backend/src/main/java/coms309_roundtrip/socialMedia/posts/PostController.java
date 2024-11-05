@@ -17,14 +17,10 @@ import java.util.Optional;
 public class PostController {
 
     private final PostRepository postRepository;
-    private final LikeRepository likeRepository;
-    private final UserRepository userRepository;
 
     @Autowired
-    public PostController(PostRepository postRepository, LikeRepository likeRepository, UserRepository userRepository) {
+    public PostController(PostRepository postRepository) {
         this.postRepository = postRepository;
-        this.likeRepository = likeRepository;
-        this.userRepository = userRepository;
     }
 
     @PostMapping
