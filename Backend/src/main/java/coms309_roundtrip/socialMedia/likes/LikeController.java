@@ -1,26 +1,59 @@
 package coms309_roundtrip.socialMedia.likes;
 
+import coms309_roundtrip.socialMedia.posts.Post;
+import coms309_roundtrip.socialMedia.posts.PostRepository;
+import coms309_roundtrip.user.ApplicationUser;
+import coms309_roundtrip.user.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/likes")
 public class LikeController {
 
     private final LikeRepository likeRepository;
+    private final PostRepository postRepository;
+    private final UserRepository userRepository;
 
     @Autowired
-    public LikeController(LikeRepository likeRepository) {
+    public LikeController(LikeRepository likeRepository, PostRepository postRepository, UserRepository userRepository) {
         this.likeRepository = likeRepository;
+        this.postRepository = postRepository;
+        this.userRepository = userRepository;
     }
 
-    @GetMapping
-    public Iterable<Like> getAllLikes() {
-        return likeRepository.findAll();
+    @PostMapping("/add/{postId}/{userId}")
+    @Transactional
+    public ResponseEntity<String> addLike(@PathVariable Long  postId, @PathVariable Long userId) {
+        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
+        if (likeRepository.existsByPostIdAndUserId(postId, userId)) {
+            return new ResponseEntity<>("User already liked this post", HttpStatus.BAD_REQUEST);
+        }
+        ApplicationUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        Like like = new Like(user, post);
+        likeRepository.save(like);
+        post.setLikeCount(post.getLikeCount() + 1);
+        postRepository.save(post);
+        return ResponseEntity.ok("Like added");
     }
+
+
+    @DeleteMapping("/remove/{postId}/{userId}")
+    @Transactional
+    public ResponseEntity<String> removeLikeFromPost(@PathVariable Long postId, @PathVariable Long userId) {
+        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
+        Like like = likeRepository.findByPostIdAndUserId(postId, userId).orElseThrow(() -> new RuntimeException("Like not found"));
+        likeRepository.delete(like);
+        post.setLikeCount(post.getLikeCount() - 1);
+        postRepository.save(post);
+
+        return new ResponseEntity<>("Like removed successfully", HttpStatus.OK);
+    }
+
 
 
 }

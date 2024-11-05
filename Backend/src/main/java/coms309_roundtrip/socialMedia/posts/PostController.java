@@ -73,37 +73,4 @@ public class PostController {
         }
     }
 
-    @PostMapping("/{postId}/like/{userId}")
-    @Transactional
-    public ResponseEntity<String> addLikeToPost(@PathVariable Long postId, @PathVariable Long userId) {
-        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
-        if (likeRepository.existsByPostIdAndUserId(postId, userId)) {
-            throw new RuntimeException("User already liked this post");
-        }
-        ApplicationUser user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        Like like = new Like(user, post);
-        likeRepository.save(like);
-        post.setLikeCount(post.getLikeCount() + 1);
-        postRepository.save(post);
-
-        return new ResponseEntity<>("Like added successfully", HttpStatus.OK);
-    }
-
-    @DeleteMapping("/{postId}/unlike/{userId}")
-    @Transactional
-    public ResponseEntity<String> removeLikeFromPost(@PathVariable Long postId, @PathVariable Long userId) {
-        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
-        Like like = (Like) likeRepository.findByPostIdAndUserId(postId, userId).orElseThrow(() -> new RuntimeException("Like not found"));
-        likeRepository.delete(like);
-        post.setLikeCount(post.getLikeCount() - 1);
-        postRepository.save(post);
-
-        return new ResponseEntity<>("Like removed successfully", HttpStatus.OK);
-    }
-
-
-
-
 }
