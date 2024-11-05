@@ -123,6 +123,7 @@ public class SocialMedia extends AppCompatActivity{
                                 String caption = jsonObject.getString("caption");
                                 String imageUrl = jsonObject.getString("imageUrl");
                                 int likes = Integer.parseInt(jsonObject.getString("likes"));
+
                                 int comments = Integer.parseInt(jsonObject.getString("comments"));
                                 long id = Long.parseLong(jsonObject.getString("postId"));
 

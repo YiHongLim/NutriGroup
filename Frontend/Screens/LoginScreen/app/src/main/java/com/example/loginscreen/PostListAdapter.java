@@ -2,27 +2,36 @@ package com.example.loginscreen;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.ImageRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.w3c.dom.Text;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import android.widget.ArrayAdapter;
 
@@ -30,7 +39,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
     private List<PostItemObject> posts;
     private Context context;
-    private long postId;
+    private boolean likeClicked = false;
 
     /**
      * Constructer for PostListAdapter
@@ -58,6 +67,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         TextView post_caption = convertView.findViewById(R.id.caption);
         Button likeButton = convertView.findViewById(R.id.like_button);
         Button commentButton = convertView.findViewById(R.id.comment_button);
+        ImageView image = convertView.findViewById(R.id.post_image);
 
         assert post != null;
 
@@ -67,27 +77,111 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         postUsername.setText(post.getPostUsername());
         post_caption.setText(post.getCaption());
 
-        postId = post.getPostId();
+        String url = post.getImageUrl();
+
+        // method to set image
+        ImageRequest imageRequest = new ImageRequest(
+                url,
+                new Response.Listener<Bitmap>() {
+                    @Override
+                    public void onResponse(Bitmap response) {
+                        image.setImageBitmap(response);
+                    }
+                },
+                0,
+                0,
+                ImageView.ScaleType.FIT_XY,
+                Bitmap.Config.RGB_565,
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                    }
+                }
+        );
+
+        VolleySingleton.getInstance(getContext()).addToRequestQueue(imageRequest);
 
         // On click listeners for add and comment
         likeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // call put method, as well as websocket notification
+                // URL for the PUT request
+                String URL_PUT_REQ = "";
+                JSONObject putData = new JSONObject();
+
+                // Decide whether to like or unlike
+                try {
+                    if (!likeClicked) {
+                        likeClicked = true;
+                        putData.put("likes", post.getLikes() + 1);
+                    } else {
+                        likeClicked = false;
+                        putData.put("likes", post.getLikes() - 1);
+                    }
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+
+                // Create the PUT request
+                JsonObjectRequest objReq = new JsonObjectRequest(
+                        Request.Method.PUT,
+                        URL_PUT_REQ,
+                        putData,
+                        new Response.Listener<JSONObject>() {
+                            @Override
+                            public void onResponse(JSONObject response) {
+                                Log.d("Volley Response: ", response.toString());
+                                if (likeClicked) {
+                                    Toast.makeText(context, "You have liked this post", Toast.LENGTH_LONG).show();
+                                } else {
+                                    Toast.makeText(context, "You have un-liked this post", Toast.LENGTH_LONG).show();
+                                }
+                            }
+                        },
+                        new Response.ErrorListener() {
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                Log.e("Volley Error: ", error.toString());
+                            }
+                        }
+                ) {
+                    @Override
+                    public Map<String, String> getHeaders() throws AuthFailureError {
+                        HashMap<String, String> headers = new HashMap<>();
+                        // Uncomment and set headers if needed
+                        // headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                        // headers.put("Content-Type", "application/json");
+                        return headers;
+                    }
+
+                    @Override
+                    protected Map<String, String> getParams() {
+                        Map<String, String> params = new HashMap<>();
+                        // Uncomment and set parameters if needed
+                        // params.put("param1", "value1");
+                        // params.put("param2", "value2");
+                        return params;
+                    }
+                };
+
+                // Add the request to the Volley request queue
+                Volley.newRequestQueue(context).add(objReq);
             }
         });
+
 
         commentButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 // go to comments screen
-
+                Intent intent = new Intent(context, CommentsScreen.class);
+                intent.putExtra("POSTID", post.getPostId());
+                context.startActivity(intent);
             }
         });
 
 
         return convertView;
     }
-
-
 }
