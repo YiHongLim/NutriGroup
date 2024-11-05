@@ -167,6 +167,10 @@ public class LoginScreen extends AppCompatActivity {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
                                 //startActivity(new Intent(LoginScreen.this, UserInfo.class));
 
+                                // Set singleton variables to given username and id
+                                UserSessionSingleton.getInstance().setUserId(id);
+                                UserSessionSingleton.getInstance().setUsername(reqUsername);
+
                                 // pass username/id into dashboard
                                 Intent intent = new Intent(LoginScreen.this, NavScreen.class);
                                 intent.putExtra("USERID", id);

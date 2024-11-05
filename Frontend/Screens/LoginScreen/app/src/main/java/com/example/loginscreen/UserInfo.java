@@ -12,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.ImageView;
 import android.widget.Toast;
@@ -20,9 +21,11 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -36,19 +39,31 @@ public class UserInfo extends AppCompatActivity {
 
     TextView username, fullName, description, email, password;
     Button edit, goBack, post;
+
+    private ListView userPostList;
+
+    private PostListAdapter adapter;
+
     private String id = "";
 
     //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
     public String URL_GET_REQ = "";
+    public String URL_GET_POST_REQ = "";
+
+
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.user_info);
         // initialize helper for better organization due to number of elements
-
         initialize();
 
+        userPostList.setAdapter(adapter);
+
         makeJsonObjReq();
+
+        getPostsByUser();
 
 
 
@@ -76,6 +91,82 @@ public class UserInfo extends AppCompatActivity {
         });
 
     }
+
+
+    private void getPostsByUser() {
+        String userId = UserSessionSingleton.getInstance().getUserId();
+
+        URL_GET_POST_REQ += userId;
+
+        /**
+         * SAME AS OTHER POST REQ FOR SOCIAL, CHANGE POST OBJECT TO UNCOVER DEL AND PUT METHODS
+         *  DEL AND PUT WILL NEED TO BE CREATED
+         *  ON CLICK LISTENERS NEED TO BE CREATED
+         */
+        JsonArrayRequest jsonArrayReq = new JsonArrayRequest(
+                Request.Method.GET,
+                URL_GET_POST_REQ,
+                null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        Log.d("Volley Response: ", response.toString());
+
+                        adapter.clear();
+
+                        // loop that iterates through each response
+                        for (int i = 0; i < response.length(); i++) {
+                            try {
+                                JSONObject jsonObject = response.getJSONObject(i);
+
+
+                                String username = jsonObject.getString("username");
+                                String caption = jsonObject.getString("caption");
+                                String imageUrl = jsonObject.getString("imageUrl");
+                                int likes = Integer.parseInt(jsonObject.getString("likes"));
+
+                                int comments = Integer.parseInt(jsonObject.getString("comments"));
+                                long id = Long.parseLong(jsonObject.getString("postId"));
+
+
+                                PostItemObject postItem = new PostItemObject(id, username, caption, likes, comments, imageUrl);
+                                adapter.add(postItem);
+
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error: ", error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);
+
+
+    }
+
 
     private void makeJsonObjReq () {
         URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/1";
@@ -143,7 +234,7 @@ public class UserInfo extends AppCompatActivity {
         email = findViewById(R.id.email_text);
         goBack = findViewById(R.id.goBack);
         post = findViewById(R.id.add_post);
-
+        userPostList = findViewById(R.id.post_list);
     }
 
 
