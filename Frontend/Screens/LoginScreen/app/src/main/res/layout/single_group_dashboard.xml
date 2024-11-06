@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F0F8FF">
+
+    <!-- Back Button at Top Left -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="start"
+        android:layout_marginBottom="10dp">
+
+        <Button
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back"
+            android:textSize="14sp"
+            android:backgroundTint="#4B0082"
+            android:textColor="#FFFFFF"
+            android:onClick="onBackButtonClick"/>
+    </LinearLayout>
+
+    <!-- Group Information Section -->
+    <TextView
+        android:id="@+id/groupNameText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Group Name: {GroupName}"
+        android:textSize="24sp"
+        android:textColor="#4B0082"
+        android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:id="@+id/groupCaloriesText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Calories: {TotalCalories} kcal"
+        android:textSize="18sp"
+        android:textColor="#4B0082"/>
+
+    <TextView
+        android:id="@+id/groupProteinText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Protein: {TotalProtein} g"
+        android:textSize="18sp"
+        android:textColor="#4B0082"/>
+
+    <TextView
+        android:id="@+id/groupCarbsText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Carbohydrates: {TotalCarbs} g"
+        android:textSize="18sp"
+        android:textColor="#4B0082"/>
+
+    <TextView
+        android:id="@+id/groupFatText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Fat: {TotalFat} g"
+        android:textSize="18sp"
+        android:textColor="#4B0082"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#D3D3D3"/>
+
+    <!-- List of Group Members -->
+    <TextView
+        android:id="@+id/membersHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Group Members"
+        android:textSize="24sp"
+        android:textColor="#4B0082"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"/>
+
+    <ListView
+        android:id="@+id/groupMembersListView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:dividerHeight="1dp"/>
+
+    <!-- Navbar -->
+    <LinearLayout
+        android:id="@+id/navbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="10dp"
+        android:background="#4B0082">
+
+        <Button
+            android:id="@+id/groupDashboardButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Group Dashboard"
+            android:textSize="14sp"
+            android:textColor="#FFFFFF"
+            android:background="?android:attr/selectableItemBackground" />
+
+        <Button
+            android:id="@+id/groupProgressDashboardButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Group Progress Dashboard"
+            android:textSize="14sp"
+            android:textColor="#FFFFFF"
+            android:background="?android:attr/selectableItemBackground" />
+    </LinearLayout>
+</LinearLayout>
