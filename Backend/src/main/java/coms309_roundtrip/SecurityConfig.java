@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
-                                .requestMatchers("/food/**", "/groups/**", "/users/**").permitAll()
+                                .requestMatchers("/food/**", "/groups/**", "/users/**", "/messaging/**", "/socialMedia/**", "/Notifications/**").permitAll()
                                 .anyRequest().authenticated()
                 );
         return http.build();

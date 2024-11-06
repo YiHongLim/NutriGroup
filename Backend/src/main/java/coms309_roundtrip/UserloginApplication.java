@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @SpringBootApplication
-@EntityScan(basePackages = {"coms309_roundtrip.user", "coms309_roundtrip.groups", "coms309_roundtrip.FoodTable"})
+@EntityScan(basePackages = {"coms309_roundtrip.user", "coms309_roundtrip.groups", "coms309_roundtrip.FoodTable", "coms309_roundtrip.messaging", "coms309_roundtrip.Notifications"})
 public class UserloginApplication {
 
     public static void main(String[] args) {
