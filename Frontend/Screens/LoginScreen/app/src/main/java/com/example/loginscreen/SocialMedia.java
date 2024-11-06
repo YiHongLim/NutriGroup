@@ -183,7 +183,7 @@ public class SocialMedia extends AppCompatActivity{
 
         social = findViewById(R.id.social);
         group = findViewById(R.id.group);
-        dashboard = findViewById(R.id.dashboard);
+        dashboard = findViewById(R.id.dash);
         profile = findViewById(R.id.profile);
         refresh = findViewById(R.id.refresh);
 

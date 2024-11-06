@@ -82,7 +82,7 @@ public class UserInfo extends AppCompatActivity {
         goBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(UserInfo.this, NavScreen.class));
+                startActivity(new Intent(UserInfo.this, Dashboard.class));
             }
         });
 

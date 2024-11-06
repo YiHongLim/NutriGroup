@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.Group;
 
 
 import android.util.Log;
@@ -39,7 +40,7 @@ import java.util.Map;
 public class GroupDashboard extends AppCompatActivity {
 
     private TextView greeting, currentGroups, currHeader, allGroups;
-    private Button addGroup, groups, dashboardButton, refresh;
+    private Button addGroup, groups, dashboardButton, refresh, social, profile;
     private ListView current, all;
     private GroupListAdapter adapter;
     private ArrayList<GroupObject> groupList = new ArrayList<>();
@@ -60,9 +61,11 @@ public class GroupDashboard extends AppCompatActivity {
         allGroups = findViewById(R.id.allGroupsHeader);
 
         addGroup = findViewById(R.id.addGroupButton);
-        groups = findViewById(R.id.groupsButton);
-        dashboardButton = findViewById(R.id.dashboardButton);
+        groups = findViewById(R.id.group);
+        dashboardButton = findViewById(R.id.dash);
         refresh = findViewById(R.id.refreshButton);
+        profile = findViewById(R.id.profile);
+        social = findViewById(R.id.social);
 
         current = findViewById(R.id.currentGroupsListView);
         all = findViewById(R.id.allGroupsListView);
@@ -90,6 +93,20 @@ public class GroupDashboard extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent = new Intent(GroupDashboard.this, Dashboard.class);
                 startActivity(intent);
+            }
+        });
+
+        social.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(GroupDashboard.this, SocialMedia.class));
+            }
+        });
+
+        profile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(GroupDashboard.this, UserInfo.class));
             }
         });
 
