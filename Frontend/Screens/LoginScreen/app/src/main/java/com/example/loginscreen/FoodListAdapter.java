@@ -2,6 +2,7 @@ package com.example.loginscreen;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,15 +14,20 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     private List<FoodItemObject> items;
@@ -84,7 +90,7 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
             @Override
             public void onClick(View view) {
                 // Call method to update calories
-                if(!modifyClicked) {
+                if (!modifyClicked) {
                     serv.setVisibility(View.INVISIBLE);
                     editServings.setVisibility(View.VISIBLE);
                     modifyClicked = true;
@@ -156,45 +162,41 @@ public class FoodListAdapter extends ArrayAdapter<FoodItemObject> {
     }
 
 
-
     // Method to delete the item from the database and update the ListView
     private void deleteItemFromDatabase(String name, int position) {
         String URL_DEL = "http://coms-3090-071.class.las.iastate.edu:8080/food/delete/1";
 
-        JSONObject deleteBody = new JSONObject();
-        try {
-            deleteBody.put("name", name);
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(context.getApplicationContext(), "Error creating JSON request", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-         JsonObjectRequest deleteRequest = new JsonObjectRequest(
+        StringRequest delFoodReq = new StringRequest(
                 Request.Method.DELETE,
                 URL_DEL,
-                deleteBody,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        // Handle success response
-                        //Toast.makeText(context, "Item deleted successfully", Toast.LENGTH_SHORT).show();
-                        // Remove item from the list and notify adapter
-                        items.remove(position);
-                        notifyDataSetChanged();
+                    public void onResponse(String response) {
+                        Toast.makeText(context, "Food has been deleted", Toast.LENGTH_LONG).show();
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle error
-                        //Toast.makeText(context, "Failed to delete item", Toast.LENGTH_SHORT).show();
-                        items.remove(position);
-                        notifyDataSetChanged();
+                        Toast.makeText(context, "Food failed to be deleted", Toast.LENGTH_LONG).show();
+                        Log.e("Volley Error: ", error.toString());
                     }
-                });
+                }
+        ) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("name", items.get(position).getName());
+                return params;
+            }
 
-        // Add the request to the request queue (assuming you have a VolleySingleton)
-        VolleySingleton.getInstance(context).addToRequestQueue(deleteRequest);
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/x-www-form-urlencoded");
+                return headers;
+            }
+        };
+        VolleySingleton.getInstance(context).addToRequestQueue(delFoodReq);
     }
 }

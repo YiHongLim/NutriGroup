@@ -23,6 +23,7 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.ImageRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
@@ -40,16 +41,19 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
     private List<PostItemObject> posts;
     private Context context;
     private boolean likeClicked = false;
+    private boolean userOwned;
+    private String URL_DEL_POST = "";
 
     /**
      * Constructer for PostListAdapter
      * @param context
      * @param posts
      */
-    public PostListAdapter(Context context, List<PostItemObject> posts) {
+    public PostListAdapter(Context context, List<PostItemObject> posts, boolean userOwned) {
         super(context, 0, posts);
         this.posts = posts;
         this.context = context;
+        this.userOwned = userOwned;
     }
 
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
@@ -68,14 +72,27 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         Button likeButton = convertView.findViewById(R.id.like_button);
         Button commentButton = convertView.findViewById(R.id.comment_button);
         ImageView image = convertView.findViewById(R.id.post_image);
+        Button delete = convertView.findViewById(R.id.delete);
+
 
         assert post != null;
+
+
 
         // Populate the data
         like_count.setText(String.valueOf(post.getLikes()));
         comment_count.setText(String.valueOf(post.getComments()));
         postUsername.setText(post.getPostUsername());
         post_caption.setText(post.getCaption());
+
+        if(!userOwned) {
+            delete.setVisibility(View.INVISIBLE);
+        }
+
+        /**
+         * make method to determine whether to show delete button
+         */
+
 
         String url = post.getImageUrl();
 
@@ -178,6 +195,48 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                 Intent intent = new Intent(context, CommentsScreen.class);
                 intent.putExtra("POSTID", post.getPostId());
                 context.startActivity(intent);
+            }
+        });
+
+        delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                URL_DEL_POST += post.getPostId();
+                StringRequest deletePostReq = new StringRequest(
+                        Request.Method.DELETE,
+                        URL_DEL_POST,
+                        new Response.Listener<String>() {
+                            @Override
+                            public void onResponse(String response) {
+                                Toast.makeText(context, "Post Successfully Deleted", Toast.LENGTH_LONG).show();
+                                posts.remove(position);
+                            }
+                        },
+                        new Response.ErrorListener() {
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                Toast.makeText(context, "Deletion failed", Toast.LENGTH_LONG).show();
+                                Log.e("Volley Error: ", error.toString());
+                            }
+                        }
+                ) {
+                    @Override
+                    protected Map<String, String> getParams() {
+                        Map<String, String> params = new HashMap<>();
+                        params.put("postId", String.valueOf(post.getPostId()));
+                        return params;
+                    }
+
+                    @Override
+                    public Map<String, String> getHeaders() throws AuthFailureError {
+                        Map<String, String> headers = new HashMap<>();
+                        headers.put("Content-Type", "application/x-www-form-urlencoded");
+                        return headers;
+                    }
+                };
+
+                Volley.newRequestQueue(context).add(deletePostReq);
+
             }
         });
 

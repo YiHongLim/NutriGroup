@@ -29,6 +29,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -39,6 +40,8 @@ public class UserInfo extends AppCompatActivity {
 
     TextView username, fullName, description, email, password;
     Button edit, goBack, post;
+
+    private boolean userOwned = true;
 
     private ListView userPostList;
 
@@ -235,6 +238,8 @@ public class UserInfo extends AppCompatActivity {
         goBack = findViewById(R.id.goBack);
         post = findViewById(R.id.add_post);
         userPostList = findViewById(R.id.post_list);
+
+        adapter = new PostListAdapter(getApplicationContext(), new ArrayList<>(), userOwned);
     }
 
 
