@@ -1,6 +1,7 @@
 package com.example.loginscreen;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -50,6 +52,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         TextView description = convertView.findViewById(R.id.description_text);
         Button joinGroup = convertView.findViewById(R.id.joinButton);
         Button deleteGroup = convertView.findViewById(R.id.deleteButton);
+        Button viewGroup = convertView.findViewById(R.id.viewGroupButton);
 
         assert item != null; //checks to ensure that the value of the item is not null
 
@@ -84,7 +87,17 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
             }
         });
 
+        viewGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, SingleGroupDashboard.class);
+                context.startActivity(intent);
+            }
+        });
+
         return convertView;
+
+
     }
 
     private void GroupUpdate(int newGroupSize, GroupObject item) {

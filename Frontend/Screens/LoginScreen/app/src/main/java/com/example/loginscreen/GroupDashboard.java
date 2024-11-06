@@ -45,8 +45,8 @@ public class GroupDashboard extends AppCompatActivity {
     private ArrayList<GroupObject> groupList = new ArrayList<>();
 
     private static final String USERNAME_URL = ""; //Ask backend guys for this.
-    private static final String JSONARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
-    //private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getGroups";
+    //private static final String JSONARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/groups";
+    private static final String JSONARRAY = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getGroups";
 
     protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
@@ -116,8 +116,10 @@ public class GroupDashboard extends AppCompatActivity {
                         for (int i = 0; i < response.length(); i++) {
                             try {
                                 JSONObject group = response.getJSONObject(i);
-                                String groupName = group.getString("groupName");
-                                Long id = group.getLong("id");
+                                //String groupName = group.getString("groupName");
+                                String groupName = group.getString("name"); //used for postman testing.
+                                //Long id = group.getLong("id");
+                                Long id = group.getLong("groupsize"); //used for postman testing.
 
 
                                 // Create a GroupObject and add it to the list
