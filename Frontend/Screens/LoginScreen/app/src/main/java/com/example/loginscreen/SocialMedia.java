@@ -41,11 +41,15 @@ public class SocialMedia extends AppCompatActivity{
 
     private ImageButton notiButton, dmButton;
     private ListView postList;
-    private Button social, group, dashboard, profile, refresh;
+    private Button social, group, dashboard, profile, refresh, delete;
+
+    private String userId = UserSessionSingleton.getInstance().getUserId();
 
     private PostListAdapter adapter;
 
     private static final String URL_JSON_ARRAY = "";
+
+    private boolean userOwned = false;
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -123,6 +127,9 @@ public class SocialMedia extends AppCompatActivity{
                                 String caption = jsonObject.getString("caption");
                                 String imageUrl = jsonObject.getString("imageUrl");
                                 int likes = Integer.parseInt(jsonObject.getString("likes"));
+
+
+
                                 int comments = Integer.parseInt(jsonObject.getString("comments"));
                                 long id = Long.parseLong(jsonObject.getString("postId"));
 
@@ -180,7 +187,9 @@ public class SocialMedia extends AppCompatActivity{
         profile = findViewById(R.id.profile);
         refresh = findViewById(R.id.refresh);
 
-        adapter = new PostListAdapter(this, new ArrayList<>());
+        delete = findViewById(R.id.delete);
+
+        adapter = new PostListAdapter(this, new ArrayList<>(), userOwned);
 
     }
 
