@@ -14,7 +14,6 @@ import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONArray;
@@ -31,7 +30,7 @@ public class SingleGroupDashboard extends AppCompatActivity {
     private ArrayList<SingleGroupObject> singleGroupList = new ArrayList<>();
     private SingleGroupAdapter adapter;
 
-    private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers"; // Update with BackendURL Later
+    private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,13 +51,11 @@ public class SingleGroupDashboard extends AppCompatActivity {
         groupProgressDashboardButton = findViewById(R.id.groupProgressDashboardButton);
         getUsers();
 
-        // Set up button listeners
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(SingleGroupDashboard.this, GroupDashboard.class);
                 startActivity(intent);
-
             }
         });
 
@@ -73,7 +70,6 @@ public class SingleGroupDashboard extends AppCompatActivity {
         groupProgressDashboardButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // Handle group progress dashboard navigation
                 Intent intent = new Intent(SingleGroupDashboard.this, GroupProgressDashboard.class);
                 startActivity(intent);
             }
@@ -88,20 +84,17 @@ public class SingleGroupDashboard extends AppCompatActivity {
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
-                        // Clear the list to avoid duplication in case of refreshing
                         singleGroupList.clear();
 
-                        // Parse the JSON response and add users to the list
                         for (int i = 0; i < response.length(); i++) {
                             try {
                                 JSONObject username = response.getJSONObject(i);
-                                String userName = username.getString("username");  // Example: "username" field in JSON
+                                String userName = username.getString("username");
                                 int totalCalories = username.getInt("totalcalories");
                                 int totalProtein = username.getInt("totalprotein");
                                 int totalCarbs = username.getInt("totalcarbs");
                                 int totalFat = username.getInt("totalfat");
 
-                                // Create the SingleGroupObject and add it to the list
                                 SingleGroupObject groupObject = new SingleGroupObject(userName, totalCalories, totalProtein, totalCarbs, totalFat);
                                 singleGroupList.add(groupObject);
 
@@ -111,23 +104,39 @@ public class SingleGroupDashboard extends AppCompatActivity {
                             }
                         }
 
-                        // Set the adapter to update the ListView
                         adapter = new SingleGroupAdapter(SingleGroupDashboard.this, singleGroupList);
                         groupMembersListView.setAdapter(adapter);
                         adapter.notifyDataSetChanged();
+                        updateGroupTotals();
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle error response
                         Toast.makeText(getApplicationContext(), "Failed to fetch users", Toast.LENGTH_SHORT).show();
                     }
                 }
         );
 
-        // Add the request to the Volley request queue
         Volley.newRequestQueue(this).add(jsonArrayRequest);
     }
 
+    private void updateGroupTotals() {
+        int totalCalories = 0;
+        int totalProtein = 0;
+        int totalCarbs = 0;
+        int totalFat = 0;
+
+        for (SingleGroupObject member : singleGroupList) {
+            totalCalories += member.getTotalCalories();
+            totalProtein += member.getTotalProtein();
+            totalCarbs += member.getTotalCarbs();
+            totalFat += member.getTotalFat();
+        }
+
+        groupCaloriesText.setText("Total Calories: " + totalCalories + " kcal");
+        groupProteinText.setText("Total Protein: " + totalProtein + " g");
+        groupCarbsText.setText("Total Carbohydrates: " + totalCarbs + " g");
+        groupFatText.setText("Total Fat: " + totalFat + " g");
+    }
 }
