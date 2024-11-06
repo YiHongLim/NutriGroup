@@ -1,4 +1,6 @@
 package com.example.loginscreen;
 
-public class GroupProgressDashboard {
+import androidx.appcompat.app.AppCompatActivity;
+
+public class GroupProgressDashboard extends AppCompatActivity {
 }

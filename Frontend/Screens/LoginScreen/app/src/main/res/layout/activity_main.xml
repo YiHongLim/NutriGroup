@@ -86,6 +86,13 @@
         android:backgroundTint="#FF7F7F"
 
         />
+
+    <Button
+        android:id="@+id/testing"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dashboard(Test)" />
+
     <TextView android:id="@+id/user"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

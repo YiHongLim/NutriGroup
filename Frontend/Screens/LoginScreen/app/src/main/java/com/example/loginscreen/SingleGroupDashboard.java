@@ -31,7 +31,7 @@ public class SingleGroupDashboard extends AppCompatActivity {
     private ArrayList<SingleGroupObject> singleGroupList = new ArrayList<>();
     private SingleGroupAdapter adapter;
 
-    private static final String GETUSERS = ""; // Update with BackendURL Later
+    private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers"; // Update with BackendURL Later
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +50,7 @@ public class SingleGroupDashboard extends AppCompatActivity {
         backButton = findViewById(R.id.backButton);
         groupDashboardButton = findViewById(R.id.groupDashboardButton);
         groupProgressDashboardButton = findViewById(R.id.groupProgressDashboardButton);
+        getUsers();
 
         // Set up button listeners
         backButton.setOnClickListener(new View.OnClickListener() {
