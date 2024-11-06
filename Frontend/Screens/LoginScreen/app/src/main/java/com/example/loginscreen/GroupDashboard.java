@@ -69,6 +69,7 @@ public class GroupDashboard extends AppCompatActivity {
 
         current = findViewById(R.id.currentGroupsListView);
         all = findViewById(R.id.allGroupsListView);
+        getGroups();
 
         //when the user clicks this button, it will bring them to the add group page.
         addGroup.setOnClickListener(new View.OnClickListener() {
