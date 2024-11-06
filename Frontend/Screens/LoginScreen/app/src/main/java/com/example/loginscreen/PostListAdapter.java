@@ -30,6 +30,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
     private List<PostItemObject> posts;
     private Context context;
+    private long postId;
 
     /**
      * Constructer for PostListAdapter
@@ -66,18 +67,20 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         postUsername.setText(post.getPostUsername());
         post_caption.setText(post.getCaption());
 
+        postId = post.getPostId();
+
         // On click listeners for add and comment
         likeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // call put method
+                // call put method, as well as websocket notification
             }
         });
 
         commentButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // go to comments screen (can view add or delete comments)
+                // go to comments screen
 
             }
         });

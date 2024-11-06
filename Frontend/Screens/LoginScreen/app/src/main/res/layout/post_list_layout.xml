@@ -41,7 +41,7 @@
             android:id="@+id/like_button"
             android:layout_width="40dp"
             android:layout_height="wrap_content"
-            android:text="<3"
+            android:text="Like"
             android:layout_marginLeft="10dp"
             android:padding="1dp"
             android:textSize="12sp"
