@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/likes")
 public class LikeController {
@@ -23,6 +25,22 @@ public class LikeController {
         this.likeRepository = likeRepository;
         this.postRepository = postRepository;
         this.userRepository = userRepository;
+    }
+
+    // New GET endpoint to get likes by post ID
+    @GetMapping("/post/{postId}")
+    public ResponseEntity<List<Like>> getLikesByPostId(@PathVariable Long postId) {
+        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
+        List<Like> likes = likeRepository.findByPost(post);
+        return new ResponseEntity<>(likes, HttpStatus.OK);
+    }
+
+    // New GET endpoint to get likes by user ID
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Like>> getLikesByUserId(@PathVariable Long userId) {
+        ApplicationUser user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+        List<Like> likes = likeRepository.findByUser(user);
+        return new ResponseEntity<>(likes, HttpStatus.OK);
     }
 
     @PostMapping("/add/{postId}/{userId}")

@@ -35,7 +35,7 @@ public class CommentController {
         return new ResponseEntity<>(comments, HttpStatus.OK);
     }
 
-    @PostMapping("/add/{postId}/{userId")
+    @PostMapping("/add/{postId}/{userId}")
     public ResponseEntity<String> addComment(@PathVariable Long postId, @PathVariable Long userId, @RequestBody Comment commentDetails) {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         ApplicationUser user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
