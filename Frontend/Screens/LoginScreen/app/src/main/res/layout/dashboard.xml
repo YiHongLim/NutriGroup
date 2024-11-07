@@ -441,28 +441,49 @@
         </LinearLayout>
     </ScrollView>
 
-    <LinearLayout
+    <RelativeLayout
+        android:id="@+id/footer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_gravity="bottom">
+        android:layout_marginTop="10dp">
 
-        <Button
-            android:id="@+id/nav_groups"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="Groups" />
+        <Button android:id="@+id/social"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:text="Social"
+            android:textSize="10dp"
+            />
 
-        <Button
-            android:id="@+id/nav_dashboard"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="Dashboard" />
+        <Button android:id="@+id/group"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:text="Group"
+            android:layout_toRightOf="@id/social"
+            android:textSize="10dp"
+            />
+
+        <Button android:id="@+id/dash"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:text="Dashboard"
+            android:layout_toRightOf="@id/group"
+            android:textSize="10dp"
+            />
+
+        <Button android:id="@+id/profile"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:text="Profile"
+            android:layout_toRightOf="@id/dash"
+            android:textSize="10dp"
+            />
 
 
-    </LinearLayout>
+
+    </RelativeLayout>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

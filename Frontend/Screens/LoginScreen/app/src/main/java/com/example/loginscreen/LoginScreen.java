@@ -48,6 +48,7 @@ public class LoginScreen extends AppCompatActivity {
     Button login;
     Button signUp;
     Button delete;
+    Button testing;
     EditText username, password;
     Boolean userClicked = false;
     String reqUsername, reqPassword, enteredUser, enteredPass;
@@ -68,6 +69,7 @@ public class LoginScreen extends AppCompatActivity {
         login = (Button) findViewById(R.id.loginButton);
         signUp = (Button) findViewById(R.id.registerButton);
         delete = (Button) findViewById(R.id.deleteButton);
+        testing = (Button) findViewById(R.id.testing);
 
         // uncomment to test tracking user and pass
         user = (TextView) findViewById(R.id.user);
@@ -96,6 +98,14 @@ public class LoginScreen extends AppCompatActivity {
             }
 
         });
+
+        testing.setOnClickListener(new View.OnClickListener() {
+                                       @Override
+                                       public void onClick(View V) {
+                                           Intent intent = new Intent(LoginScreen.this, Dashboard.class);
+                                           startActivity(intent);
+                                       }
+                                   });
 
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -166,6 +176,10 @@ public class LoginScreen extends AppCompatActivity {
                             if (enteredPass.equals(reqPassword) && enteredUser.equals(reqUsername)) {
                                 Toast.makeText(getApplicationContext(), "Login Successful", Toast.LENGTH_LONG).show();
                                 //startActivity(new Intent(LoginScreen.this, UserInfo.class));
+
+                                // Set singleton variables to given username and id
+                                UserSessionSingleton.getInstance().setUserId(id);
+                                UserSessionSingleton.getInstance().setUsername(reqUsername);
 
                                 // pass username/id into dashboard
                                 Intent intent = new Intent(LoginScreen.this, NavScreen.class);

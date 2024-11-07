@@ -39,7 +39,7 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, dashboard, groups, goBack;
+    private Button addFood, refresh, dashboard, groups, social, profile;
 
     private FoodListAdapter adapter;
     private ListView listView;
@@ -66,12 +66,7 @@ public class Dashboard extends AppCompatActivity {
 
 
 
-        goBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(Dashboard.this, NavScreen.class));
-            }
-        });
+
 
         // when the user refreshes, iterate through each food and add up macros then update dashboard
         refresh.setOnClickListener(new View.OnClickListener() {
@@ -97,7 +92,6 @@ public class Dashboard extends AppCompatActivity {
         dashboard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 startActivity(new Intent(Dashboard.this, Dashboard.class));
             }
         });
@@ -106,8 +100,21 @@ public class Dashboard extends AppCompatActivity {
         groups.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 startActivity(new Intent(Dashboard.this, GroupDashboard.class));
+            }
+        });
+
+        social.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Dashboard.this, SocialMedia.class));
+            }
+        });
+
+        profile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Dashboard.this, UserInfo.class));
             }
         });
 
@@ -239,9 +246,10 @@ public class Dashboard extends AppCompatActivity {
 
         listView = findViewById(R.id.listView);
 
-        dashboard = findViewById(R.id.nav_dashboard);
-        groups = findViewById(R.id.nav_groups);
-        goBack = findViewById(R.id.goBack);
+        dashboard = findViewById(R.id.dash);
+        groups = findViewById(R.id.group);
+        profile = findViewById(R.id.profile);
+        social = findViewById(R.id.social);
 
     }
 }

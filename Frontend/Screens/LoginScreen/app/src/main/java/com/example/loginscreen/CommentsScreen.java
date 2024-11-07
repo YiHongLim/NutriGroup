@@ -59,6 +59,15 @@ public class CommentsScreen extends AppCompatActivity{
         setContentView(R.layout.comments);
 
         initialize();
+        long postId = getIntent().getLongExtra("POSTID", -1);
+
+        if(postId != -1) {
+            Log.d("Comments: ", "loading comments for post ID: " + postId);
+        } else {
+            GET_COMMENT_URL += String.valueOf(postId);
+        }
+
+
 
         // set adapter and get all comments for respective post
         commentList.setAdapter(adapter);
