@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -17,21 +18,25 @@ import java.util.Optional;
 public class PostController {
 
     private final PostRepository postRepository;
+    private final UserRepository userRepository;
 
     @Autowired
-    public PostController(PostRepository postRepository) {
+    public PostController(PostRepository postRepository, UserRepository userRepository) {
         this.postRepository = postRepository;
+        this.userRepository = userRepository;
     }
 
-    @PostMapping
-    public ResponseEntity<Post> createPost(@RequestBody Post post) {
+    @PostMapping("/{userId}")
+    public ResponseEntity<Post> createPost(@PathVariable Long userId, @RequestBody Post post) {ApplicationUser user = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+        post.setUser(user);
         Post savedPost = postRepository.save(post);
         return new ResponseEntity<>(savedPost, HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<Iterable<Post>> getAllPosts() {
-        Iterable<Post> posts = postRepository.findAll();
+    public ResponseEntity<List<Post>> getAllPosts() {
+        List<Post> posts = postRepository.findAll();
         return ResponseEntity.ok(posts);
     }
 
