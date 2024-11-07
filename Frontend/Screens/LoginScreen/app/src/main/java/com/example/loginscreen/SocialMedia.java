@@ -47,7 +47,7 @@ public class SocialMedia extends AppCompatActivity{
 
     private PostListAdapter adapter;
 
-    private static final String URL_JSON_ARRAY = "";
+    private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/post";
 
     private boolean userOwned = false;
 
@@ -190,7 +190,6 @@ public class SocialMedia extends AppCompatActivity{
         delete = findViewById(R.id.delete);
 
         adapter = new PostListAdapter(this, new ArrayList<>(), userOwned);
-
     }
 
 
