@@ -43,12 +43,12 @@ public class CommentsScreen extends AppCompatActivity{
 
     private TextView postUsername, postCaption;
     private ListView commentList;
-    private Button goBack, postComment;
+    private Button goBack, postComment, refresh;
     private EditText commentEdit;
     private CommentListAdapter adapter;
     private String comment;
 
-    private final String POST_URL = "";
+    private final String POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postcoment";
     private String GET_COMMENT_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/comments";
 
 
@@ -77,7 +77,7 @@ public class CommentsScreen extends AppCompatActivity{
         postComment.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                postComment();
             }
         });
 
@@ -86,6 +86,14 @@ public class CommentsScreen extends AppCompatActivity{
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(CommentsScreen.this, SocialMedia.class));
+            }
+        });
+
+        // refresh comment page
+        refresh.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(CommentsScreen.this, CommentsScreen.class));
             }
         });
 
@@ -160,7 +168,8 @@ public class CommentsScreen extends AppCompatActivity{
 
         JSONObject postBody = new JSONObject();
         try {
-            // postBody.put("username", username);
+            //postBody.put("username", UserSessionSingleton.getInstance().getUsername());
+            postBody.put("username", "mikhail");
             postBody.put("comment", comment);
             // postBody.put("id", id);
         } catch (JSONException e) {
@@ -177,6 +186,7 @@ public class CommentsScreen extends AppCompatActivity{
                     @Override
                     public void onResponse(JSONObject response) {
                         Toast.makeText(getApplicationContext(), "Comment posted", Toast.LENGTH_LONG).show();
+                        adapter.notifyDataSetChanged();
                     }
                 },
                 new Response.ErrorListener() {
@@ -210,6 +220,7 @@ public class CommentsScreen extends AppCompatActivity{
 
         postComment = findViewById(R.id.post_comment_btn);
         goBack = findViewById(R.id.comment_back);
+        refresh = findViewById(R.id.refresh);
 
         adapter = new CommentListAdapter(this, new ArrayList<>());
     }

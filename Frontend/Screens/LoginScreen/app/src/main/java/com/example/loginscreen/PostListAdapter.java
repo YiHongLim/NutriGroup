@@ -42,7 +42,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
     private Context context;
     private boolean likeClicked = false;
     private boolean userOwned;
-    private String URL_DEL_POST = "";
+    private String URL_DEL_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deleteuserpost";
 
     /**
      * Constructer for PostListAdapter
@@ -201,7 +201,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                URL_DEL_POST += post.getPostId();
+                //URL_DEL_POST += post.getPostId();
                 StringRequest deletePostReq = new StringRequest(
                         Request.Method.DELETE,
                         URL_DEL_POST,
@@ -210,6 +210,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                             public void onResponse(String response) {
                                 Toast.makeText(context, "Post Successfully Deleted", Toast.LENGTH_LONG).show();
                                 posts.remove(position);
+                                notifyDataSetChanged();
                             }
                         },
                         new Response.ErrorListener() {
