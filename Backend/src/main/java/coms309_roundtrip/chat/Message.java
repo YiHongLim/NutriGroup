@@ -32,8 +32,6 @@ public class Message {
     @Lob
     private String content;
 
-
-
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "sent")
     private Date sent = new Date();

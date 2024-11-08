@@ -45,6 +45,9 @@ public class CommentController {
         comment.setUser(user);
         comment.setPost(post);
         commentRepository.save(comment);
+
+        post.setCommentCount(post.getCommentCount() + 1);
+        postRepository.save(post);
         return new ResponseEntity<>("Comment: \"" + comment.getContent() + "\" added", HttpStatus.CREATED);
     }
 
@@ -59,7 +62,11 @@ public class CommentController {
     @DeleteMapping("/delete/{commentId}")
     public ResponseEntity<String> deleteComment(@PathVariable Long commentId) {
         Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new RuntimeException("Comment not found"));
+        Post post = comment.getPost();
         commentRepository.delete(comment);
+
+        post.setCommentCount(post.getCommentCount() - 1);
+        postRepository.save(post);
         return new ResponseEntity<>("Comment deleted", HttpStatus.OK);
     }
 }
