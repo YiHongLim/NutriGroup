@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 @Entity
-@Table(name = "group_notifications")
+@Table(name = "notification")
 public class Notification {
 
     @Id

@@ -25,6 +25,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
         "coms309_roundtrip.chat",
         "coms309_roundtrip.Notifications"
 })
+
 public class UserloginApplication {
 
     public static void main(String[] args) {
