@@ -45,9 +45,9 @@ public class Dashboard extends AppCompatActivity {
     private ListView listView;
     private ArrayList<FoodItemObject> totalList = new ArrayList<>();
 
-    private boolean goalSet;
+    private boolean goalSet = true;
 
-    private String GET_GOAL_URL = "";
+    private String GET_GOAL_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/goal";
 
 
     // get user name
@@ -127,9 +127,10 @@ public class Dashboard extends AppCompatActivity {
             public void onClick(View view) {
                 if(!goalSet) {
                     // go to create goal screen
-
+                    startActivity(new Intent(Dashboard.this, CreatePersonalGoal.class));
                 } else {
-                    // go to update goal screen
+                    // go to update goal
+                    startActivity(new Intent(Dashboard.this, UpdatePersonalGoal.class));
                 }
             }
         });
@@ -151,9 +152,18 @@ public class Dashboard extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Toast.makeText(getApplicationContext(), "User Goal Set", Toast.LENGTH_LONG).show();
-                        Log.d("Volley Response: ", response.toString());
-                        goalSet = true;
+                       Log.d("Volley Response: ", response.toString());
+                        if (response.has("calorieGoal") && response.has("proteinGoal") &&
+                                response.has("carbGoal") && response.has("fatGoal")) {
+
+                            // Goals are present
+                            goalSet = true;
+                            Toast.makeText(getApplicationContext(), "User Goal Set", Toast.LENGTH_LONG).show();
+                        } else {
+                            // Goals are not set
+                            goalSet = true;
+                            Toast.makeText(getApplicationContext(), "No goals found for user", Toast.LENGTH_LONG).show();
+                        }
                     }
                 },
                 new Response.ErrorListener() {
@@ -161,7 +171,6 @@ public class Dashboard extends AppCompatActivity {
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(getApplicationContext(), "User does not have a goal", Toast.LENGTH_LONG).show();
                         Log.e("Volley Error: ", error.toString());
-                        goalSet = false;
                     }
                 }
 

@@ -43,7 +43,7 @@ public class CreatePersonalGoal extends AppCompatActivity {
     private EditText cals, fat, protein, carbs;
     private Button create, goBack;
 
-    private String GOAL_POST_URL = "";
+    private String GOAL_POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postgoal";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -78,7 +78,6 @@ public class CreatePersonalGoal extends AppCompatActivity {
             }
         });
 
-
     }
 
 
@@ -105,33 +104,23 @@ public class CreatePersonalGoal extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Voley Response: ", error.toString());
+                        Log.e("Volley Response: ", error.toString());
+                        Toast.makeText(getApplicationContext(), "Failed to create goal", Toast.LENGTH_LONG).show();
                     }
                 }
         ) {
             @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("calorieGoal", cals.getText().toString());
-                params.put("proteinGoal", protein.getText().toString());
-                params.put("carbGoal", carbs.getText().toString());
-                params.put("fatGoal", fat.getText().toString());
-
-                return params;
-            }
-
-            @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();
-                headers.put("Content-Type", "application/x-www-form-urlencoded");
-
+                headers.put("Content-Type", "application/json");
                 return headers;
             }
-
-
         };
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+
+        // Add the request to the queue
+        Volley.newRequestQueue(getApplicationContext()).add(request);
     }
+
 
     private void initialize() {
         cals = findViewById(R.id.caloriesInput);
@@ -142,12 +131,4 @@ public class CreatePersonalGoal extends AppCompatActivity {
         create = findViewById(R.id.createButton);
         goBack = findViewById(R.id.backButton);
     }
-
-
-
-
-
-
-
-
 }
