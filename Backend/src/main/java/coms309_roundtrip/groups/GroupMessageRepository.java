@@ -1,6 +1,6 @@
 package coms309_roundtrip.groups;
 
-import coms309_roundtrip.messaging.GroupMessage;
+import coms309_roundtrip.chat.GroupMessage;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
