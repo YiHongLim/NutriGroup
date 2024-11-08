@@ -2,7 +2,7 @@ package coms309_roundtrip.groups;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import coms309_roundtrip.messaging.GroupMessage;
+import coms309_roundtrip.chat.GroupMessage;
 import coms309_roundtrip.user.ApplicationUser;
 import jakarta.persistence.*;
 import lombok.Getter;

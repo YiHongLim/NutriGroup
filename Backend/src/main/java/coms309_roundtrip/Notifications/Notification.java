@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Getter
 @Entity
 @Table(name = "group_notifications")
-public class GroupNotifications {
+public class Notification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,16 +35,16 @@ public class GroupNotifications {
     @JsonManagedReference
     private ApplicationUser user;
 
-    public GroupNotifications() {}
+    public Notification() {}
 
-    public GroupNotifications(String content, Group group, ApplicationUser user) {
+    public Notification(String content, Group group, ApplicationUser user) {
         this.content = content;
         this.timestamp = LocalDateTime.now();
         this.group = group;
         this.user = user;
     }
 
-    public GroupNotifications(String content, Group group) {
+    public Notification(String content, Group group) {
         this(content, group, null);
     }
 
