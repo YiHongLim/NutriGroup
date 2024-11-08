@@ -1,4 +1,4 @@
-package coms309_roundtrip.Notifications;
+package coms309_roundtrip.chat;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 @Entity
-@Table(name = "group_notifications")
+@Table(name = "notification")
 public class Notification {
 
     @Id

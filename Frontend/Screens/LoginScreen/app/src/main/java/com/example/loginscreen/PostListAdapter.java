@@ -1,6 +1,5 @@
 package com.example.loginscreen;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -10,7 +9,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,24 +24,26 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.w3c.dom.Text;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import android.widget.ArrayAdapter;
-
-public class PostListAdapter extends ArrayAdapter<PostItemObject> {
+public class PostListAdapter extends ArrayAdapter<PostItemObject> implements WebSocketListener{
 
     private List<PostItemObject> posts;
     private Context context;
     private boolean likeClicked = false;
     private boolean userOwned;
-    private String URL_DEL_POST = "";
-
+    private String URL_DEL_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deleteuserpost";
+    private String username = UserSessionSingleton.getInstance().getUsername();
+    private WebSocketClient webSocketClient;
     /**
      * Constructer for PostListAdapter
      * @param context
@@ -54,6 +54,36 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         this.posts = posts;
         this.context = context;
         this.userOwned = userOwned;
+        initWebSocket();
+    }
+
+    private void initWebSocket() {
+        try {
+            webSocketClient = new WebSocketClient(new URI("wss://your-websocket-url")) {
+                @Override
+                public void onOpen(ServerHandshake handshakedata) {
+                    Log.d("WebSocket", "Connected to server");
+                }
+
+                @Override
+                public void onMessage(String message) {
+                    Log.d("WebSocket", "Message received: " + message);
+                }
+
+                @Override
+                public void onClose(int code, String reason, boolean remote) {
+                    Log.d("WebSocket", "Disconnected from server");
+                }
+
+                @Override
+                public void onError(Exception ex) {
+                    Log.e("WebSocket", "Error: " + ex.getMessage());
+                }
+            };
+            webSocketClient.connect();
+        } catch (URISyntaxException e) {
+            Log.e("WebSocket", "URI Syntax Exception: " + e.getMessage());
+        }
     }
 
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
@@ -132,6 +162,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                     if (!likeClicked) {
                         likeClicked = true;
                         putData.put("likes", post.getLikes() + 1);
+                        sendLikeWebSocketMessage(post.getPostId());
                     } else {
                         likeClicked = false;
                         putData.put("likes", post.getLikes() - 1);
@@ -201,7 +232,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                URL_DEL_POST += post.getPostId();
+                //URL_DEL_POST += post.getPostId();
                 StringRequest deletePostReq = new StringRequest(
                         Request.Method.DELETE,
                         URL_DEL_POST,
@@ -210,6 +241,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                             public void onResponse(String response) {
                                 Toast.makeText(context, "Post Successfully Deleted", Toast.LENGTH_LONG).show();
                                 posts.remove(position);
+                                notifyDataSetChanged();
                             }
                         },
                         new Response.ErrorListener() {
@@ -242,5 +274,39 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
 
         return convertView;
+    }
+
+    private void sendLikeWebSocketMessage(long postId) {
+        if (webSocketClient != null && webSocketClient.isOpen()) {
+            String message = username + " has liked your post!";
+            webSocketClient.send(message);
+        }
+    }
+
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+        Log.d("WebSocket", "Connected to server");
+
+    }
+
+
+
+    @Override
+    public void onWebSocketMessage(String message) {
+        Log.d("WebSocket", "Message received: " + message);
+
+    }
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+        Log.d("WebSocket", "Disconnected from server");
+
+    }
+
+    @Override
+    public void onWebSocketError(Exception ex) {
+        Log.e("WebSocket", "Error: " + ex.getMessage());
+
     }
 }
