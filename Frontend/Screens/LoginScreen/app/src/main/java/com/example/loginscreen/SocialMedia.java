@@ -28,20 +28,25 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
 
 public class SocialMedia extends AppCompatActivity{
 
     private ImageButton notiButton, dmButton;
     private ListView postList;
     private Button social, group, dashboard, profile, refresh, delete;
+    private WebSocketClient webSocketClient;
 
     private String userId = UserSessionSingleton.getInstance().getUserId();
 
@@ -55,6 +60,7 @@ public class SocialMedia extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.social_media);
         initialize();
+        initializeWebSocket();
 
         postList.setAdapter(adapter);
 
@@ -192,5 +198,35 @@ public class SocialMedia extends AppCompatActivity{
         adapter = new PostListAdapter(this, new ArrayList<>(), userOwned);
     }
 
+    private void initializeWebSocket() {
+        URI uri = URI.create("ws://your_websocket_server_url");  // Replace with your server URL
+        webSocketClient = new WebSocketClient(uri) {
+            @Override
+            public void onOpen(ServerHandshake handshakedata) {
+                Log.d("WebSocket", "Connected to notification server");
+            }
+
+            @Override
+            public void onMessage(String message) {
+                runOnUiThread(() -> showNotification(message));
+            }
+
+            @Override
+            public void onClose(int code, String reason, boolean remote) {
+                Log.d("WebSocket", "Connection closed");
+            }
+
+            @Override
+            public void onError(Exception ex) {
+                Log.e("WebSocket", "Error: " + ex.getMessage());
+            }
+        };
+        webSocketClient.connect();
+    }
+
+    private void showNotification(String message) {
+        Toast.makeText(SocialMedia.this, message, Toast.LENGTH_SHORT).show();
+        // Alternatively, update a TextView or ListView with the message
+    }
 
 }
