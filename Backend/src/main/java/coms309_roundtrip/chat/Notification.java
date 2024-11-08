@@ -1,4 +1,4 @@
-package coms309_roundtrip.Notifications;
+package coms309_roundtrip.chat;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;

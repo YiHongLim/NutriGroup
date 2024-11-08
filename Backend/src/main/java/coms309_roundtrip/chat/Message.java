@@ -10,8 +10,6 @@ import java.util.Date;
 @Entity
 @Table(name = "messages")
 @Data
-@Setter
-@Getter
 public class Message {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

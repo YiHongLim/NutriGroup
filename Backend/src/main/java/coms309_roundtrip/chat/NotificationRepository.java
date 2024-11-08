@@ -1,4 +1,4 @@
-package coms309_roundtrip.Notifications;
+package coms309_roundtrip.chat;
 
 import org.springframework.data.repository.CrudRepository;
 
