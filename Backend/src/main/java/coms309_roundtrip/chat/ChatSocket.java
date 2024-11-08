@@ -5,16 +5,24 @@ import jakarta.websocket.server.PathParam;
 import jakarta.websocket.server.ServerEndpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.util.Hashtable;
-import java.util.Map;
+import java.util.*;
 
 @ServerEndpoint("/chat/{username}")
 @Component
 public class ChatSocket {
-    private static Map<Session, String > sessionUsernameMap = new Hashtable<>();
+
+    private static MessageRepository msgRepo;
+
+    @Autowired
+    public void setMessageRepository(MessageRepository repo) {
+        msgRepo = repo;
+    }
+
+    private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
     private static Map<String, Session> usernameSessionMap = new Hashtable<>();
 
     private final Logger logger = LoggerFactory.getLogger(ChatSocket.class);
@@ -80,10 +88,13 @@ public class ChatSocket {
     }
 
     private void sendMessageToParticularUser(String username, String message) {
+        Session session = usernameSessionMap.get(username);
+        if (session != null) {
         try {
             usernameSessionMap.get(username).getBasicRemote().sendText(message);
         } catch (IOException e) {
             logger.info("[DM Exception] " + e.getMessage());
+        }
         }
     }
 
@@ -96,4 +107,22 @@ public class ChatSocket {
             }
         });
     }
+
+    // Gets the Chat history from the repository
+    private List<Map<String, String>> getChatHistory() {
+        List<Message> messages = msgRepo.findAll();
+        List<Map<String, String>> history = new ArrayList<>();
+
+        if(messages != null && !messages.isEmpty()) {
+            for (Message message : messages) {
+                Map<String, String> msgMap = new HashMap<>();
+                msgMap.put("username", message.getUserName());
+                msgMap.put("message", message.getContent());
+                history.add(msgMap);
+            }
+        }
+        return history;
+    }
+
+    // TODO: Add a simple typing indicator feature. Listen to typing notification on client side and send it to the server.
 }

@@ -1,4 +1,4 @@
-package coms309_roundtrip.Notifications;
+package coms309_roundtrip.chat;
 
 import java.io.IOException;
 import java.util.Hashtable;
@@ -15,7 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @ServerEndpoint("/notification/{username}")
-@Component
+@Component("chatNotificationSocket")
 public class NotificationSocket {
 
     private NotificationRepository notRepo;
