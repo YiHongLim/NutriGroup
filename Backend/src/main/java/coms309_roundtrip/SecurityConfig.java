@@ -3,6 +3,7 @@ package coms309_roundtrip;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -24,9 +25,19 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
-                                .requestMatchers("/food/**", "/groups/**", "/users/**", "/messaging/**", "/socialMedia/**", "/Notifications/**", "/chat-socket/**").permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/food/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/groups/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/users/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/comments/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/likes/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/messaging/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/socialMedia/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/Notifications/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/chat-socket/**")).permitAll()
                                 .anyRequest().authenticated()
                 );
+
         return http.build();
     }
 }
