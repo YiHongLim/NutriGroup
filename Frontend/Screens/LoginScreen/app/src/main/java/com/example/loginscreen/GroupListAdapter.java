@@ -1,6 +1,7 @@
 package com.example.loginscreen;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -46,23 +48,24 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
         }
 
         TextView name = convertView.findViewById(R.id.groupName);
-        TextView groupsize = convertView.findViewById(R.id.groupSizeValue);
+        TextView groupSize = convertView.findViewById(R.id.groupSizeValue);
         TextView description = convertView.findViewById(R.id.description_text);
         Button joinGroup = convertView.findViewById(R.id.joinButton);
         Button deleteGroup = convertView.findViewById(R.id.deleteButton);
+        Button viewGroup = convertView.findViewById(R.id.viewGroupButton);
 
         assert item != null; //checks to ensure that the value of the item is not null
 
         name.setText(item.getName());
         description.setText(item.getDescription());
-        groupsize.setText(item.getGroupsize());
+        groupSize.setText(item.getGroupsize());
 
 
         //sets an on click listener for when a user clicks on the join group button
         joinGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String gs = groupsize.getText().toString();
+                String gs = groupSize.getText().toString();
                 int ngs;
                try {
                     ngs = Integer.parseInt(gs) + 1;
@@ -71,7 +74,7 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
                   return;
                 }
 
-                groupsize.setText(String.valueOf(ngs));
+                groupSize.setText(String.valueOf(ngs));
                 GroupUpdate(ngs, item);
             }
         });
@@ -84,7 +87,17 @@ public class GroupListAdapter extends ArrayAdapter<GroupObject> {
             }
         });
 
+        viewGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(context, SingleGroupDashboard.class);
+                context.startActivity(intent);
+            }
+        });
+
         return convertView;
+
+
     }
 
     private void GroupUpdate(int newGroupSize, GroupObject item) {

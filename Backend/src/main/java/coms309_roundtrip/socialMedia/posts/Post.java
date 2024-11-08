@@ -36,6 +36,8 @@ public class Post {
     @JsonManagedReference
     private List<Comment> comments;
 
+    private int commentCount = 0;
+
     public Post() {}
 
     public Post(String content, ApplicationUser user) {

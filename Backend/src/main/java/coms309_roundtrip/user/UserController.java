@@ -100,6 +100,10 @@ public class UserController {
                 applicationUser.setEmail(updatedApplicationUserData.getEmail());
             }
 
+            if (updatedApplicationUserData.getProfilePictureUrl() != null && !updatedApplicationUserData.getProfilePictureUrl().isEmpty()) {
+                applicationUser.setProfilePictureUrl(updatedApplicationUserData.getProfilePictureUrl());
+            }
+
             // Update description if provided
             if (updatedApplicationUserData.getDescription() != null) {
                 applicationUser.setDescription(updatedApplicationUserData.getDescription());

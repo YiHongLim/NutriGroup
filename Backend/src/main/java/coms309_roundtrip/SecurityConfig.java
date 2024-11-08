@@ -31,8 +31,13 @@ public class SecurityConfig {
                                 .requestMatchers(new AntPathRequestMatcher("/comments/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/likes/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/messaging/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/socialMedia/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/Notifications/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/chat-socket/**")).permitAll()
                                 .anyRequest().authenticated()
                 );
+
         return http.build();
     }
 }

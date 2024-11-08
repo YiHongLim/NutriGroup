@@ -2,9 +2,9 @@ package com.example.loginscreen;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -33,10 +33,14 @@ public class NavScreen extends AppCompatActivity implements View.OnClickListener
 
     @Override
     public void onClick(View v) {
-        // Retrieve the USERID passed from the previous screen
         Bundle extras = getIntent().getExtras();
-        assert extras != null;
-        userId = extras.getString("USERID");
+
+        if (extras != null) {
+            userId = extras.getString("USERID");
+        } else {
+            Log.e("NavScreen", "Extras are null, USERID not found");
+            return;
+        }
 
         int id = v.getId();
         Intent intent = null;
@@ -53,14 +57,9 @@ public class NavScreen extends AppCompatActivity implements View.OnClickListener
             intent = new Intent(NavScreen.this, UserInfo.class);
         }
 
-        // Check if an intent was created and put the USERID as an extra before starting the activity
         if (intent != null) {
-            intent.putExtra("USERID", userId); // Pass the USERID to the next activity
+            intent.putExtra("USERID", userId);
             startActivity(intent);
         }
     }
-
-
-
-
 }
