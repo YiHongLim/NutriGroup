@@ -16,16 +16,17 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-public class SingleGroupDashboard extends AppCompatActivity {
+public class SingleGroupDashboard extends AppCompatActivity implements WebSocketListener {
 
     private TextView groupNameText, groupCaloriesText, groupProteinText, groupCarbsText, groupFatText, membersHeader;
-    private Button backButton, groupDashboardButton, groupProgressDashboardButton;
+    private Button backButton, groupDashboardButton, groupProgressDashboardButton, chatButton;
     private ListView groupMembersListView;
     private ArrayList<SingleGroupObject> singleGroupList = new ArrayList<>();
     private SingleGroupAdapter adapter;
@@ -49,6 +50,7 @@ public class SingleGroupDashboard extends AppCompatActivity {
         backButton = findViewById(R.id.backButton);
         groupDashboardButton = findViewById(R.id.groupDashboardButton);
         groupProgressDashboardButton = findViewById(R.id.groupProgressDashboardButton);
+        chatButton = findViewById(R.id.chatButton);
         getUsers();
 
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -74,6 +76,23 @@ public class SingleGroupDashboard extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        chatButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                // Establish WebSocket connection and set listener
+                WebSocketManager.getInstance().connectWebSocket();
+                WebSocketManager.getInstance().setWebSocketListener(SingleGroupDashboard.this);
+                WebSocketManager.getInstance().sendMessage(groupNameText.getText().toString() + " user has joined the chatroom.");
+
+
+                Intent intent = new Intent(SingleGroupDashboard.this, GroupMessageView.class);
+                startActivity(intent);
+            }
+        });
+
+
     }
 
     private void getUsers() {
@@ -138,5 +157,25 @@ public class SingleGroupDashboard extends AppCompatActivity {
         groupProteinText.setText("Total Protein: " + totalProtein + " g");
         groupCarbsText.setText("Total Carbohydrates: " + totalCarbs + " g");
         groupFatText.setText("Total Fat: " + totalFat + " g");
+    }
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+
+    }
+
+    @Override
+    public void onWebSocketMessage(String message) {
+
+    }
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+
+    }
+
+    @Override
+    public void onWebSocketError(Exception ex) {
+
     }
 }

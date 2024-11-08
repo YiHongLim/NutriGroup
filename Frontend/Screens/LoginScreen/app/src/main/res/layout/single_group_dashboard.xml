@@ -7,11 +7,9 @@
     android:padding="16dp"
     android:background="#F0F8FF">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="start"
         android:layout_marginBottom="10dp">
 
         <Button
@@ -22,8 +20,20 @@
             android:textSize="14sp"
             android:backgroundTint="#4B0082"
             android:textColor="#FFFFFF"
+            android:layout_alignParentStart="true"
             android:onClick="onBackButtonClick"/>
-    </LinearLayout>
+
+        <Button
+            android:id="@+id/chatButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chat"
+            android:textSize="14sp"
+            android:backgroundTint="#4B0082"
+            android:textColor="#FFFFFF"
+            android:layout_alignParentEnd="true"
+            android:onClick="onChatButtonClick"/>
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/groupNameText"
