@@ -5,10 +5,7 @@ import java.util.Hashtable;
 import java.util.Map;
 
 import coms309_roundtrip.chat.MessageRepository;
-import jakarta.websocket.OnClose;
-import jakarta.websocket.OnMessage;
-import jakarta.websocket.OnOpen;
-import jakarta.websocket.Session;
+import jakarta.websocket.*;
 import jakarta.websocket.server.PathParam;
 import jakarta.websocket.server.ServerEndpoint;
 import org.slf4j.Logger;
@@ -27,7 +24,9 @@ public class NotificationSocket {
 
     @OnOpen
     public void onOpen(Session session, @PathParam("username") String username) throws IOException {
-        logger.info("Connected: {}", username);
+
+        // server side log
+        logger.info("[onOpen] {}", username);
 
         sessionUsernameMap.put(session, username);
         usernameSessionMap.put(username, session);
@@ -39,7 +38,7 @@ public class NotificationSocket {
 
         String username = sessionUsernameMap.get(session);
 
-        sendMessageToParticularUser(username, message);
+        sendMessageToPArticularUser(username, message);
 
         logger.info("Received message from {}: {}", username, message);
 
@@ -47,18 +46,32 @@ public class NotificationSocket {
     }
 
     @OnClose
-    public void onClose(Session session) {
+    public void onClose(Session session) throws IOException {
+
         String username = sessionUsernameMap.get(session);
+
+        logger.info("[onClose] {}", username);
+
         sessionUsernameMap.remove(session);
         usernameSessionMap.remove(username);
-        logger.info("Disconnected: {}", username);
+
     }
 
-    private void sendMessageToParticularUser(String username, String message) {
+    @OnError
+    public void onError(Session session, Throwable throwable) {
+
+        // get the username from session-username mapping
+        String username = sessionUsernameMap.get(session);
+
+        // do error handling here
+        logger.info("[onError]{}: {}", username, throwable.getMessage());
+    }
+
+    private void sendMessageToPArticularUser(String username, String message) {
         try {
             usernameSessionMap.get(username).getBasicRemote().sendText(message);
         } catch (IOException e) {
-            logger.info("[DM Exception] " + e.getMessage());
+            logger.info("[DM Exception] {}", e.getMessage());
         }
     }
 
