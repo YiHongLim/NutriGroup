@@ -10,6 +10,7 @@ import coms309_roundtrip.user.*;
 import coms309_roundtrip.FoodTable.*;
 import coms309_roundtrip.groups.Group;
 import coms309_roundtrip.groups.GroupRepository;
+import coms309_roundtrip.personalGoal.PersonalGoalRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -22,7 +23,7 @@ import java.util.Arrays;
 import java.util.Collections;
 
 @SpringBootApplication
-@EntityScan(basePackages = {"coms309_roundtrip.user", "coms309_roundtrip.groups", "coms309_roundtrip.FoodTable", "coms309_roundtrip.socialMedia.comments", "coms309_roundtrip.socialMedia.posts", "coms309_roundtrip.socialMedia.likes"})
+@EntityScan(basePackages = {"coms309_roundtrip.user", "coms309_roundtrip.groups", "coms309_roundtrip.FoodTable", "coms309_roundtrip.socialMedia.comments", "coms309_roundtrip.socialMedia.posts", "coms309_roundtrip.socialMedia.likes", "coms309_roundtrip.personalGoal"})
 public class UserloginApplication {
 
     public static void main(String[] args) {
@@ -50,6 +51,9 @@ public class UserloginApplication {
     @Autowired
     private LikeRepository likeRepository;
 
+    @Autowired
+    private PersonalGoalRepository personalGoalRepository;
+
 //    @Bean
 //    public CommandLineRunner dataLoader() {
 //        return args -> {
@@ -58,12 +62,14 @@ public class UserloginApplication {
 //            user1.setUsername("johndoe");
 //            user1.setEmail("johndoe@example.com");
 //            user1.setPassword(passwordEncoder.encode("password123"));
+//            user1.setIfActive(true);
 //            userRepository.save(user1);
 //
 //            ApplicationUser user2 = new ApplicationUser();
 //            user2.setUsername("janedoe");
 //            user2.setEmail("janedoe@example.com");
 //            user2.setPassword(passwordEncoder.encode("password456"));
+//            user1.setIfActive(true);
 //            userRepository.save(user2);
 //
 //            // Create sample posts

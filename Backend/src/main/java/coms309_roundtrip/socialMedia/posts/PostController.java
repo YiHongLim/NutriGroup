@@ -26,20 +26,13 @@ public class PostController {
         this.userRepository = userRepository;
     }
 
-    @PostMapping("/{userId}")
-    public ResponseEntity<Post> createPost(@PathVariable Long userId, @RequestBody Post post) {ApplicationUser user = userRepository.findById(userId)
-            .orElseThrow(() -> new RuntimeException("User not found"));
-        post.setUser(user);
-        Post savedPost = postRepository.save(post);
-        return new ResponseEntity<>(savedPost, HttpStatus.CREATED);
-    }
-
     @GetMapping
     public ResponseEntity<List<Post>> getAllPosts() {
         List<Post> posts = postRepository.findAll();
         return ResponseEntity.ok(posts);
     }
 
+    // New GET endpoint to get posts by post ID
     @GetMapping("/{postId}")
     public ResponseEntity<Post> getPostById(@PathVariable Long postId) {
         Post post = postRepository.findById(postId).orElse(null);
@@ -47,6 +40,16 @@ public class PostController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         return ResponseEntity.ok(post);
+    }
+
+    // New POST endpoint to create posts by user ID
+    @PostMapping("/{userId}")
+    public ResponseEntity<Post> createPost(@PathVariable Long userId, @RequestBody Post post) {
+        ApplicationUser user = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+        post.setUser(user);
+        Post savedPost = postRepository.save(post);
+        return new ResponseEntity<>(savedPost, HttpStatus.CREATED);
     }
 
     @PutMapping("/{postId}")

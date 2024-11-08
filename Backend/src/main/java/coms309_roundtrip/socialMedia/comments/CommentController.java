@@ -45,7 +45,7 @@ public class CommentController {
         comment.setUser(user);
         comment.setPost(post);
         commentRepository.save(comment);
-        return new ResponseEntity<>("Comment added", HttpStatus.CREATED);
+        return new ResponseEntity<>("Comment: \"" + comment.getContent() + "\" added", HttpStatus.CREATED);
     }
 
     @PutMapping("update/{commentId}")

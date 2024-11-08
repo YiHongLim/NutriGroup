@@ -42,6 +42,10 @@ public class ApplicationUser {
     @Column(nullable = true)
     private String description;
 
+    @Column(nullable = true)
+    private String profilePictureUrl;
+
+
     @ManyToMany(mappedBy = "members")
     @JsonIgnore
     private List<Group> groups;
@@ -49,19 +53,22 @@ public class ApplicationUser {
     // Constructors
     public ApplicationUser() {}
 
-    public ApplicationUser(String username, String password, String email) {
+    public ApplicationUser(String username, String password, String email, String profilePictureUrl) {
         this.username = username;
         this.password = password;
         this.email = email;
+        this.profilePictureUrl = profilePictureUrl;
     }
 
-    public ApplicationUser(String username, String password, String email, String firstName, String lastName, boolean ifActive) {
+    public ApplicationUser(String username, String password, String email, String firstName, String lastName, boolean ifActive, String profilePictureUrl) {
         this.username = username;
         this.password = password;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
         this.ifActive = ifActive;
+        this.profilePictureUrl = profilePictureUrl;
+
     }
 
     public ApplicationUser(String firstName, String lastName, String email, String password, boolean ifActive) {
