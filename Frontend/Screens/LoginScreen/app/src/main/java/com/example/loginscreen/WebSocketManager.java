@@ -2,8 +2,13 @@ package com.example.loginscreen;
 
 import android.util.Log;
 
+import androidx.appcompat.app.AppCompatActivity;
+
+
+
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
+
 
 import java.net.URI;
 
@@ -11,7 +16,7 @@ import java.net.URI;
  * Singleton WebSocketManager instance used for managing WebSocket connections
  * in the Android application.
  */
-public class WebSocketManager {
+public class WebSocketManager extends AppCompatActivity implements WebSocketListener {
 
     private static WebSocketManager instance;
     private MyWebSocketClient webSocketClient;
@@ -53,8 +58,7 @@ public class WebSocketManager {
      */
     public void connectWebSocket() {
         try {
-            // Hardcoded WebSocket server URL
-            String serverUrl = "ws://your-websocket-server-url.com";  // Replace with your actual WebSocket server URL
+            String serverUrl = "ws://10.0.2.2:8080/chat/";  //For testing purposes with the jar file
             URI serverUri = URI.create(serverUrl);
             webSocketClient = new MyWebSocketClient(serverUri);
             webSocketClient.connect();
@@ -86,6 +90,26 @@ public class WebSocketManager {
     // Method to set entrance message
     public void setEntranceMessage(String message) {
         this.entranceMessage = message;
+    }
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+
+    }
+
+    @Override
+    public void onWebSocketMessage(String message) {
+
+    }
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+
+    }
+
+    @Override
+    public void onWebSocketError(Exception ex) {
+
     }
 
     private class MyWebSocketClient extends WebSocketClient {
