@@ -32,5 +32,4 @@ public class UserloginApplication {
     @Autowired
     private foodRepository foodRepository;
 
-
 }

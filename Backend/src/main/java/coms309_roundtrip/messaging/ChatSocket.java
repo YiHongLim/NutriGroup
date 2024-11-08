@@ -15,11 +15,4 @@ public class ChatSocket {
         return message;
     }
 
-    @MessageMapping("/chat.addUser")
-    @SendTo("/topic/group")
-    public ChatMessage addUser(ChatMessage message) {
-        message.setContent("User " + message.getSender() + " joined the chat!");
-        return message;
-    }
-
 }

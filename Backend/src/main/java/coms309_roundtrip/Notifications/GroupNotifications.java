@@ -26,12 +26,12 @@ public class GroupNotifications {
     private LocalDateTime timestamp;
 
     @ManyToOne
-    @JoinColumn(name = "group_id", nullable = false)
+    @JoinColumn(name = "group_id", nullable = true)
     @JsonBackReference
     private Group group;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = true)
+    @JoinColumn(name = "user_id", nullable = false)
     @JsonManagedReference
     private ApplicationUser user;
 
@@ -47,4 +47,5 @@ public class GroupNotifications {
     public GroupNotifications(String content, Group group) {
         this(content, group, null);
     }
+
 }
