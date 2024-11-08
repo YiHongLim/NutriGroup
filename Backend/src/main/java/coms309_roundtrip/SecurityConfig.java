@@ -25,19 +25,19 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
-                .requestMatchers(new AntPathRequestMatcher("/food/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/groups/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/users/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/comments/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/likes/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/messaging/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/socialMedia/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/Notifications/**")).permitAll()
-                .requestMatchers(new AntPathRequestMatcher("/chat-socket/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/food/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/groups/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/users/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/comments/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/likes/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/messaging/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/socialMedia/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/Notifications/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/chat-socket/**")).permitAll()
                                 .anyRequest().authenticated()
                 );
-        
+
         return http.build();
     }
 }
