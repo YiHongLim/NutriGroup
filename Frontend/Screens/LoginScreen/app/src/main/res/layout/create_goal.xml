@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="16dp"
+            android:text="Set Your Macro Goals"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Calories Input -->
+        <EditText
+            android:id="@+id/caloriesInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/titleText"
+            android:layout_marginTop="16dp"
+            android:hint="Calories"
+            android:inputType="number" />
+
+        <!-- Fat Input -->
+        <EditText
+            android:id="@+id/fatInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/caloriesInput"
+            android:layout_marginTop="16dp"
+            android:hint="Fat (g)"
+            android:inputType="numberDecimal" />
+
+        <!-- Protein Input -->
+        <EditText
+            android:id="@+id/proteinInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/fatInput"
+            android:layout_marginTop="16dp"
+            android:hint="Protein (g)"
+            android:inputType="numberDecimal" />
+
+        <!-- Carbohydrates Input -->
+        <EditText
+            android:id="@+id/carbsInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/proteinInput"
+            android:layout_marginTop="16dp"
+            android:hint="Carbohydrates (g)"
+            android:inputType="numberDecimal" />
+
+        <!-- Create Button -->
+        <Button
+            android:id="@+id/createButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/carbsInput"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="24dp"
+            android:text="Create" />
+
+        <Button
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/createButton"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="24dp"
+            android:text="Go Back" />
+
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

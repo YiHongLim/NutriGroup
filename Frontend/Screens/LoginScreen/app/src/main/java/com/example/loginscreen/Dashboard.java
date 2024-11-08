@@ -39,11 +39,15 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, dashboard, groups, social, profile;
+    private Button addFood, refresh, dashboard, groups, social, profile, setGoal;
 
     private FoodListAdapter adapter;
     private ListView listView;
     private ArrayList<FoodItemObject> totalList = new ArrayList<>();
+
+    private boolean goalSet;
+
+    private String GET_GOAL_URL = "";
 
 
     // get user name
@@ -64,7 +68,7 @@ public class Dashboard extends AppCompatActivity {
         adapter = new FoodListAdapter(this, new ArrayList<>());
         listView.setAdapter(adapter);
 
-
+        getGoal();
 
 
 
@@ -118,9 +122,69 @@ public class Dashboard extends AppCompatActivity {
             }
         });
 
+        setGoal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!goalSet) {
+                    // go to create goal screen
+
+                } else {
+                    // go to update goal screen
+                }
+            }
+        });
 
 
 
+
+    }
+
+
+    /**
+     * get the users goal by id from the db
+     */
+    private void getGoal() {
+        JsonObjectRequest goalReq = new JsonObjectRequest(
+                Request.Method.GET,
+                GET_GOAL_URL,
+                null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Toast.makeText(getApplicationContext(), "User Goal Set", Toast.LENGTH_LONG).show();
+                        Log.d("Volley Response: ", response.toString());
+                        goalSet = true;
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(getApplicationContext(), "User does not have a goal", Toast.LENGTH_LONG).show();
+                        Log.e("Volley Error: ", error.toString());
+                        goalSet = false;
+                    }
+                }
+
+        ) {
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+
+
+        };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(goalReq);
     }
 
 
@@ -250,6 +314,8 @@ public class Dashboard extends AppCompatActivity {
         groups = findViewById(R.id.group);
         profile = findViewById(R.id.profile);
         social = findViewById(R.id.social);
+
+        setGoal = findViewById(R.id.setGoal);
 
     }
 }
