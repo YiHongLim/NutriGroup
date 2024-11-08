@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Update Your Macro Goals"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Calories Input -->
+    <EditText
+        android:id="@+id/caloriesInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Update Calories"
+        android:inputType="number"
+        android:layout_below="@id/titleText"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Fat Input -->
+    <EditText
+        android:id="@+id/fatInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Update Fat (g)"
+        android:inputType="numberDecimal"
+        android:layout_below="@id/caloriesInput"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Protein Input -->
+    <EditText
+        android:id="@+id/proteinInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Update Protein (g)"
+        android:inputType="numberDecimal"
+        android:layout_below="@id/fatInput"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Carbohydrates Input -->
+    <EditText
+        android:id="@+id/carbsInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Update Carbohydrates (g)"
+        android:inputType="numberDecimal"
+        android:layout_below="@id/proteinInput"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/updateButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Update"
+        android:layout_below="@id/carbsInput"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp"/>
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Go Back"
+        android:layout_below="@id/updateButton"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp"/>
+
+
+</RelativeLayout>

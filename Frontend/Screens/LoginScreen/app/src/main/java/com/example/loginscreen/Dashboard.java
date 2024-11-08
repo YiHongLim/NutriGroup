@@ -39,11 +39,15 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, dashboard, groups, social, profile;
+    private Button addFood, refresh, dashboard, groups, social, profile, setGoal;
 
     private FoodListAdapter adapter;
     private ListView listView;
     private ArrayList<FoodItemObject> totalList = new ArrayList<>();
+
+    private boolean goalSet;
+
+    private String GET_GOAL_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/goal";
 
 
     // get user name
@@ -64,7 +68,7 @@ public class Dashboard extends AppCompatActivity {
         adapter = new FoodListAdapter(this, new ArrayList<>());
         listView.setAdapter(adapter);
 
-
+        getGoal();
 
 
 
@@ -118,9 +122,89 @@ public class Dashboard extends AppCompatActivity {
             }
         });
 
+        setGoal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!goalSet) {
+                    // go to create goal screen
+                    startActivity(new Intent(Dashboard.this, CreatePersonalGoal.class));
+                } else {
+                    // go to update goal
+                    startActivity(new Intent(Dashboard.this, UpdatePersonalGoal.class));
+                }
+            }
+        });
 
 
 
+
+    }
+
+
+    /**
+     * get the users goal by id from the db
+     */
+    private void getGoal() {
+        JsonObjectRequest goalReq = new JsonObjectRequest(
+                Request.Method.GET,
+                GET_GOAL_URL,
+                null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response: ", response.toString());
+                        if (response.has("calorieGoal") && response.has("proteinGoal") &&
+                                response.has("carbGoal") && response.has("fatGoal")) {
+
+                            try {
+                                int calorieGoalValue = response.getInt("calorieGoal");
+                                int proteinGoalValue = response.getInt("proteinGoal");
+                                int carbGoalValue = response.getInt("carbGoal");
+                                int fatGoalValue = response.getInt("fatGoal");
+
+                                // Set goal values in TextViews
+                                calGoal.setText(String.valueOf(calorieGoalValue));
+                                proteinGoal.setText(String.valueOf(proteinGoalValue));
+                                carbGoal.setText(String.valueOf(carbGoalValue));
+                                fatGoal.setText(String.valueOf(fatGoalValue));
+
+
+                                int calPercentage = (int) ((Integer.parseInt(cals.getText().toString()) / (double) calorieGoalValue) * 100);
+                                int proteinPercentage = (int) ((Integer.parseInt(protein.getText().toString()) / (double) proteinGoalValue) * 100);
+                                int carbPercentage = (int) ((Integer.parseInt(carbs.getText().toString()) / (double) carbGoalValue) * 100);
+                                int fatPercentage = (int) ((Integer.parseInt(fat.getText().toString()) / (double) fatGoalValue) * 100);
+
+                                // Convert percentages to String before setting in TextView
+                                calPercent.setText(String.valueOf(calPercentage));
+                                proteinPercent.setText(String.valueOf(proteinPercentage));
+                                carbPercent.setText(String.valueOf(carbPercentage));
+                                fatPercent.setText(String.valueOf(fatPercentage));
+                                // Save these values to be used for calculating percentages
+                                goalSet = true;
+                                Toast.makeText(getApplicationContext(), "User Goal Found", Toast.LENGTH_LONG).show();
+
+                                // Call updateDashboard to reflect the updated goals
+                                updateDashboard();
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                        } else {
+                            // No goals found, set goalSet to false
+                            goalSet = false;
+                            Toast.makeText(getApplicationContext(), "No goals found for user", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(getApplicationContext(), "User does not have a goal", Toast.LENGTH_LONG).show();
+                        Log.e("Volley Error: ", error.toString());
+                    }
+                }
+        );
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(goalReq);
     }
 
 
@@ -128,26 +212,21 @@ public class Dashboard extends AppCompatActivity {
     private void updateDashboard() {
         double calTotal = 0, proteinTotal = 0, fatTotal = 0, carbTotal = 0;
 
+        // Sum up the nutrients from the food items
         if (!totalList.isEmpty()) {
             for (FoodItemObject foodItem : totalList) {
-
-
-
                 calTotal += foodItem.getCals();
                 proteinTotal += foodItem.getProtein();
                 fatTotal += foodItem.getFat();
                 carbTotal += foodItem.getCarbs();
             }
 
-            String c = String.valueOf(calTotal);
-            String p = String.valueOf(proteinTotal);
-            String f = String.valueOf(fatTotal);
-            String b = String.valueOf(carbTotal);
+            // Update the current nutrient values
+            cals.setText(String.valueOf(calTotal));
+            protein.setText(String.valueOf(proteinTotal));
+            carbs.setText(String.valueOf(carbTotal));
+            fat.setText(String.valueOf(fatTotal));
 
-            cals.setText(c);
-            protein.setText(p);
-            carbs.setText(b);
-            fat.setText(f);
 
         }
     }
@@ -250,6 +329,8 @@ public class Dashboard extends AppCompatActivity {
         groups = findViewById(R.id.group);
         profile = findViewById(R.id.profile);
         social = findViewById(R.id.social);
+
+        setGoal = findViewById(R.id.setGoal);
 
     }
 }

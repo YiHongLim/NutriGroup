@@ -23,6 +23,7 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 
@@ -32,6 +33,7 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Timer;
 
 public class AddPost extends AppCompatActivity {
 
@@ -42,6 +44,8 @@ public class AddPost extends AppCompatActivity {
 
     private ActivityResultLauncher<String> mGetContent;
 
+    private String POST_URL = "";
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_post);
@@ -50,14 +54,22 @@ public class AddPost extends AppCompatActivity {
         // allows user to upload image
         mGetContent = registerForActivityResult(new ActivityResultContracts.GetContent(),
                 uri -> {
-                    if (uri == null) {
+                    if (uri != null) {
                         selectedUri = uri;
                         imgPreview.setImageURI(selectedUri);
+                    } else {
+                        Toast.makeText(this, "No image selected", Toast.LENGTH_LONG).show();
                     }
 
                 });
         upload.setOnClickListener(v -> mGetContent.launch("image/*"));
-        post.setOnClickListener(v -> uploadImage());
+        post.setOnClickListener(v -> {
+            try {
+                uploadImage();
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        });
 
         // go back to userInfo
         goBack.setOnClickListener(new View.OnClickListener() {
@@ -69,7 +81,67 @@ public class AddPost extends AppCompatActivity {
 
     }
 
-    private void uploadImage() {
+    private void uploadImage() throws JSONException {
+        // check to see if either image preview or caption is null, if not null then run post method.
+        if(selectedUri == null) {
+            Toast.makeText(this, "Please select an image", Toast.LENGTH_LONG).show();
+        } else if(caption.getText().toString().isEmpty()) {
+            Toast.makeText(this, "Please enter a caption", Toast.LENGTH_LONG).show();
+        } else {
+
+            JSONObject postBody = new JSONObject();
+            postBody.put("username", UserSessionSingleton.getInstance().getUsername());
+            postBody.put("caption", caption.getText().toString());
+            postBody.put("imageUrl", "");
+            postBody.put("likes", 0);
+            postBody.put("comments", 0);
+            postBody.put("id", 19281);
+
+            JsonObjectRequest request = new JsonObjectRequest(
+                    Request.Method.POST,
+                    POST_URL,
+                    postBody,
+                    new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            Log.d("Volley Response: ", response.toString());
+                            Toast.makeText(getApplicationContext(), "post added", Toast.LENGTH_LONG).show();
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Toast.makeText(getApplicationContext(), "post not added", Toast.LENGTH_LONG).show();
+                            Log.e("Volley Error: ", error.toString());
+                        }
+                    }
+
+            ){
+                @Override
+                public Map<String, String> getHeaders() throws AuthFailureError {
+                    HashMap<String, String> headers = new HashMap<String, String>();
+                    //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                    //                headers.put("Content-Type", "application/json");
+                    return headers;
+                }
+
+                @Override
+                protected Map<String, String> getParams() {
+                    Map<String, String> params = new HashMap<String, String>();
+                    //                params.put("param1", "value1");
+                    //                params.put("param2", "value2");
+                    return params;
+                }
+            };
+
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+
+
+
+
+        }
+
+
 
     }
 

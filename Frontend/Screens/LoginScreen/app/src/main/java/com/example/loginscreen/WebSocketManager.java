@@ -58,7 +58,7 @@ public class WebSocketManager extends AppCompatActivity implements WebSocketList
      */
     public void connectWebSocket() {
         try {
-            String serverUrl = "ws://10.0.2.2:8080/chat/";  //For testing purposes with the jar file
+            String serverUrl = "ws://10.0.2.2:8080/chat/user";  //For testing purposes with the jar file
             URI serverUri = URI.create(serverUrl);
             webSocketClient = new MyWebSocketClient(serverUri);
             webSocketClient.connect();
@@ -67,6 +67,7 @@ public class WebSocketManager extends AppCompatActivity implements WebSocketList
         }
     }
 
+    /**
     /**
      * Sends a WebSocket message to the connected WebSocket server.
      *

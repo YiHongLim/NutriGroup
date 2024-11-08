@@ -51,7 +51,7 @@ public class UserInfo extends AppCompatActivity {
 
     //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
     public String URL_GET_REQ = "";
-    public String URL_GET_POST_REQ = "";
+    public String URL_GET_POST_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getpostbyid";
 
 
 
@@ -99,7 +99,7 @@ public class UserInfo extends AppCompatActivity {
     private void getPostsByUser() {
         String userId = UserSessionSingleton.getInstance().getUserId();
 
-        URL_GET_POST_REQ += userId;
+        //URL_GET_POST_REQ += userId;
 
         /**
          * SAME AS OTHER POST REQ FOR SOCIAL, CHANGE POST OBJECT TO UNCOVER DEL AND PUT METHODS
