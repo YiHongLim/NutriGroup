@@ -3,6 +3,8 @@ package coms309_roundtrip.Notifications;
 import java.io.IOException;
 import java.util.Hashtable;
 import java.util.Map;
+
+import coms309_roundtrip.chat.MessageRepository;
 import jakarta.websocket.OnClose;
 import jakarta.websocket.OnMessage;
 import jakarta.websocket.OnOpen;
@@ -18,42 +20,30 @@ import org.springframework.stereotype.Component;
 @Component
 public class NotificationSocket {
 
-    private NotificationRepository notRepo;
-
-    @Autowired
-    public void setNotificationSocket(NotificationRepository repo) {
-        this.notRepo = repo;
-    }
-
     private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
     private static Map<String, Session> usernameSessionMap = new Hashtable<>();
 
     private final Logger logger = LoggerFactory.getLogger(NotificationSocket.class);
 
     @OnOpen
-    public void onOpen(Session session, @PathParam("username") String username) {
+    public void onOpen(Session session, @PathParam("username") String username) throws IOException {
+        logger.info("Connected: {}", username);
+
         sessionUsernameMap.put(session, username);
         usernameSessionMap.put(username, session);
-        logger.info("Connected: {}", username);
+
     }
 
     @OnMessage
-    public void onMessage(Session session, String message) {
+    public void onMessage(Session session, String message) throws IOException {
+
         String username = sessionUsernameMap.get(session);
+
+        sendMessageToParticularUser(username, message);
+
         logger.info("Received message from {}: {}", username, message);
 
-        // Broadcast the received message to other users or handle as needed.
-    }
 
-    public void sendNotificationToUser(String username, String message) {
-        try {
-            Session session = usernameSessionMap.get(username);
-            if (session != null && session.isOpen()) {
-                session.getBasicRemote().sendText(message);
-            }
-        } catch (IOException e) {
-            logger.error("Error sending message to {}", username, e);
-        }
     }
 
     @OnClose
@@ -62,6 +52,14 @@ public class NotificationSocket {
         sessionUsernameMap.remove(session);
         usernameSessionMap.remove(username);
         logger.info("Disconnected: {}", username);
+    }
+
+    private void sendMessageToParticularUser(String username, String message) {
+        try {
+            usernameSessionMap.get(username).getBasicRemote().sendText(message);
+        } catch (IOException e) {
+            logger.info("[DM Exception] " + e.getMessage());
+        }
     }
 
 }
