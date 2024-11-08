@@ -21,6 +21,7 @@ navigation-fragment = { group = "androidx.navigation", name = "navigation-fragme
 navigation-ui = { group = "androidx.navigation", name = "navigation-ui", version.ref = "navigationUi" }
 volley = { group = "com.android.volley", name = "volley", version.ref = "volley" }
 
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 

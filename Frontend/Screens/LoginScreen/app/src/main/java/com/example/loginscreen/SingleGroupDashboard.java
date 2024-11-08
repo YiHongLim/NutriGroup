@@ -25,7 +25,7 @@ import java.util.ArrayList;
 public class SingleGroupDashboard extends AppCompatActivity {
 
     private TextView groupNameText, groupCaloriesText, groupProteinText, groupCarbsText, groupFatText, membersHeader;
-    private Button backButton, groupDashboardButton, groupProgressDashboardButton;
+    private Button backButton, groupDashboardButton, groupProgressDashboardButton, chatButton;
     private ListView groupMembersListView;
     private ArrayList<SingleGroupObject> singleGroupList = new ArrayList<>();
     private SingleGroupAdapter adapter;
@@ -49,6 +49,7 @@ public class SingleGroupDashboard extends AppCompatActivity {
         backButton = findViewById(R.id.backButton);
         groupDashboardButton = findViewById(R.id.groupDashboardButton);
         groupProgressDashboardButton = findViewById(R.id.groupProgressDashboardButton);
+        chatButton = findViewById(R.id.chatButton);
         getUsers();
 
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -74,6 +75,16 @@ public class SingleGroupDashboard extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        chatButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(SingleGroupDashboard.this, GroupMessageView.class);
+                startActivity(intent);
+            }
+        });
+
+
     }
 
     private void getUsers() {
