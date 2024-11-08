@@ -86,7 +86,7 @@ public class GroupProgressDashboard extends AppCompatActivity {
                         groupProgressList.clear();
 
                         int totalCalories = 0;
-                        int goal = 5000;
+                        int goal = 50000;
                         for (int i = 0; i < response.length(); i++) {
                             try {
                                 JSONObject user = response.getJSONObject(i);
