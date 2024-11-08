@@ -49,7 +49,7 @@ public class CommentsScreen extends AppCompatActivity{
     private String comment;
 
     private final String POST_URL = "";
-    private String GET_COMMENT_URL = "";
+    private String GET_COMMENT_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/comments";
 
 
 
@@ -64,7 +64,7 @@ public class CommentsScreen extends AppCompatActivity{
         if(postId != -1) {
             Log.d("Comments: ", "loading comments for post ID: " + postId);
         } else {
-            GET_COMMENT_URL += String.valueOf(postId);
+            //GET_COMMENT_URL += String.valueOf(postId);
         }
 
 
