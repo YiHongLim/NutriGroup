@@ -47,18 +47,20 @@ public class NotificationSocket {
      * @param message The message received from the client.
      */
     @OnMessage
-    public void onMessage(Session session, String message, int broad) throws IOException {
+    public void onMessage(Session session, String message) throws IOException {
 
         String username = sessionUsernameMap.get(session);
 
-        logger.info("[onMessage] {}: {}", username, message);
+        if (message.startsWith("@")) {
+            int delimiterIndex = message.indexOf(':');
+            String targetUsername = message.substring(1, delimiterIndex);
+            String directMessage = message.substring(delimiterIndex + 1).trim();
 
-        if (broad == 0){
-            sendMessageToPArticularUser(username, message);
+            sendMessageToPArticularUser(targetUsername, directMessage);
         } else {
+            // Broadcast message if it's not directed at a specific user
             broadcast(message);
         }
-
 
     }
 
