@@ -31,7 +31,7 @@ import java.util.Collections;
         "coms309_roundtrip.socialMedia.posts",
         "coms309_roundtrip.socialMedia.likes",
         "coms309_roundtrip.personalGoal",
-        "coms309_roundtrip.chat"
+        "coms309_roundtrip.chat",
 })
 
 public class UserloginApplication {
