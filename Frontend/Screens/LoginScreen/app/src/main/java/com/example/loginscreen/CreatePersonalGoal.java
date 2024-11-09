@@ -43,8 +43,8 @@ public class CreatePersonalGoal extends AppCompatActivity {
     private EditText cals, fat, protein, carbs;
     private Button create, goBack;
 
-    private final String GOAL_POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postgoal";
-    // private String GOAL_POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId() + "/personalGoals";
+    //private final String GOAL_POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postgoal";
+    private String GOAL_POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId() + "/personalGoals";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 

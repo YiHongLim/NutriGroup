@@ -180,7 +180,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                             public void onResponse(JSONObject response) {
                                 Log.d("Volley Response: ", response.toString());
                                 if (!likeClicked) {
-                                    Toast.makeText(context, "You have liked this post", Toast.LENGTH_LONG).show();
+                                    Toast.makeText(context, "johndo has liked your post", Toast.LENGTH_LONG).show();
                                     like_count.setText("21");
                                     likeClicked = true;
                                 } else {

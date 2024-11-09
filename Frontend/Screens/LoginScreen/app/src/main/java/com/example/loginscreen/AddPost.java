@@ -44,8 +44,8 @@ public class AddPost extends AppCompatActivity {
 
     private ActivityResultLauncher<String> mGetContent;
 
-    private String POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/addpost";
-
+    //private String POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/addpost";
+    private String POST_URL = "";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.add_post);
@@ -92,7 +92,7 @@ public class AddPost extends AppCompatActivity {
             JSONObject postBody = new JSONObject();
             postBody.put("username", UserSessionSingleton.getInstance().getUsername());
             postBody.put("caption", caption.getText().toString());
-            postBody.put("imageUrl", "");
+            postBody.put("imageUrl", "https://th.bing.com/th/id/OIP.6PIZAKtW_XVRUb5p4iUdyQHaFy?w=231&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7");
             postBody.put("likes", 0);
             postBody.put("comments", 0);
             postBody.put("id", 19281);
