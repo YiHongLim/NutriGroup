@@ -31,9 +31,7 @@ import java.util.List;
         "coms309_roundtrip.Notifications",
         "coms309_roundtrip.BarcodeScanner"
 })
-
 public class UserloginApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(UserloginApplication.class, args);
     }
@@ -149,6 +147,5 @@ public class UserloginApplication {
 //            System.out.println("Sample social media data loaded.");
 //        };
 //    }
-
 
 }
