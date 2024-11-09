@@ -14,13 +14,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-<<<<<<< HEAD
-=======
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
->>>>>>> 46a3841f979ab18b7fa39cf786f7b875210f11ca
 @SpringBootApplication
 @EntityScan(basePackages = {
         "coms309_roundtrip.user",
