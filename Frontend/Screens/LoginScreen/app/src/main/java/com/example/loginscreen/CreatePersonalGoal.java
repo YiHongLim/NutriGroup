@@ -43,8 +43,8 @@ public class CreatePersonalGoal extends AppCompatActivity {
     private EditText cals, fat, protein, carbs;
     private Button create, goBack;
 
-    private String GOAL_POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postgoal";
-
+    private final String GOAL_POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postgoal";
+    // private String GOAL_POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId() + "/personalGoals";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -71,12 +71,7 @@ public class CreatePersonalGoal extends AppCompatActivity {
             }
         });
 
-        goBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(CreatePersonalGoal.this, Dashboard.class));
-            }
-        });
+
 
     }
 
@@ -89,15 +84,14 @@ public class CreatePersonalGoal extends AppCompatActivity {
         goalObj.put("carbGoal", Integer.parseInt(carbs.getText().toString()));
         goalObj.put("fatGoal", Integer.parseInt(fat.getText().toString()));
 
-        JsonObjectRequest request = new JsonObjectRequest(
+        StringRequest request = new StringRequest(
                 Request.Method.POST,
                 GOAL_POST_URL,
-                goalObj,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
+                    public void onResponse(String response) {
                         Toast.makeText(getApplicationContext(), "Goal successfully created", Toast.LENGTH_LONG).show();
-                        Log.d("Volley Response: ", response.toString());
+                        Log.d("Volley Response: ", response);
                         startActivity(new Intent(CreatePersonalGoal.this, Dashboard.class));
                     }
                 },
@@ -115,6 +109,11 @@ public class CreatePersonalGoal extends AppCompatActivity {
                 headers.put("Content-Type", "application/json");
                 return headers;
             }
+
+            @Override
+            public byte[] getBody() throws AuthFailureError {
+                return goalObj.toString().getBytes();
+            }
         };
 
         // Add the request to the queue
@@ -129,6 +128,5 @@ public class CreatePersonalGoal extends AppCompatActivity {
         carbs = findViewById(R.id.carbsInput);
 
         create = findViewById(R.id.createButton);
-        goBack = findViewById(R.id.backButton);
     }
 }

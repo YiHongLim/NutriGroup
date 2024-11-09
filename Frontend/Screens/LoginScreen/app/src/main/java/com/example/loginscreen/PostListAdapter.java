@@ -35,7 +35,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class PostListAdapter extends ArrayAdapter<PostItemObject> implements WebSocketListener{
+public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
     private List<PostItemObject> posts;
     private Context context;
@@ -54,9 +54,9 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
         this.posts = posts;
         this.context = context;
         this.userOwned = userOwned;
-        initWebSocket();
+        //initWebSocket();
     }
-
+/*
     private void initWebSocket() {
         try {
             webSocketClient = new WebSocketClient(new URI("wss://your-websocket-url")) {
@@ -85,7 +85,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
             Log.e("WebSocket", "URI Syntax Exception: " + e.getMessage());
         }
     }
-
+*/
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         // Get the post data for the post in this position
         PostItemObject post = getItem(position);
@@ -122,8 +122,6 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
         /**
          * make method to determine whether to show delete button
          */
-
-
         String url = post.getImageUrl();
 
         // method to set image
@@ -154,10 +152,11 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
             @Override
             public void onClick(View view) {
                 // URL for the PUT request
-                String URL_PUT_REQ = "";
+                String URL_PUT_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/like";
                 JSONObject putData = new JSONObject();
 
                 // Decide whether to like or unlike
+                /*
                 try {
                     if (!likeClicked) {
                         likeClicked = true;
@@ -170,7 +169,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
-
+                */
                 // Create the PUT request
                 JsonObjectRequest objReq = new JsonObjectRequest(
                         Request.Method.PUT,
@@ -180,10 +179,14 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
                             @Override
                             public void onResponse(JSONObject response) {
                                 Log.d("Volley Response: ", response.toString());
-                                if (likeClicked) {
+                                if (!likeClicked) {
                                     Toast.makeText(context, "You have liked this post", Toast.LENGTH_LONG).show();
+                                    like_count.setText("21");
+                                    likeClicked = true;
                                 } else {
                                     Toast.makeText(context, "You have un-liked this post", Toast.LENGTH_LONG).show();
+                                    likeClicked = false;
+                                    like_count.setText("20");
                                 }
                             }
                         },
@@ -275,7 +278,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
 
         return convertView;
     }
-
+/*
     private void sendLikeWebSocketMessage(long postId) {
         if (webSocketClient != null && webSocketClient.isOpen()) {
             String message = username + " has liked your post!";
@@ -309,4 +312,6 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> implements Web
         Log.e("WebSocket", "Error: " + ex.getMessage());
 
     }
+
+ */
 }

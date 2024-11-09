@@ -69,14 +69,7 @@
             android:layout_marginTop="24dp"
             android:text="Create" />
 
-        <Button
-            android:id="@+id/backButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/createButton"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="24dp"
-            android:text="Go Back" />
+
 
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
