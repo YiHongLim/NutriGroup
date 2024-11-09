@@ -135,7 +135,7 @@ public class GroupDashboard extends AppCompatActivity {
                                 String groupName = group.getString("groupName");
                                 Long id = group.getLong("id");
 
-                                //String groupName = group.getString(""); //used for postman testing.
+                                //String groupName = group.getString("name"); //used for postman testing.
                                 //Long id = group.getLong("groupsize"); //used for postman testing.
 
 
