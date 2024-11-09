@@ -2,6 +2,7 @@ package coms309_roundtrip.personalGoal;
 
 import coms309_roundtrip.user.ApplicationUser;
 import coms309_roundtrip.user.UserRepository;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,10 @@ public class PersonalGoalController {
     @Autowired
     private UserRepository userRepository;
 
+    @GetMapping
+    public ResponseEntity<PersonalGoal> getAllGoals() {
+        return ResponseEntity.ok(personalGoalRepository.findAll().get(0));
+    }
     // Retrieve goals for a user
     @GetMapping
     public ResponseEntity<PersonalGoal> getGoals(@PathVariable Long userId) {
@@ -58,4 +63,14 @@ public class PersonalGoalController {
         }
     }
 
+    @DeleteMapping
+    public ResponseEntity<String> deleteGoal(@PathVariable Long userId) {
+        Optional<PersonalGoal> goal = personalGoalRepository.findByUserId(userId);
+        if (goal.isPresent()) {
+            personalGoalRepository.delete(goal.get());
+            return ResponseEntity.ok("Goal deleted successfully");
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
