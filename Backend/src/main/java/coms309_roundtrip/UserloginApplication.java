@@ -70,7 +70,7 @@ public class UserloginApplication {
     @Autowired
     private BarcodeRepository barcodeRepository;
 
-    /**
+//    /**
     @Bean
     public CommandLineRunner dataLoader() {
         return args -> {
