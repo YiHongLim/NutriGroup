@@ -28,12 +28,13 @@ public class SecurityConfig {
                                 .requestMatchers(new AntPathRequestMatcher("/food/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/groups/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/users/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/socialMedia/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/comments/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/likes/**")).permitAll()
-                                .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
-                                .requestMatchers(new AntPathRequestMatcher("/Notifications/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/notification/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/PersonalGoal/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/chat/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
                                 .anyRequest().authenticated()
                 );
 
