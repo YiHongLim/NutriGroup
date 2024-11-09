@@ -5,8 +5,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Optional;
-
 
 /**
  *
@@ -17,7 +15,7 @@ import java.util.Optional;
 @Getter
 @Setter
 @Entity
-public class food
+public class Food
 {
 
     @Id
@@ -42,9 +40,9 @@ public class food
     @Column(nullable = false, unique = true)
     private String Name;
 
-    public food(){}
+    public Food(){}
 
-    public food(int calories, int protein, int fat, int carbohydrates, int servingSize, String name)
+    public Food(int calories, int protein, int fat, int carbohydrates, int servingSize, String name)
     {
         this.Calories = calories;
         this.Protein = protein;

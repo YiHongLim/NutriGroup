@@ -1,26 +1,18 @@
 package coms309_roundtrip;
 
-import coms309_roundtrip.socialMedia.comments.Comment;
+import coms309_roundtrip.BarcodeScanner.BarcodeRepository;
 import coms309_roundtrip.socialMedia.comments.CommentRepository;
-import coms309_roundtrip.socialMedia.likes.Like;
 import coms309_roundtrip.socialMedia.likes.LikeRepository;
-import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.socialMedia.posts.PostRepository;
 import coms309_roundtrip.user.*;
 import coms309_roundtrip.FoodTable.*;
-import coms309_roundtrip.groups.Group;
 import coms309_roundtrip.groups.GroupRepository;
 import coms309_roundtrip.personalGoal.PersonalGoalRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
-import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
-import java.util.Arrays;
-import java.util.Collections;
 
 @SpringBootApplication
 @EntityScan(basePackages = {
@@ -32,6 +24,8 @@ import java.util.Collections;
         "coms309_roundtrip.socialMedia.likes",
         "coms309_roundtrip.personalGoal",
         "coms309_roundtrip.chat",
+        "coms309_roundtrip.Notifications",
+        "coms309_roundtrip.BarcodeScanner"
 })
 
 public class UserloginApplication {
@@ -50,7 +44,7 @@ public class UserloginApplication {
     private GroupRepository groupRepository;
 
     @Autowired
-    private foodRepository foodRepository;
+    private FoodRepository foodRepository;
 
     @Autowired
     private PostRepository postRepository;
@@ -63,6 +57,9 @@ public class UserloginApplication {
 
     @Autowired
     private PersonalGoalRepository personalGoalRepository;
+
+    @Autowired
+    private BarcodeRepository barcodeRepository;
 
 //    @Bean
 //    public CommandLineRunner dataLoader() {

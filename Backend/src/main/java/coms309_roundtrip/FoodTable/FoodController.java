@@ -18,22 +18,22 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/food")
-public class foodController
+public class FoodController
 {
     //================================ for constructor-based Dependency Injection ===========================
     @Autowired
-    private final foodRepository foodRepository;
+    private final FoodRepository foodRepository;
 
     @Autowired
-    public foodController(foodRepository foodRepository) { this.foodRepository = foodRepository; }
+    public FoodController(FoodRepository foodRepository) { this.foodRepository = foodRepository; }
 
     //=============================== section for handling adding and Delete food ===========================
 
     @GetMapping()
-    List<food> getALlFood(){ return foodRepository.findAll(); }
+    List<Food> getALlFood(){ return foodRepository.findAll(); }
 
     @GetMapping("/{id}")
-    Optional<food> getByID(@PathVariable long id){ return foodRepository.findById(id); }
+    Optional<Food> getByID(@PathVariable long id){ return foodRepository.findById(id); }
 
     @PostMapping("/new")
     public ResponseEntity<String> newFood
@@ -41,7 +41,7 @@ public class foodController
              @RequestParam int fat, @RequestParam int carbohydrates,
              @RequestParam int servingSize, @RequestParam String name) {
 
-        food newFood = new food();
+        Food newFood = new Food();
 
         newFood.setCalories(calories);
         newFood.setProtein(protein);
@@ -50,24 +50,24 @@ public class foodController
         newFood.setServingSize(servingSize);
         newFood.setName(name);
 
-        food savedFood = foodRepository.save(newFood);
+        Food savedFood = foodRepository.save(newFood);
 
         return ResponseEntity.ok("food created successfully: " + savedFood);
     }
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<food> updateFood
+    public ResponseEntity<Food> updateFood
             (@PathVariable long id, @RequestParam int calories,
              @RequestParam int protein, @RequestParam int fat,
              @RequestParam int carbohydrates, @RequestParam int servingSize,
              @RequestParam String name)
     {
-        Optional<food> existingFood = foodRepository.findById(id);
+        Optional<Food> existingFood = foodRepository.findById(id);
 
         if (existingFood.isPresent())
         {
 
-            food updatedFood = existingFood.get();
+            Food updatedFood = existingFood.get();
 
             if (updatedFood.getCalories() > 0){
                 updatedFood.setCalories(calories);
@@ -87,7 +87,7 @@ public class foodController
             if (updatedFood.getName() != null && !updatedFood.getName().isEmpty()){
                 updatedFood.setName(name);
             }
-            food savedFood = foodRepository.save(updatedFood);
+            Food savedFood = foodRepository.save(updatedFood);
             return ResponseEntity.ok(savedFood);
 
         }
