@@ -1,4 +1,4 @@
-package coms309_roundtrip.chat;
+package coms309_roundtrip.Notifications;
 
 import java.io.IOException;
 import java.util.Hashtable;

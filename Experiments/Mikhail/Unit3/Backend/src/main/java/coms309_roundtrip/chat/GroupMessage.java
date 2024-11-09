@@ -8,17 +8,17 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import java.time.LocalDateTime;
+import coms309_roundtrip.groups.*;
 
 @Setter
 @Getter
 @Entity
-@Table(name = "notification")
-
-public class Notification {
+@Table(name = "group_messages")
+public class GroupMessage {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long messageId;
 
     @Column(nullable = false)
     private String content;
@@ -27,26 +27,22 @@ public class Notification {
     private LocalDateTime timestamp;
 
     @ManyToOne
-    @JoinColumn(name = "group_id", nullable = true)
+    @JoinColumn(name = "user_id", nullable = false)
     @JsonBackReference
-    private Group group;
+    private ApplicationUser sender;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "group_id", nullable = false)
     @JsonManagedReference
-    private ApplicationUser user;
+    private Group group;
 
-    public Notification() {}
+    public GroupMessage() {}
 
-    public Notification(String content, Group group, ApplicationUser user) {
+    public GroupMessage(String content, ApplicationUser sender, Group group) {
         this.content = content;
         this.timestamp = LocalDateTime.now();
+        this.sender = sender;
         this.group = group;
-        this.user = user;
     }
-
-    public Notification(String content, Group group) {
-        this(content, group, null);
-    }
-
 }
+
