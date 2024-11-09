@@ -137,6 +137,7 @@ public CommandLineRunner dataLoader() {
             Post post1 = new Post();
             post1.setContent("Excited to start a new project!");
             post1.setUser(userRepository.findByUsername("johndoe"));
+            post1.setImageUrl("https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg");
             postRepository.save(post1);
             posts.add(post1);
         }
@@ -145,6 +146,7 @@ public CommandLineRunner dataLoader() {
             Post post2 = new Post();
             post2.setContent("Yosemite trip was amazing!");
             post2.setUser(userRepository.findByUsername("janedoe"));
+            post2.setImageUrl("https://gratisography.com/wp-content/uploads/2024/03/gratisography-funflower-800x525.jpg");
             postRepository.save(post2);
             posts.add(post2);
         }

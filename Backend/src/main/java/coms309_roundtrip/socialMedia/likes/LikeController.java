@@ -66,7 +66,10 @@ public class LikeController {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         Like like = likeRepository.findByPostIdAndUserId(postId, userId).orElseThrow(() -> new RuntimeException("Like not found"));
         likeRepository.delete(like);
-        post.setLikeCount(post.getLikeCount() - 1);
+
+        if (post.getLikeCount() > 0) {
+            post.setLikeCount(post.getLikeCount() - 1);
+        }
         postRepository.save(post);
         return new ResponseEntity<>("Like removed successfully", HttpStatus.OK);
     }
