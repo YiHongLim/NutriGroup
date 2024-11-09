@@ -17,7 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @ServerEndpoint("/notification/{username}")
-@Component("chatNotificationSocket")
+@Component
 public class NotificationSocket {
 
     private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
