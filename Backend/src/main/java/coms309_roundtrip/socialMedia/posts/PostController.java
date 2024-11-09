@@ -42,6 +42,7 @@ public class PostController {
         return ResponseEntity.ok(post);
     }
 
+    // Get posts by user ID
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Post>> getPostsByUserId(@PathVariable Long userId) {
         ApplicationUser user = userRepository.findById(userId)
