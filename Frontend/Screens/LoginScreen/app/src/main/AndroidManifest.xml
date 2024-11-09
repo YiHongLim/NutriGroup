@@ -4,6 +4,9 @@
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
         android:usesCleartextTraffic="true"
@@ -16,6 +19,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LoginScreen"
         tools:targetApi="31">
+
+        <meta-data
+            android:name="com.google.android.gms.vision.DEPENDENCIES"
+            android:value="barcode" />
 
         <activity
             android:name=".LoginScreen"
@@ -178,6 +185,16 @@
         </activity>
 
         <activity
+            android:name=".BarcodeScanner"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".CreatePersonalGoal"
             android:exported="true"
             android:theme="@style/Theme.LoginScreen">
@@ -197,6 +214,15 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".BarcodeScanner"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
     </application>
 
