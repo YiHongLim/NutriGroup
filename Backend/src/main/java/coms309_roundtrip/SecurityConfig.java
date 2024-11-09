@@ -31,6 +31,7 @@ public class SecurityConfig {
                                 .requestMatchers(new AntPathRequestMatcher("/socialMedia/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/notification/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/PersonalGoal/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/BarcodeScanner/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/chat/**")).permitAll()
 
                                 .anyRequest().authenticated()

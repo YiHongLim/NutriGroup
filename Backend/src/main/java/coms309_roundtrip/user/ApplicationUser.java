@@ -1,7 +1,6 @@
 package coms309_roundtrip.user;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import coms309_roundtrip.groups.Group;
 import jakarta.persistence.*;
 import lombok.Getter;

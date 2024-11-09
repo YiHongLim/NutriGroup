@@ -1,5 +1,6 @@
 package coms309_roundtrip;
 
+import coms309_roundtrip.BarcodeScanner.BarcodeRepository;
 import coms309_roundtrip.socialMedia.comments.CommentRepository;
 import coms309_roundtrip.socialMedia.likes.LikeRepository;
 import coms309_roundtrip.socialMedia.posts.PostRepository;
@@ -23,7 +24,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
         "coms309_roundtrip.socialMedia.likes",
         "coms309_roundtrip.personalGoal",
         "coms309_roundtrip.chat",
-        "coms309_roundtrip.Notifications"
+        "coms309_roundtrip.Notifications",
+        "coms309_roundtrip.BarcodeScanner"
 })
 
 public class UserloginApplication {
@@ -55,6 +57,9 @@ public class UserloginApplication {
 
     @Autowired
     private PersonalGoalRepository personalGoalRepository;
+
+    @Autowired
+    private BarcodeRepository barcodeRepository;
 
 //    @Bean
 //    public CommandLineRunner dataLoader() {
