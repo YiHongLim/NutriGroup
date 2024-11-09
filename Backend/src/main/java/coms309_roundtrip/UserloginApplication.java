@@ -21,6 +21,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 @SpringBootApplication
 @EntityScan(basePackages = {
@@ -31,8 +32,9 @@ import java.util.Collections;
         "coms309_roundtrip.socialMedia.posts",
         "coms309_roundtrip.socialMedia.likes",
         "coms309_roundtrip.personalGoal",
-        "coms309_roundtrip.chat"
+        "coms309_roundtrip.chat",
 })
+
 public class UserloginApplication {
 
     public static void main(String[] args) {
@@ -78,8 +80,36 @@ public class UserloginApplication {
 //            user2.setUsername("janedoe");
 //            user2.setEmail("janedoe@example.com");
 //            user2.setPassword(passwordEncoder.encode("password456"));
-//            user1.setIfActive(true);
+//            user2.setIfActive(true);
 //            userRepository.save(user2);
+//
+//            ApplicationUser user3 = new ApplicationUser();
+//            user3.setUsername("alexsmith");
+//            user3.setEmail("alexsmith@example.com");
+//            user3.setPassword(passwordEncoder.encode("password789"));
+//            user3.setIfActive(true);
+//            userRepository.save(user3);
+//
+//
+//            // Create sample groups
+//            Group group1 = new Group("Project Team");
+//            group1.setMembers(List.of(user1, user2)); // Add users to the group
+//            groupRepository.save(group1);
+//
+//            Group group2 = new Group("Hiking Buddies");
+//            group2.setMembers(List.of(user2, user3)); // Add users to the group
+//            groupRepository.save(group2);
+//
+//            Group group3 = new Group("Study Group");
+//            group3.setMembers(List.of(user1, user3)); // Add users to the group
+//            groupRepository.save(group3);
+//
+//            // Adding more sample groups and memberships
+//            Group group4 = new Group("Book Club");
+//            group4.setMembers(List.of(user1, user2, user3));
+//            groupRepository.save(group4);
+//
+//            System.out.println("Sample group data loaded.");
 //
 //            // Create sample posts
 //            Post post1 = new Post();
@@ -119,5 +149,6 @@ public class UserloginApplication {
 //            System.out.println("Sample social media data loaded.");
 //        };
 //    }
+
 
 }

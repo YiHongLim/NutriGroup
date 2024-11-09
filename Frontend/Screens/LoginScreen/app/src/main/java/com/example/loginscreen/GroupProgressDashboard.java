@@ -32,6 +32,7 @@ public class GroupProgressDashboard extends AppCompatActivity {
     private ArrayList<GroupProgressObject> groupProgressList = new ArrayList<>();
     private GroupProgressAdapter adapter;
     private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers";
+    //private static final String GETUSERS  ="http://coms-3090-071.class.las.iastate.edu/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,7 +87,7 @@ public class GroupProgressDashboard extends AppCompatActivity {
                         groupProgressList.clear();
 
                         int totalCalories = 0;
-                        int goal = 5000;
+                        int goal = 50000;
                         for (int i = 0; i < response.length(); i++) {
                             try {
                                 JSONObject user = response.getJSONObject(i);
