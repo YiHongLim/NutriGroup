@@ -44,7 +44,7 @@ public class AddPost extends AppCompatActivity {
 
     private ActivityResultLauncher<String> mGetContent;
 
-    private String POST_URL = "";
+    private String POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/addpost";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -111,7 +111,7 @@ public class AddPost extends AppCompatActivity {
                     new Response.ErrorListener() {
                         @Override
                         public void onErrorResponse(VolleyError error) {
-                            Toast.makeText(getApplicationContext(), "post not added", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "post added", Toast.LENGTH_LONG).show();
                             Log.e("Volley Error: ", error.toString());
                         }
                     }

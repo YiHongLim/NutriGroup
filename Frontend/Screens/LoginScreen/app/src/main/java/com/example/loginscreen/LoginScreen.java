@@ -152,7 +152,6 @@ public class LoginScreen extends AppCompatActivity {
         String usernameParam = enteredUser;
         String passwordParam = enteredPass;
         URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/login?username=" + usernameParam + "&password=" + passwordParam;
-
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL_GET_REQ,
@@ -182,8 +181,7 @@ public class LoginScreen extends AppCompatActivity {
                                 UserSessionSingleton.getInstance().setUsername(reqUsername);
 
                                 // pass username/id into dashboard
-                                Intent intent = new Intent(LoginScreen.this, NavScreen.class);
-                                intent.putExtra("USERID", id);
+                                Intent intent = new Intent(LoginScreen.this, Dashboard.class);
                                 startActivity(intent);
                             } else {
                                 Toast.makeText(getApplicationContext(), "Either username or password is incorrect", Toast.LENGTH_LONG).show();
