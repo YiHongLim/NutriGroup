@@ -2,6 +2,7 @@ package coms309_roundtrip;
 
 import coms309_roundtrip.BarcodeScanner.BarcodeRepository;
 import coms309_roundtrip.groups.Group;
+import coms309_roundtrip.personalGoal.PersonalGoal;
 import coms309_roundtrip.socialMedia.comments.Comment;
 import coms309_roundtrip.socialMedia.comments.CommentRepository;
 import coms309_roundtrip.socialMedia.likes.Like;
@@ -71,92 +72,152 @@ public class UserloginApplication {
     private BarcodeRepository barcodeRepository;
 
 //    /**
-    @Bean
-    public CommandLineRunner dataLoader() {
-        return args -> {
-            // Create sample users
+@Bean
+public CommandLineRunner dataLoader() {
+    return args -> {
+        // Fetch all existing users
+        List<ApplicationUser> users = userRepository.findAll();
+
+        // Check if sample users already exist before creating them
+        if (users.stream().noneMatch(user -> "johndoe".equals(user.getUsername()))) {
             ApplicationUser user1 = new ApplicationUser();
             user1.setUsername("johndoe");
             user1.setEmail("johndoe@example.com");
             user1.setPassword("password123");
             user1.setIfActive(true);
             userRepository.save(user1);
+            users.add(user1);  // Add to list to avoid re-fetching
+        }
 
+        if (users.stream().noneMatch(user -> "janedoe".equals(user.getUsername()))) {
             ApplicationUser user2 = new ApplicationUser();
             user2.setUsername("janedoe");
             user2.setEmail("janedoe@example.com");
             user2.setPassword("password456");
             user2.setIfActive(true);
             userRepository.save(user2);
+            users.add(user2);
+        }
 
+        if (users.stream().noneMatch(user -> "alexsmith".equals(user.getUsername()))) {
             ApplicationUser user3 = new ApplicationUser();
             user3.setUsername("alexsmith");
             user3.setEmail("alexsmith@example.com");
             user3.setPassword("password789");
             user3.setIfActive(true);
             userRepository.save(user3);
+            users.add(user3);
+        }
 
+        System.out.println("Sample user data loaded.");
 
-            // Create sample groups
+        // Fetch all existing groups
+        List<Group> groups = groupRepository.findAll();
+
+        if (groups.stream().noneMatch(group -> "Project Team".equals(group.getGroupName()))) {
             Group group1 = new Group("Project Team");
-            group1.setMembers(List.of(user1, user2)); // Add users to the group
+            group1.setMembers(List.of(userRepository.findByUsername("johndoe"), userRepository.findByUsername("janedoe")));
             groupRepository.save(group1);
+            groups.add(group1);
+        }
 
+        if (groups.stream().noneMatch(group -> "Hiking Buddies".equals(group.getGroupName()))) {
             Group group2 = new Group("Hiking Buddies");
-            group2.setMembers(List.of(user2, user3)); // Add users to the group
+            group2.setMembers(List.of(userRepository.findByUsername("janedoe"), userRepository.findByUsername("alexsmith")));
             groupRepository.save(group2);
+            groups.add(group2);
+        }
 
-            Group group3 = new Group("Study Group");
-            group3.setMembers(List.of(user1, user3)); // Add users to the group
-            groupRepository.save(group3);
+        System.out.println("Sample group data loaded.");
 
-            // Adding more sample groups and memberships
-            Group group4 = new Group("Book Club");
-            group4.setMembers(List.of(user1, user2, user3));
-            groupRepository.save(group4);
+        // Fetch all existing posts
+        List<Post> posts = postRepository.findAll();
 
-            System.out.println("Sample group data loaded.");
-
-            // Create sample posts
+        if (posts.stream().noneMatch(post -> "Excited to start a new project!".equals(post.getContent()))) {
             Post post1 = new Post();
             post1.setContent("Excited to start a new project!");
-            post1.setUsername(user1.getUsername());
-            post1.setUser(user1);
+            post1.setUser(userRepository.findByUsername("johndoe"));
             postRepository.save(post1);
+            posts.add(post1);
+        }
 
+        if (posts.stream().noneMatch(post -> "Yosemite trip was amazing!".equals(post.getContent()))) {
             Post post2 = new Post();
             post2.setContent("Yosemite trip was amazing!");
-            post2.setUsername(user2.getUsername());
-            post2.setUser(user2);
+            post2.setUser(userRepository.findByUsername("janedoe"));
             postRepository.save(post2);
+            posts.add(post2);
+        }
 
-            // Create sample comments
+        System.out.println("Sample posts loaded.");
+
+        // Fetch all existing comments
+        List<Comment> comments = commentRepository.findAll();
+
+        if (comments.stream().noneMatch(comment -> "Good luck with your project!".equals(comment.getContent()))) {
             Comment comment1 = new Comment();
             comment1.setContent("Good luck with your project!");
-            comment1.setUser(user2);
-            comment1.setPost(post1);
+            comment1.setUser(userRepository.findByUsername("janedoe"));
+            comment1.setPost(postRepository.findByContent("Excited to start a new project!"));
             commentRepository.save(comment1);
+            comments.add(comment1);
+        }
 
-            Comment comment2 = new Comment();
-            comment2.setContent("Nature is incredible, thanks for sharing!");
-            comment2.setUser(user1);
-            comment2.setPost(post2);
-            commentRepository.save(comment2);
+        System.out.println("Sample comments loaded.");
 
-            // Create sample likes
+        // Fetch all existing likes
+        List<Like> likes = likeRepository.findAll();
+        Post post1 = postRepository.findByContent("Excited to start a new project!");
+        Post post2 = postRepository.findByContent("Yosemite trip was amazing!");
+        ApplicationUser user1 = userRepository.findByUsername("johndoe");
+        ApplicationUser user2 = userRepository.findByUsername("janedoe");
+
+        if (likes.stream().noneMatch(like -> like.getPost().equals(post2) && like.getUser().equals(user1))) {
             Like like1 = new Like();
             like1.setUser(user1);
             like1.setPost(post2);
             likeRepository.save(like1);
+            likes.add(like1);
+        }
 
+        if (likes.stream().noneMatch(like -> like.getPost().equals(post1) && like.getUser().equals(user2))) {
             Like like2 = new Like();
             like2.setUser(user2);
             like2.setPost(post1);
             likeRepository.save(like2);
+            likes.add(like2);
+        }
 
-            System.out.println("Sample social media data loaded.");
-        };
-    }
+        System.out.println("Sample likes loaded.");
+
+        // Fetch all existing personal goals
+        List<PersonalGoal> personalGoals = personalGoalRepository.findAll();
+
+        if (personalGoals.stream().noneMatch(goal -> goal.getUser().equals(user1))) {
+            PersonalGoal goal1 = new PersonalGoal();
+            goal1.setCalorieGoal(2000);
+            goal1.setProteinGoal(150);
+            goal1.setCarbGoal(250);
+            goal1.setFatGoal(70);
+            goal1.setUser(user1);
+            personalGoalRepository.save(goal1);
+            personalGoals.add(goal1);
+        }
+
+        if (personalGoals.stream().noneMatch(goal -> goal.getUser().equals(user2))) {
+            PersonalGoal goal2 = new PersonalGoal();
+            goal2.setCalorieGoal(1800);
+            goal2.setProteinGoal(130);
+            goal2.setCarbGoal(220);
+            goal2.setFatGoal(60);
+            goal2.setUser(user2);
+            personalGoalRepository.save(goal2);
+            personalGoals.add(goal2);
+        }
+
+        System.out.println("Sample personal goals loaded.");
+    };
+}
 //    **/
 
 }

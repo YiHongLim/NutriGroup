@@ -39,7 +39,7 @@ public class UserController {
     // Log in a user
     @GetMapping("/login")
     public ResponseEntity<ApplicationUser> loginUser(@RequestParam String username, @RequestParam String password) {
-        Optional<ApplicationUser> user = userRepository.findByUsername(username);
+        Optional<ApplicationUser> user = Optional.ofNullable(userRepository.findByUsername(username));
         if (user.isPresent()) {
             // Check if the password matches
             if (password.equals(user.get().getPassword())) {
@@ -62,7 +62,7 @@ public class UserController {
             @RequestParam String password, @RequestParam String email)
 
     {
-        Optional<ApplicationUser> search = userRepository.findByUsername(lastName + firstName);
+        Optional<ApplicationUser> search = Optional.ofNullable(userRepository.findByUsername(lastName + firstName));
 
         if(search.isPresent()){
             return ResponseEntity.badRequest().body("Username Is already in Use");
@@ -126,5 +126,4 @@ public class UserController {
         }
         return "Invalid parameters provided!";
     }
-
 }
