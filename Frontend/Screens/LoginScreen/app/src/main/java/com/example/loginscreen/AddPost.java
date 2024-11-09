@@ -58,7 +58,7 @@ public class AddPost extends AppCompatActivity {
                         selectedUri = uri;
                         imgPreview.setImageURI(selectedUri);
                     } else {
-                        Toast.makeText(this, "No image selected", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "image not selected", Toast.LENGTH_LONG).show();
                     }
 
                 });
