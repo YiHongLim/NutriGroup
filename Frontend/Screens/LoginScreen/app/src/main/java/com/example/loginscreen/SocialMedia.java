@@ -53,14 +53,14 @@ public class SocialMedia extends AppCompatActivity{
     private PostListAdapter adapter;
 
     private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/post";
-
+    //private String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/posts";
     private boolean userOwned = false;
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.social_media);
         initialize();
-        initializeWebSocket();
+        //initializeWebSocket();
 
         postList.setAdapter(adapter);
 
@@ -130,14 +130,14 @@ public class SocialMedia extends AppCompatActivity{
 
 
                                 String username = jsonObject.getString("username");
-                                String caption = jsonObject.getString("caption");
+                                String caption = jsonObject.getString("content");
                                 String imageUrl = jsonObject.getString("imageUrl");
-                                int likes = Integer.parseInt(jsonObject.getString("likes"));
+                                int likes = Integer.parseInt(jsonObject.getString("likeCount"));
 
 
 
-                                int comments = Integer.parseInt(jsonObject.getString("comments"));
-                                long id = Long.parseLong(jsonObject.getString("postId"));
+                                int comments = Integer.parseInt(jsonObject.getString("commentCount"));
+                                long id = Long.parseLong(jsonObject.getString("id"));
 
 
                                 PostItemObject postItem = new PostItemObject(id, username, caption, likes, comments, imageUrl);
@@ -198,6 +198,10 @@ public class SocialMedia extends AppCompatActivity{
         adapter = new PostListAdapter(this, new ArrayList<>(), userOwned);
     }
 
+    /*
+
+
+
     private void initializeWebSocket() {
         URI uri = URI.create("ws://your_websocket_server_url");  // Replace with your server URL
         webSocketClient = new WebSocketClient(uri) {
@@ -228,5 +232,5 @@ public class SocialMedia extends AppCompatActivity{
         Toast.makeText(SocialMedia.this, message, Toast.LENGTH_SHORT).show();
         // Alternatively, update a TextView or ListView with the message
     }
-
+    */
 }

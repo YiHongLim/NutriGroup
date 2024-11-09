@@ -35,8 +35,8 @@ public class UpdatePersonalGoal extends AppCompatActivity {
     private EditText cals, fat, protein, carbs;
     private Button goBack, update;
 
-    private String PUT_GOAL_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/updateGoal";
-
+    //private String PUT_GOAL_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/updateGoal";
+    private String PUT_GOAL_URL = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId() + "/personalGoals";
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -82,14 +82,13 @@ public class UpdatePersonalGoal extends AppCompatActivity {
         putData.put("carbGoal", Integer.parseInt(carbs.getText().toString()));
         putData.put("fatGoal", Integer.parseInt(fat.getText().toString()));
 
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+        StringRequest stringRequest = new StringRequest(
                 Request.Method.PUT,
                 PUT_GOAL_URL,
-                putData,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response: ", response.toString());
+                    public void onResponse(String response) {
+                        Log.d("Volley Response", response);
                         Toast.makeText(getApplicationContext(), "Updated Goals", Toast.LENGTH_LONG).show();
                         startActivity(new Intent(UpdatePersonalGoal.this, Dashboard.class));
                     }
@@ -97,29 +96,27 @@ public class UpdatePersonalGoal extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error: ", error.toString());
+                        Log.e("Volley Error", error.toString());
                         Toast.makeText(getApplicationContext(), "Update Failed", Toast.LENGTH_LONG).show();
                     }
                 }
-        ){
+        ) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
+                HashMap<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json");
                 return headers;
             }
 
             @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-                return params;
+            public byte[] getBody() throws AuthFailureError {
+                return putData.toString().getBytes();
             }
         };
-        Volley.newRequestQueue(getApplicationContext()).add(jsonObjectRequest);
+
+        Volley.newRequestQueue(getApplicationContext()).add(stringRequest);
     }
+
 
     private void initialize() {
         cals = findViewById(R.id.caloriesInput);

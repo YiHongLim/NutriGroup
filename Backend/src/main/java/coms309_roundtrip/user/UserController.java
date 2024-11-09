@@ -68,7 +68,7 @@ public class UserController {
             return ResponseEntity.badRequest().body("Username Is already in Use");
         }
 
-        String encryptedPassword = passwordEncoder.encode(password);
+//        String encryptedPassword = passwordEncoder.encode(password);
 
         ApplicationUser newUser = new ApplicationUser();
 
@@ -76,7 +76,7 @@ public class UserController {
         newUser.setLastName(lastName);
         newUser.setUsername(lastName + firstName);
         newUser.setEmail(email);
-        newUser.setPassword(encryptedPassword);
+        newUser.setPassword(password);
         newUser.setIfActive(true);
 
         ApplicationUser savedUser = userRepository.save(newUser);
