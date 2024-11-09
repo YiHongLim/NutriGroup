@@ -47,13 +47,18 @@ public class NotificationSocket {
      * @param message The message received from the client.
      */
     @OnMessage
-    public void onMessage(Session session, String message) throws IOException {
+    public void onMessage(Session session, String message, int broad) throws IOException {
 
         String username = sessionUsernameMap.get(session);
 
         logger.info("[onMessage] {}: {}", username, message);
 
-        sendMessageToPArticularUser(username, message);
+        if (broad == 0){
+            sendMessageToPArticularUser(username, message);
+        } else {
+            broadcast(message);
+        }
+
 
     }
 
@@ -105,6 +110,21 @@ public class NotificationSocket {
         } catch (IOException e) {
             logger.info("[DM Exception] " + e.getMessage());
         }
+    }
+
+    /**
+     * Broadcasts a message to all users in the chat.
+     *
+     * @param message The message to be broadcasted to all users.
+     */
+    private void broadcast(String message) {
+        sessionUsernameMap.forEach((session, username) -> {
+            try {
+                session.getBasicRemote().sendText(message);
+            } catch (IOException e) {
+                logger.info("[Broadcast Exception] " + e.getMessage());
+            }
+        });
     }
 
 }
