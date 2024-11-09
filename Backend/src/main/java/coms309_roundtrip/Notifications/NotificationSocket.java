@@ -23,12 +23,6 @@ public class NotificationSocket {
     // server side logger
     private final Logger logger = LoggerFactory.getLogger(NotificationSocket.class);
 
-    /**
-     * This method is called when a new WebSocket connection is established.
-     *
-     * @param session represents the WebSocket session for the connected user.
-     * @param username username specified in path parameter.
-     */
     @OnOpen
     public void onOpen(Session session, @PathParam("username") String username) throws IOException {
 
@@ -39,13 +33,7 @@ public class NotificationSocket {
         usernameSessionMap.put(username, session);
 
     }
-
-    /**
-     * Handles incoming WebSocket messages from a client.
-     *
-     * @param session The WebSocket session representing the client's connection.
-     * @param message The message received from the client.
-     */
+    
     @OnMessage
     public void onMessage(Session session, String message) throws IOException {
 

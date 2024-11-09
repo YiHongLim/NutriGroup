@@ -20,6 +20,7 @@ import java.util.List;
 
 @SpringBootApplication
 @EntityScan(basePackages = {
+
         "coms309_roundtrip.user",
         "coms309_roundtrip.groups",
         "coms309_roundtrip.FoodTable",

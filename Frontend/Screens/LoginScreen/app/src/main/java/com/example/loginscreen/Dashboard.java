@@ -47,8 +47,8 @@ public class Dashboard extends AppCompatActivity {
 
     private boolean goalSet;
 
-    //private String GET_GOAL_URL = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId() + "/personalGoals";
-    private String GET_GOAL_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/goal";
+    private String GET_GOAL_URL = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId() + "/personalGoals";
+    //private String GET_GOAL_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/goal";
 
     // get user name
     private static final String URL_JSON_NAME = "";
