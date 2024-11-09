@@ -54,7 +54,7 @@ public class LoginScreen extends AppCompatActivity {
     String reqUsername, reqPassword, enteredUser, enteredPass;
     TextView user, pass, user1, pass1;
 
-    private String URL_GET_REQ = "";
+    private String URL_GET_REQ = "ws://coms-3090-071.class.las.iastate.edu:8080/chat/username";
 
 
 
