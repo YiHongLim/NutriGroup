@@ -70,5 +70,4 @@ public class LikeController {
         postRepository.save(post);
         return new ResponseEntity<>("Like removed successfully", HttpStatus.OK);
     }
-
 }
