@@ -31,7 +31,7 @@ public class GroupProgressAdapter extends ArrayAdapter<GroupProgressObject> {
     private List<GroupProgressObject> users;
     private static final String CHANNEL_ID = "nudge_channel";
     private WebSocketClient webSocketClient;
-    private static final String WEBSOCKET_URL = "ws://coms-3090-071.class.las.iastate.edu:8080/Notifications"; //websocket server endpoint.
+    private static final String WEBSOCKET_URL = "ws://coms-3090-071.class.las.iastate.edu:8080/Notifications/user"; //websocket server endpoint.
 
     public GroupProgressAdapter(Context context, List<GroupProgressObject> users) {
         super(context, 0, users);
