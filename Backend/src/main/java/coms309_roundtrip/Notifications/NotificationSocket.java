@@ -23,17 +23,29 @@ public class NotificationSocket {
     // server side logger
     private final Logger logger = LoggerFactory.getLogger(NotificationSocket.class);
 
+    /**
+     * This method is called when a new WebSocket connection is established.
+     *
+     * @param session represents the WebSocket session for the connected user.
+     * @param username username specified in path parameter.
+     */
     @OnOpen
     public void onOpen(Session session, @PathParam("username") String username) throws IOException {
 
-        logger.info("[onOpen] {}", username);
+        logger.info("[onOpen] " + username);
 
         sessionUsernameMap.put(session, username);
 
         usernameSessionMap.put(username, session);
 
     }
-    
+
+    /**
+     * Handles incoming WebSocket messages from a client.
+     *
+     * @param session The WebSocket session representing the client's connection.
+     * @param message The message received from the client.
+     */
     @OnMessage
     public void onMessage(Session session, String message) throws IOException {
 
@@ -57,7 +69,7 @@ public class NotificationSocket {
         String username = sessionUsernameMap.get(session);
 
         // server side log
-        logger.info("[onClose] {}", username);
+        logger.info("[onClose] " + username);
 
         // remove user from memory mappings
         sessionUsernameMap.remove(session);
@@ -78,7 +90,7 @@ public class NotificationSocket {
         String username = sessionUsernameMap.get(session);
 
         // do error handling here
-        logger.info("[onError]{}: {}", username, throwable.getMessage());
+        logger.info("[onError]" + username + ": " + throwable.getMessage());
     }
 
     /**
@@ -91,7 +103,7 @@ public class NotificationSocket {
         try {
             usernameSessionMap.get(username).getBasicRemote().sendText(message);
         } catch (IOException e) {
-            logger.info("[DM Exception] {}", e.getMessage());
+            logger.info("[DM Exception] " + e.getMessage());
         }
     }
 
