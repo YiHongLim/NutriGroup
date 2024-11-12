@@ -42,12 +42,29 @@ public class PostController {
         return ResponseEntity.ok(post);
     }
 
+    // Get posts by user ID
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Post>> getPostsByUserId(@PathVariable Long userId) {
+        ApplicationUser user = userRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+        List<Post> post = postRepository.findByUser(user);
+        if (user == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return ResponseEntity.ok(post);
+    }
+
     // New POST endpoint to create posts by user ID
     @PostMapping("/{userId}")
     public ResponseEntity<Post> createPost(@PathVariable Long userId, @RequestBody Post post) {
+        // Find the user by userId
         ApplicationUser user = userRepository.findById(userId)
-            .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Set the user in the post
         post.setUser(user);
+
+        // Save the post
         Post savedPost = postRepository.save(post);
         return new ResponseEntity<>(savedPost, HttpStatus.CREATED);
     }

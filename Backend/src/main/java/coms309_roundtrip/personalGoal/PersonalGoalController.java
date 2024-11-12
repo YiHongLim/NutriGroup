@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -20,9 +21,10 @@ public class PersonalGoalController {
     @Autowired
     private UserRepository userRepository;
 
-    @GetMapping
-    public ResponseEntity<PersonalGoal> getAllGoals() {
-        return ResponseEntity.ok(personalGoalRepository.findAll().get(0));
+    // Retrieve all goals
+    @GetMapping("/all")
+    public ResponseEntity<List<PersonalGoal>> getAllGoals() {
+        return ResponseEntity.ok(personalGoalRepository.findAll());
     }
     // Retrieve goals for a user
     @GetMapping
@@ -52,10 +54,10 @@ public class PersonalGoalController {
         Optional<PersonalGoal> goal = personalGoalRepository.findByUserId(userId);
         if (goal.isPresent()) {
             PersonalGoal updatedGoal = goal.get();
-            updatedGoal.setCalorieGoal(updatedGoal.getCalorieGoal());
-            updatedGoal.setProteinGoal(updatedGoal.getProteinGoal());
-            updatedGoal.setCarbGoal(updatedGoal.getCarbGoal());
-            updatedGoal.setFatGoal(updatedGoal.getFatGoal());
+            updatedGoal.setCalorieGoal(goalDetails.getCalorieGoal());
+            updatedGoal.setProteinGoal(goalDetails.getProteinGoal());
+            updatedGoal.setCarbGoal(goalDetails.getCarbGoal());
+            updatedGoal.setFatGoal(goalDetails.getFatGoal());
             personalGoalRepository.save(updatedGoal);
             return ResponseEntity.ok("Goal updated successfully");
         } else {

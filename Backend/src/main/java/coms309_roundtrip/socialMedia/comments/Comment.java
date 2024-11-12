@@ -2,6 +2,7 @@ package coms309_roundtrip.socialMedia.comments;
 
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.user.ApplicationUser;
 import jakarta.persistence.*;
@@ -28,6 +29,7 @@ public class Comment {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore
     private ApplicationUser user;
 
     public Comment() {}

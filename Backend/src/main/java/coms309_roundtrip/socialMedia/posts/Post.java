@@ -1,5 +1,6 @@
 package coms309_roundtrip.socialMedia.posts;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import coms309_roundtrip.socialMedia.comments.Comment;
 import com.fasterxml.jackson.annotation.JsonBackReference;
@@ -20,8 +21,6 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
-
     @Column(nullable = false)
     private String content;
 
@@ -33,14 +32,18 @@ public class Post {
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     @JsonBackReference
+    @JsonIgnore
     private ApplicationUser user;
 
     @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Comment> comments;
 
-    @JsonProperty("username")
-    private String username;
+    @Column(name = "username")
+    @JsonProperty("username") // This will include the username in the JSON response
+    public String getUsername() {
+        return user != null ? user.getUsername() : null;
+    }
 
     private int commentCount = 0;
 

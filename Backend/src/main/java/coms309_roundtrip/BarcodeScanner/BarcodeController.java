@@ -16,7 +16,6 @@ public class BarcodeController {
         this.barcodeService = barcodeService;
     }
 
-    // Endpoint to scan a barcode and return validation status
     @PostMapping("/scan")
     public ResponseEntity<String> scanBarcode(@RequestBody String barcodeData) {
         Barcode barcode = new Barcode(barcodeData);
@@ -29,7 +28,6 @@ public class BarcodeController {
         }
     }
 
-    // Endpoint to retrieve product details from the barcode
     @GetMapping("/product/{code}")
     public ResponseEntity<String> getProductDetails(@PathVariable String code) {
         Barcode barcode = new Barcode(code);

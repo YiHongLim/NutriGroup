@@ -33,8 +33,10 @@ public class SecurityConfig {
                                 .requestMatchers(new AntPathRequestMatcher("/likes/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/notification/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/PersonalGoal/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/api/barcode/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/chat/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
+
                                 .anyRequest().authenticated()
                 );
 
