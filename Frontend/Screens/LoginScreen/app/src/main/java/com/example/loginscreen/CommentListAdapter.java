@@ -46,12 +46,10 @@ public class CommentListAdapter extends ArrayAdapter<CommentObject> {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.comment_list_layout, parent, false);
         }
 
-        TextView username = convertView.findViewById(R.id.comment_username);
         TextView comment = convertView.findViewById(R.id.user_comment);
 
         assert item != null;
 
-        username.setText(item.getUser());
         comment.setText(item.getComment());
 
 

@@ -47,9 +47,10 @@ public class CommentsScreen extends AppCompatActivity{
     private EditText commentEdit;
     private CommentListAdapter adapter;
     private String comment;
-
-    private final String POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/postcoment";
-    private String GET_COMMENT_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/comments";
+    private String id = "";
+    private String POST_URL = "";
+    private String GET_COMMENT_URL = "";
+    private String GET_POST_BY_ID_URL = "";
 
 
 
@@ -61,10 +62,10 @@ public class CommentsScreen extends AppCompatActivity{
         initialize();
         long postId = getIntent().getLongExtra("POSTID", -1);
 
+        id = String.valueOf(postId);
         if(postId != -1) {
-            Log.d("Comments: ", "loading comments for post ID: " + postId);
-        } else {
-            //GET_COMMENT_URL += String.valueOf(postId);
+            Log.d("Comments: ", "loading comments for post ID: " + id);
+            GET_POST_BY_ID_URL = "http://coms-3090-071.class.las.iastate.edu:8080/posts/" + id;
         }
 
 
@@ -104,31 +105,30 @@ public class CommentsScreen extends AppCompatActivity{
      * Get method to get all comments on a post
      */
     private void getPostComemnts() {
-
-        JsonArrayRequest jsonArrayReq = new JsonArrayRequest(
+        // get post object by post id, access comments through it
+        JsonObjectRequest objReq = new JsonObjectRequest(
                 Request.Method.GET,
-                GET_COMMENT_URL,
+                GET_POST_BY_ID_URL,
                 null,
-                new Response.Listener<JSONArray>() {
+                new Response.Listener<JSONObject>() {
                     @Override
-                    public void onResponse(JSONArray response) {
-                        Log.d("Volley Response: ", response.toString());
+                    public void onResponse(JSONObject response) {
+                        try {
+                            JSONArray commentsArray = response.getJSONArray("comments");
 
-                        adapter.clear();
+                            adapter.clear();
+                            for (int i = 0; i < commentsArray.length(); i++) {
+                                JSONObject commentObject = commentsArray.getJSONObject(i);
+                                String comment = commentObject.getString("content");
 
-                        for (int i = 0; i < response.length(); i++) {
-                            try {
-                                JSONObject jsonObject = response.getJSONObject(i);
+                                CommentObject commentObj = new CommentObject(comment);
+                                adapter.add(commentObj);
+                                adapter.notifyDataSetChanged();
 
-                                String commentUsername = jsonObject.getString("username");
-                                String comm = jsonObject.getString("comment");
-
-                                CommentObject commentItem = new CommentObject(commentUsername, comm);
-                                adapter.add(commentItem);
-
-                            } catch (JSONException e) {
-                                e.printStackTrace();
                             }
+
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
                         }
                     }
                 },
@@ -138,6 +138,7 @@ public class CommentsScreen extends AppCompatActivity{
                         Log.e("Volley Error: ", error.toString());
                     }
                 }
+
         ) {
             @Override
             public Map<String, String> getHeaders() {
@@ -155,7 +156,7 @@ public class CommentsScreen extends AppCompatActivity{
                 return params;
             }
         };
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(objReq);
     }
 
     /**
@@ -163,35 +164,43 @@ public class CommentsScreen extends AppCompatActivity{
      * NEED TO GRAB USER ID
      */
     private void postComment() {
+        // Ensure the comment input is properly fetched
+        String comment = commentEdit.getText().toString();
 
-        comment = commentEdit.toString();
+        if (comment.isEmpty()) {
+            Toast.makeText(getApplicationContext(), "Comment cannot be empty", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String userId = UserSessionSingleton.getInstance().getUserId();
+        String POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/comments/add/" + id + "/" + userId;
 
         JSONObject postBody = new JSONObject();
         try {
-            //postBody.put("username", UserSessionSingleton.getInstance().getUsername());
-            postBody.put("username", "mikhail");
-            postBody.put("comment", comment);
-            // postBody.put("id", id);
+            postBody.put("user", Long.parseLong(UserSessionSingleton.getInstance().getUserId()));
+            postBody.put("content", comment);
+            //postBody.put("post", id);
         } catch (JSONException e) {
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Error posting comment", Toast.LENGTH_LONG).show();
             return;
         }
 
-        JsonObjectRequest request = new JsonObjectRequest(
+        StringRequest request = new StringRequest(
                 Request.Method.POST,
                 POST_URL,
-                postBody,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
+                    public void onResponse(String response) {
+                        // Handle the response
                         Toast.makeText(getApplicationContext(), "Comment posted", Toast.LENGTH_LONG).show();
-                        adapter.notifyDataSetChanged();
+                        adapter.notifyDataSetChanged(); // Update UI, if necessary
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
+                        // Handle error response
                         Toast.makeText(getApplicationContext(), "Comment failed to post", Toast.LENGTH_LONG).show();
                         error.printStackTrace();
                     }
@@ -199,20 +208,29 @@ public class CommentsScreen extends AppCompatActivity{
         ) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<>();
+                Map<String, String> headers = new HashMap<>();
                 headers.put("Content-Type", "application/json");
                 return headers;
             }
+
+            @Override
+            public byte[] getBody() throws AuthFailureError {
+                // Convert the JSON body to a byte array
+                try {
+                    return postBody.toString().getBytes("utf-8");
+                } catch (UnsupportedEncodingException e) {
+                    e.printStackTrace();
+                    return super.getBody();
+                }
+            }
         };
 
+        // Add the request to the queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
-
-
     }
 
     private void initialize() {
-        postUsername = findViewById(R.id.post_username);
-        postCaption = findViewById(R.id.post_caption);
+
 
         commentList = findViewById(R.id.comment_list);
 

@@ -1,10 +1,16 @@
 package com.example.loginscreen;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
 
 
 import android.util.Log;
@@ -33,6 +39,7 @@ import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -53,8 +60,8 @@ public class Dashboard extends AppCompatActivity {
     // get user name
     private static final String URL_JSON_NAME = "";
     // for food, its a get, del, put, and post
-    private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
-
+    //private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
+    private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/food";
     //private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=11";
     //private static final String URL_JSON_ARRAY_PUT = "";
 
@@ -143,6 +150,34 @@ public class Dashboard extends AppCompatActivity {
     }
 
 
+    private boolean isPastSixPM() {
+        Calendar calendar = Calendar.getInstance();
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        return hour >= 18; // 6 PM is hour 18
+    }
+
+    private void sendProgressNotification() {
+        String channelId = "progress_channel";
+        NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+
+        // Create the notification channel if needed
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(channelId, "Progress Notifications", NotificationManager.IMPORTANCE_HIGH);
+            notificationManager.createNotificationChannel(channel);
+        }
+
+        // Create the notification
+        Notification notification = new NotificationCompat.Builder(this, channelId)
+                .setContentTitle("MAKE PROGRESS!")
+                .setContentText("Your calorie progress is less than 50%. Keep pushing!")
+                .setSmallIcon(android.R.drawable.ic_dialog_info) // Make sure you have an icon
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .build();
+
+        // Trigger the notification
+        notificationManager.notify(1, notification);
+    }
+
     /**
      * get the users goal by id from the db
      */
@@ -229,9 +264,30 @@ public class Dashboard extends AppCompatActivity {
             carbs.setText(String.valueOf(carbTotal));
             fat.setText(String.valueOf(fatTotal));
 
+            // Parse goal values from TextViews
+            int calorieGoalValue = Integer.parseInt(calGoal.getText().toString());
+            int proteinGoalValue = Integer.parseInt(proteinGoal.getText().toString());
+            int carbGoalValue = Integer.parseInt(carbGoal.getText().toString());
+            int fatGoalValue = Integer.parseInt(fatGoal.getText().toString());
 
+            // Calculate and update percentages
+            int calPercentage = (int) ((calTotal / calorieGoalValue) * 100);
+            int proteinPercentage = (int) ((proteinTotal / proteinGoalValue) * 100);
+            int carbPercentage = (int) ((carbTotal / carbGoalValue) * 100);
+            int fatPercentage = (int) ((fatTotal / fatGoalValue) * 100);
+
+            // Set percentage values in TextViews
+            calPercent.setText(String.valueOf(calPercentage));
+            proteinPercent.setText(String.valueOf(proteinPercentage));
+            carbPercent.setText(String.valueOf(carbPercentage));
+            fatPercent.setText(String.valueOf(fatPercentage));
+
+            if(isPastSixPM()) {
+                Toast.makeText(getApplicationContext(), "You have less the 50% progress made and it is past 6:00 PM, MAKE PROGRESS!", Toast.LENGTH_LONG).show();
+            }
         }
     }
+
 
 
     // get req for users foods

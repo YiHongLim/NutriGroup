@@ -50,9 +50,9 @@ public class UserInfo extends AppCompatActivity {
     private String id = "";
 
     //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
-    public String URL_GET_REQ = "";
-    public String URL_GET_POST_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getpostbyid";
-
+    private String URL_GET_REQ = "";
+    //public String URL_GET_POST_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getpostbyid";
+    private String URL_GET_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/posts/user/" + UserSessionSingleton.getInstance().getUserId();
 
 
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,9 +97,7 @@ public class UserInfo extends AppCompatActivity {
 
 
     private void getPostsByUser() {
-        String userId = UserSessionSingleton.getInstance().getUserId();
 
-        //URL_GET_POST_REQ += userId;
 
         /**
          * SAME AS OTHER POST REQ FOR SOCIAL, CHANGE POST OBJECT TO UNCOVER DEL AND PUT METHODS
@@ -124,13 +122,25 @@ public class UserInfo extends AppCompatActivity {
 
 
                                 String username = jsonObject.getString("username");
-                                String caption = jsonObject.getString("caption");
+                                String caption = jsonObject.getString("content");
                                 String imageUrl = jsonObject.getString("imageUrl");
-                                int likes = Integer.parseInt(jsonObject.getString("likes"));
+                                int likes = Integer.parseInt(jsonObject.getString("likeCount"));
 
-                                int comments = Integer.parseInt(jsonObject.getString("comments"));
-                                long id = Long.parseLong(jsonObject.getString("postId"));
 
+
+                                int comments = Integer.parseInt(jsonObject.getString("commentCount"));
+                                long id = Long.parseLong(jsonObject.getString("id"));
+
+
+                                JSONObject userObject = jsonObject.optJSONObject("user");
+                                if (userObject != null) {
+                                    String user = userObject.optString("id");
+
+                                    // Compare userId with the session's userId
+                                    if (user.equals(UserSessionSingleton.getInstance().getUserId())) {
+                                        UserSessionSingleton.getInstance().setPostId(String.valueOf(id));
+                                    }
+                                }
 
                                 PostItemObject postItem = new PostItemObject(id, username, caption, likes, comments, imageUrl);
                                 adapter.add(postItem);
@@ -165,6 +175,8 @@ public class UserInfo extends AppCompatActivity {
                 return params;
             }
         };
+
+// Add the request to the Volley request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);
 
 
@@ -172,7 +184,7 @@ public class UserInfo extends AppCompatActivity {
 
 
     private void makeJsonObjReq () {
-        URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/1";
+        URL_GET_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/" + UserSessionSingleton.getInstance().getUserId();
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 URL_GET_REQ,
