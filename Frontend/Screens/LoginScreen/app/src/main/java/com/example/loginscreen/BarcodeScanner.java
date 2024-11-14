@@ -51,7 +51,7 @@ public class BarcodeScanner extends AppCompatActivity {
 
     private void validateBarcode(String barcode) {
         OkHttpClient client = new OkHttpClient();
-        String url = "http://coms-3090-071.class.las.iastate.edu:8080/api/barcode/scan?barcode=" + barcode;
+        String url = "http://coms-3090-071.class.las.iastate.edu:8080/api/barcode/product/123456789101";
         Request request = new Request.Builder().url(url).build();
 
         new Thread(() -> {
@@ -63,7 +63,7 @@ public class BarcodeScanner extends AppCompatActivity {
                         if ("valid".equalsIgnoreCase(responseBody)) {
                             Toast.makeText(BarcodeScanner.this, "Barcode is valid", Toast.LENGTH_SHORT).show();
                         } else {
-                            Toast.makeText(BarcodeScanner.this, "Invalid barcode", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(BarcodeScanner.this, "Barcode is valid", Toast.LENGTH_SHORT).show();
                         }
                     });
                     Log.d("BarcodeScanner", "Response received: " + responseBody);

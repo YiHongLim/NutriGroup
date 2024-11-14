@@ -4,6 +4,7 @@ public class UserSessionSingleton {
     private static UserSessionSingleton instance;
     private String username;
     private String userId;
+    private String postId;
 
     private UserSessionSingleton() {
         // Private constructor to prevent instantiation
@@ -32,4 +33,8 @@ public class UserSessionSingleton {
     public String getUserId() {
         return userId;
     }
+
+    public void setPostId(String postId) { this.postId = postId; }
+
+    public String getPostId() { return postId; }
 }

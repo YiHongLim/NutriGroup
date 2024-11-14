@@ -1,8 +1,13 @@
 package com.example.loginscreen;
 
+import android.app.Activity;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.os.Build;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,20 +19,21 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.ImageRequest;
-import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
-import org.json.JSONException;
-import org.json.JSONObject;
+
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -41,9 +47,13 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
     private Context context;
     private boolean likeClicked = false;
     private boolean userOwned;
-    private String URL_DEL_POST = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deleteuserpost";
+    private String URL_DEL_POST = "";
     private String username = UserSessionSingleton.getInstance().getUsername();
+
+    private static final String CHANNEL_ID = "like_channel";
     private WebSocketClient webSocketClient;
+    private static final String WEBSOCKET_URL = "ws://coms-3090-071.class.las.iastate.edu:8080/notification/johndoe";
+
     /**
      * Constructer for PostListAdapter
      * @param context
@@ -54,38 +64,83 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         this.posts = posts;
         this.context = context;
         this.userOwned = userOwned;
-        //initWebSocket();
+        createNotificationChannel();
+        initWebSocket();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+
+                // Show a permission request dialog to the user
+                ActivityCompat.requestPermissions((Activity) context,
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                        100); // 100 is the request code, you can choose any unique code here
+            }
+        }
     }
-/*
+
+
+    // Initialize WebSocket connection
     private void initWebSocket() {
         try {
-            webSocketClient = new WebSocketClient(new URI("wss://your-websocket-url")) {
+            URI uri = new URI(WEBSOCKET_URL);
+            webSocketClient = new WebSocketClient(uri) {
                 @Override
                 public void onOpen(ServerHandshake handshakedata) {
-                    Log.d("WebSocket", "Connected to server");
+
                 }
 
                 @Override
                 public void onMessage(String message) {
-                    Log.d("WebSocket", "Message received: " + message);
+                    handleIncomingNotification(message);
                 }
 
                 @Override
                 public void onClose(int code, String reason, boolean remote) {
-                    Log.d("WebSocket", "Disconnected from server");
                 }
 
                 @Override
                 public void onError(Exception ex) {
-                    Log.e("WebSocket", "Error: " + ex.getMessage());
+                    ex.printStackTrace();
                 }
             };
+
             webSocketClient.connect();
         } catch (URISyntaxException e) {
-            Log.e("WebSocket", "URI Syntax Exception: " + e.getMessage());
+            e.printStackTrace();
         }
     }
-*/
+
+    // Handle incoming messages and trigger notifications
+    private void handleIncomingNotification(String message) {
+        Log.d("Notification", "Received message: " + message);
+        if (message.contains("Like Sent")) {
+            sendLikeNotification(message);
+            Log.d("Notification", "check");
+        }
+        else{
+            message = "Like Sent!";
+        }
+    }
+
+    // Send a notification to the user when a message is received via WebSocket
+    private void sendLikeNotification(String message) {
+        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                    .setContentTitle("Like Notification")
+                    .setContentText(message)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setAutoCancel(true)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info);
+
+            NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);
+            notificationManager.notify((int) System.currentTimeMillis(), builder.build());
+        } else {
+            Log.d("Notification", "failed");
+        }
+    }
+
+
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         // Get the post data for the post in this position
         PostItemObject post = getItem(position);
@@ -151,75 +206,82 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         likeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // URL for the PUT request
-                String URL_PUT_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/like";
-                JSONObject putData = new JSONObject();
+                // URL for the POST and DELETE requests, assuming postId and userId are available
+                long postId = post.getPostId();
+                String userId = UserSessionSingleton.getInstance().getUserId();
+                String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/likes/add/" + postId + "/" + userId;
+                String URL_DELETE_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/likes/remove/" + postId + "/" + userId;
 
-                // Decide whether to like or unlike
-                /*
-                try {
-                    if (!likeClicked) {
-                        likeClicked = true;
-                        putData.put("likes", post.getLikes() + 1);
-                        sendLikeWebSocketMessage(post.getPostId());
-                    } else {
-                        likeClicked = false;
-                        putData.put("likes", post.getLikes() - 1);
-                    }
-                } catch (JSONException e) {
-                    throw new RuntimeException(e);
-                }
-                */
-                // Create the PUT request
-                JsonObjectRequest objReq = new JsonObjectRequest(
-                        Request.Method.PUT,
-                        URL_PUT_REQ,
-                        putData,
-                        new Response.Listener<JSONObject>() {
-                            @Override
-                            public void onResponse(JSONObject response) {
-                                Log.d("Volley Response: ", response.toString());
-                                if (!likeClicked) {
-                                    Toast.makeText(context, "johndo has liked your post", Toast.LENGTH_LONG).show();
-                                    like_count.setText("21");
-                                    likeClicked = true;
-                                } else {
-                                    Toast.makeText(context, "You have un-liked this post", Toast.LENGTH_LONG).show();
-                                    likeClicked = false;
-                                    like_count.setText("20");
+                // Check if the post has been liked
+                if (!likeClicked) {
+                    // Send POST request to add like
+                    StringRequest postReq = new StringRequest(
+                            Request.Method.POST,
+                            URL_POST_REQ,
+                            new Response.Listener<String>() {
+                                @Override
+                                public void onResponse(String response) {
+                                    Log.d("Volley Response: ", response);
+                                    Toast.makeText(context, response, Toast.LENGTH_LONG).show();
+                                    like_count.setText(String.valueOf(post.getLikes() + 1));
+                                    likeClicked = true; // Mark as liked
+                                    sendLikeNotificationToServer();
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    Log.e("Volley Error: ", error.toString());
                                 }
                             }
-                        },
-                        new Response.ErrorListener() {
-                            @Override
-                            public void onErrorResponse(VolleyError error) {
-                                Log.e("Volley Error: ", error.toString());
-                            }
+                    )
+                    {
+                        @Override
+                        public Map<String, String> getHeaders() throws AuthFailureError {
+                            HashMap<String, String> headers = new HashMap<>();
+                            headers.put("Content-Type", "application/json");
+                            return headers;
                         }
-                ) {
-                    @Override
-                    public Map<String, String> getHeaders() throws AuthFailureError {
-                        HashMap<String, String> headers = new HashMap<>();
-                        // Uncomment and set headers if needed
-                        // headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                        // headers.put("Content-Type", "application/json");
-                        return headers;
-                    }
+                    };
 
-                    @Override
-                    protected Map<String, String> getParams() {
-                        Map<String, String> params = new HashMap<>();
-                        // Uncomment and set parameters if needed
-                        // params.put("param1", "value1");
-                        // params.put("param2", "value2");
-                        return params;
-                    }
-                };
+                    // Add the POST request to the Volley request queue
+                    Volley.newRequestQueue(context).add(postReq);
 
-                // Add the request to the Volley request queue
-                Volley.newRequestQueue(context).add(objReq);
+                } else {
+                    // Send DELETE request to remove like
+                    StringRequest deleteReq = new StringRequest(
+                            Request.Method.DELETE,
+                            URL_DELETE_REQ,
+                            new Response.Listener<String>() {
+                                @Override
+                                public void onResponse(String response) {
+                                    Log.d("Volley Response: ", response);
+                                    Toast.makeText(context, response, Toast.LENGTH_LONG).show();
+                                    like_count.setText(String.valueOf(post.getLikes()));
+                                    likeClicked = false; // Mark as unliked
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    Log.e("Volley Error: ", error.toString());
+                                }
+                            }
+                    ) {
+                        @Override
+                        public Map<String, String> getHeaders() throws AuthFailureError {
+                            HashMap<String, String> headers = new HashMap<>();
+                            headers.put("Content-Type", "application/json");
+                            return headers;
+                        }
+                    };
+
+                    // Add the DELETE request to the Volley request queue
+                    Volley.newRequestQueue(context).add(deleteReq);
+                }
             }
         });
+
 
 
         commentButton.setOnClickListener(new View.OnClickListener() {
@@ -235,7 +297,8 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //URL_DEL_POST += post.getPostId();
+                URL_DEL_POST = "http://coms-3090-071.class.las.iastate.edu:8080/posts/" + post.getPostId();
+
                 StringRequest deletePostReq = new StringRequest(
                         Request.Method.DELETE,
                         URL_DEL_POST,
@@ -256,62 +319,51 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                         }
                 ) {
                     @Override
-                    protected Map<String, String> getParams() {
-                        Map<String, String> params = new HashMap<>();
-                        params.put("postId", String.valueOf(post.getPostId()));
-                        return params;
+                    public Map<String, String> getHeaders() throws AuthFailureError {
+                        Map<String, String> headers = new HashMap<>();
+                        // Add Authorization header (replace with actual token from your session)
+                        headers.put("Content-Type", "application/json");
+                        return headers;
                     }
 
                     @Override
-                    public Map<String, String> getHeaders() throws AuthFailureError {
-                        Map<String, String> headers = new HashMap<>();
-                        headers.put("Content-Type", "application/x-www-form-urlencoded");
-                        return headers;
+                    protected Map<String, String> getParams() {
+                        // No parameters needed for DELETE request
+                        return null;
                     }
                 };
 
                 Volley.newRequestQueue(context).add(deletePostReq);
-
             }
         });
 
 
         return convertView;
     }
-/*
-    private void sendLikeWebSocketMessage(long postId) {
+
+    // Send a like message to the WebSocket server when the user clicks the like button
+    private void sendLikeNotificationToServer() {
+        String message = "Like Sent to user ";
         if (webSocketClient != null && webSocketClient.isOpen()) {
-            String message = username + " has liked your post!";
             webSocketClient.send(message);
+            Log.d("WebSocket", "Message sent: " + message);
+        } else {
+            Log.e("WebSocket", "WebSocket not open. Cannot send message.");
         }
     }
 
-
-    @Override
-    public void onWebSocketOpen(ServerHandshake handshakedata) {
-        Log.d("WebSocket", "Connected to server");
-
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
+            if (notificationManager.getNotificationChannel(CHANNEL_ID) == null) { // Check if the channel already exists
+                CharSequence name = "Like Notifications";
+                String description = "Notifications for user likes";
+                int importance = NotificationManager.IMPORTANCE_HIGH;
+                NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);
+                channel.setDescription(description);
+                notificationManager.createNotificationChannel(channel);
+            }
+        }
     }
 
-
-
-    @Override
-    public void onWebSocketMessage(String message) {
-        Log.d("WebSocket", "Message received: " + message);
-
-    }
-
-    @Override
-    public void onWebSocketClose(int code, String reason, boolean remote) {
-        Log.d("WebSocket", "Disconnected from server");
-
-    }
-
-    @Override
-    public void onWebSocketError(Exception ex) {
-        Log.e("WebSocket", "Error: " + ex.getMessage());
-
-    }
-
- */
 }
