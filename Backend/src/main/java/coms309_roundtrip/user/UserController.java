@@ -36,6 +36,15 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
+    @GetMapping("/username/{username}")
+    public ResponseEntity<ApplicationUser> getUserByUsername(@PathVariable String username) {
+        Optional<ApplicationUser> user = Optional.ofNullable(userRepository.findByUsername(username));
+        if (user.isPresent()) {
+            return ResponseEntity.ok(user.get());
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
     // Log in a user
     @GetMapping("/login")
     public ResponseEntity<ApplicationUser> loginUser(@RequestParam String username, @RequestParam String password) {
