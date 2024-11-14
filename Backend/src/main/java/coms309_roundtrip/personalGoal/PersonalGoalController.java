@@ -26,6 +26,17 @@ public class PersonalGoalController {
     public ResponseEntity<List<PersonalGoal>> getAllGoals() {
         return ResponseEntity.ok(personalGoalRepository.findAll());
     }
+
+    @GetMapping("/all/{userId}")
+    public ResponseEntity<List<PersonalGoal>> getAllGoalsByUserId(@PathVariable Long userId) {
+        Optional<ApplicationUser> user = userRepository.findById(userId);
+        if (user.isPresent()) {
+            List<PersonalGoal> goals = personalGoalRepository.findByUser(user.get());
+            return ResponseEntity.ok(goals);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
     // Retrieve goals for a user
     @GetMapping
     public ResponseEntity<PersonalGoal> getGoals(@PathVariable Long userId) {
