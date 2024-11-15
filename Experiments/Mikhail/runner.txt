@@ -1,0 +1,3 @@
+gitlab-runner register  
+--url https://git.las.iastate.edu  
+--token glrt-8NZtH8yQspzV7jgmktKX
