@@ -1,6 +1,17 @@
+Backend:
+
 token: glrt-5JJZ9fp_sKGcjfbgjvUD
 
 command: 
 	> .\gitlab-runner.exe register  
 	  --url https://git.las.iastate.edu  
 	  --token glrt-5JJZ9fp_sKGcjfbgjvUD
+
+Frontend:
+
+token: glrt-zadg3aGsDGPuJGVD2vdt
+
+command: 
+	> .\gitlab-runner.exe register  
+	  --url https://git.las.iastate.edu  
+	  --token glrt-zadg3aGsDGPuJGVD2vdt
