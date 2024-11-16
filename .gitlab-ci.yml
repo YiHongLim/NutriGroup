@@ -1,31 +1,84 @@
 stages:
   - mavenbuild
   - maventest
+  - mavendeploy
+  - androidbuild
+  - androidtest
 
 maven-build:
   stage: mavenbuild
   tags:
-    - mikhail_tag      # <-- change to your runner's tag
+    - mikhail_tag
   script:
-    - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - cd Backend
     - mvn package
+  artifacts:
+    paths:
+      - Backend/target/*.jar
   only:
     refs:
-      - YOURNAME_CICD
+      - main
     changes:
-      - Backend/**/*
-
+      - Backend/**
 
 maven-test:
   stage: maventest
   tags:
-    - mikhail_tag     # <-- change to your runner's tag
+    - mikhail_tag
   script:
-    - cd Backend       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - cd Backend
     - mvn test
   only:
     refs:
-      - mikhail_CICD
+      - main
     changes:
-      - Backend/**/*
+      - Backend/**
 
+auto-deploy:
+  stage: mavendeploy
+  tags:
+    - mikhail_tag
+  script:
+    - cd Backend
+    - mvn package
+    - mv target/*.jar /path/to/your/deployment/location/web-demo.jar
+    - systemctl restart system-web-demo
+  only:
+    refs:
+      - main
+    changes:
+      - Backend/**
+
+android-build:
+  image: afirefly/android-ci:java17
+  stage: androidbuild
+  tags:
+    - android_tag
+  before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+    - chmod +x ./Frontend/gradlew
+  script:
+    - cd Frontend
+    - ./gradlew build
+  only:
+    refs:
+      - main
+    changes:
+      - Frontend/**
+
+android-test:
+  image: afirefly/android-ci:java17
+  stage: androidtest
+  tags:
+    - android_tag
+  before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+    - chmod +x ./Frontend/gradlew
+  script:
+    - cd Frontend
+    - ./gradlew test
+  only:
+    refs:
+      - main
+    changes:
+      - Frontend/**
