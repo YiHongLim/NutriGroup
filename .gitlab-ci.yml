@@ -42,7 +42,8 @@ auto-deploy:
     - cd Backend
     - mvn package
     - mv target/*.jar /path/to/your/deployment/location/web-demo.jar
-    - systemctl restart system-web-demo
+    - sudo systemctl stop system-web-demo
+    - sudo systemctl start system-web-demo
   only:
     refs:
       - main
