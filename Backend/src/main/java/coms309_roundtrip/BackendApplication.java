@@ -21,8 +21,6 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 @SpringBootApplication
@@ -39,9 +37,9 @@ import java.util.List;
         "coms309_roundtrip.Notifications",
         "coms309_roundtrip.BarcodeScanner"
 })
-public class UserloginApplication {
+public class BackendApplication {
     public static void main(String[] args) {
-        SpringApplication.run(UserloginApplication.class, args);
+        SpringApplication.run(BackendApplication.class, args);
     }
 
     @Autowired
