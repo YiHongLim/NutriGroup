@@ -21,7 +21,7 @@
             android:backgroundTint="#4B0082"
             android:textColor="#FFFFFF"
             android:layout_alignParentStart="true"
-            android:onClick="onBackButtonClick"/>
+            />
 
         <Button
             android:id="@+id/chatButton"
@@ -32,7 +32,7 @@
             android:backgroundTint="#4B0082"
             android:textColor="#FFFFFF"
             android:layout_alignParentEnd="true"
-            android:onClick="onChatButtonClick"/>
+            />
     </RelativeLayout>
 
     <TextView
