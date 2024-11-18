@@ -8,7 +8,7 @@ stages:             # these stages (jobs) forms the CICD pipeline
   - androidbuild    # this is a JOB to build your Android application
   - androidtest     # this is a JOB to run tests in your Android application (it's okay you don't have any test for now)
 
-maven-build:
+maven-build:            
   stage: mavenbuild     # one of the stages listed above
   tags:                 # to specify which runner to execute this job
     - springboot_tag    # change to your runner's tag
@@ -24,7 +24,7 @@ maven-build:
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
-maven-test:
+maven-test:             
   stage: maventest     # one of the stages listed above
   tags:
      - springboot_tag   # change to your runner's tag
@@ -44,10 +44,10 @@ maven-test:
 auto-deploy:
   stage: mavendeploy    # one of the stages listed above
   tags:
-  - android_tag      # change to your runner's tag
+  - springboot_tag      # change to your runner's tag
   script:               # script to run the deployment service you created
     - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
-    - sudo mv target/*.jar /target/web-demo.jar
+    - sudo mv target/*.jar /target/web-demo.jar 
     - sudo systemctl stop system-web-demo
     - sudo systemctl start system-web-demo
   only:
@@ -63,9 +63,9 @@ android-build:
    - android_tag                    # change to your runner's tag
   before_script:                    # enable gradlew, change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
-    - chmod +x ./Frontend/Screens/LoginScreen/gradlew
+    - chmod +x ./Frontend/gradlew
   script:
-    - cd Frontend/Screens/LoginScreen                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+    - cd Frontend                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew build               # gradle build
   only:
     refs:
@@ -80,9 +80,9 @@ android-test:
     - android_tag                   # change to your runner's tag
   before_script:                   # enable gradlew, change 'Frontend' to where you have 'gradlew'
      - export GRADLE_USER_HOME=`pwd`/.gradle
-     - chmod +x ./Frontend/Screens/LoginScreen/gradlew
+     - chmod +x ./Frontend/gradlew
   script:
-     - cd Frontend/Screens/LoginScreen                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+     - cd Frontend                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
      - ./gradlew test               # gradle test
   only:
     refs:
