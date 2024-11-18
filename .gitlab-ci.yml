@@ -20,7 +20,7 @@ maven-build:
     - Backend/target/*.jar # change 'Backend' to where you have 'target' (do not add a / in the beginning)
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - mikhail_CICD            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -33,7 +33,7 @@ maven-test:
      - mvn test         # maven test
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - mikhail_CICD            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -52,7 +52,7 @@ auto-deploy:
     - sudo systemctl start system-web-demo
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - mikhail_CICD            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -69,7 +69,7 @@ android-build:
     - ./gradlew build               # gradle build
   only:
     refs:
-      - main                        # only to trigger the pipeline when changes are pushed to 'main'
+      - mikhail_CICD                        # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
 
@@ -86,6 +86,6 @@ android-test:
      - ./gradlew test               # gradle test
   only:
     refs:
-      - main          # only to trigger the pipeline when changes are pushed to 'main'
+      - mikhail_CICD          # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
