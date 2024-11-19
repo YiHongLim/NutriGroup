@@ -65,6 +65,24 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
     }
 
+    /**
+     * Handles HTTP POST requests to register a new user in the system.
+     *
+     * This method accepts user details, checks if a username based on the
+     * concatenation of last name and first name already exists, and if not,
+     * creates a new user and saves it to the repository.
+     *
+     * @param firstName the first name of the user to be registered (required)
+     * @param lastName the last name of the user to be registered (required)
+     * @param password the password for the user account (required)
+     * @param email the email address of the user to be registered (required)
+     * @return a {@link ResponseEntity} containing:
+     *
+     * A success message and the ID of the newly registered user if registration is successful
+     * A bad request message if the username is already in use
+     *
+     */
+
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(
             @RequestParam String firstName, @RequestParam String lastName,

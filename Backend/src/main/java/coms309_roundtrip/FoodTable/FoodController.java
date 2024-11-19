@@ -11,6 +11,11 @@ import java.util.Optional;
 
 
 /**
+ * REST controller for managing food items in the system.
+ *
+ * This controller provides endpoints to perform CRUD operations on food items,
+ * including retrieving all foods, retrieving a specific food by ID, adding new food items,
+ * updating existing food items, and deleting food items by ID.
  *
  * @author Mikhail McDade
  *
@@ -21,6 +26,7 @@ import java.util.Optional;
 public class FoodController
 {
     //================================ for constructor-based Dependency Injection ===========================
+
     @Autowired
     private final FoodRepository foodRepository;
 
@@ -29,9 +35,20 @@ public class FoodController
 
     //=============================== section for handling adding and Delete food ===========================
 
+    /**
+     * Retrieves all food items from the repository.
+     *
+     * @return a list of all {@link Food} items.
+     */
     @GetMapping()
     List<Food> getALlFood(){ return foodRepository.findAll(); }
 
+    /**
+     * Retrieves a specific food item by its ID.
+     *
+     * @param id the ID of the food item to retrieve.
+     * @return an {@link Optional} containing the food item if found, or empty if not.
+     */
     @GetMapping("/{id}")
     Optional<Food> getByID(@PathVariable long id){ return foodRepository.findById(id); }
 
