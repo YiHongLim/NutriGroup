@@ -11,10 +11,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
-import android.widget.ListAdapter;
 import android.widget.TextView;
-import android.widget.ImageView;
 import android.widget.Toast;
 import android.widget.ListView;
 
@@ -22,11 +19,9 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.VolleyLog;
-import com.android.volley.toolbox.JsonArrayRequest;
+
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
-import com.android.volley.toolbox.Volley;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,26 +30,31 @@ import org.json.JSONObject;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-
+/**
+ * @author Christian Ordaz
+ */
 public class CommentsScreen extends AppCompatActivity{
 
-    private TextView postUsername, postCaption;
+
     private ListView commentList;
-    private Button goBack, postComment, refresh;
+    private Button goBack;
+    private Button postComment;
+    private Button refresh;
     private EditText commentEdit;
     private CommentListAdapter adapter;
-    private String comment;
     private String id = "";
-    private String POST_URL = "";
-    private String GET_COMMENT_URL = "";
     private String GET_POST_BY_ID_URL = "";
 
 
-
-
+    /**
+     * This class is used to display a comments screen based on a post ID
+     * so that when a user clicks the Comments button on a post, they will
+     * be taken here. All comments on a post will be displayed, and the user
+     * will be able to post a comment, or go back to the Social Media screen.
+     * @param savedInstanceState
+     */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.comments);
@@ -102,7 +102,9 @@ public class CommentsScreen extends AppCompatActivity{
     }
 
     /**
-     * Get method to get all comments on a post
+     * GET method that will get the comments based on the post ID.
+     * It will receive each comment, and add them into the adapter which
+     * will make the change in the list view.
      */
     private void getPostComemnts() {
         // get post object by post id, access comments through it
@@ -160,8 +162,9 @@ public class CommentsScreen extends AppCompatActivity{
     }
 
     /**
-     * Post method to post comment on a post
-     * NEED TO GRAB USER ID
+     * POST method where the user can enter their comment
+     * on the Edit Text field, and when they click the
+     * Post button, it will send a POST request to the server.
      */
     private void postComment() {
         // Ensure the comment input is properly fetched
@@ -229,6 +232,9 @@ public class CommentsScreen extends AppCompatActivity{
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 
+    /**
+     * Helper method to intitialize variables
+     */
     private void initialize() {
 
 
