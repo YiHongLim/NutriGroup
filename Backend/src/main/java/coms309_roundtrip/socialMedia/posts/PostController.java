@@ -78,7 +78,8 @@ public class PostController {
             @ApiResponse(responseCode = "201", description = "Post created successfully",
                     content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class))),
             @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
-    })    @PostMapping("/{userId}")
+    })
+    @PostMapping("/{userId}")
     public ResponseEntity<Post> createPost(@PathVariable Long userId, @RequestBody Post post) {
         // Find the user by userId
         ApplicationUser user = userRepository.findById(userId)
