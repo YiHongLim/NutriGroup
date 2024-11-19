@@ -124,6 +124,16 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
+    /**
+     * Handles HTTP DELETE requests to delete a user from the system.
+     *
+     * If both parameters are null, the method will return an error message indicating invalid parameters.
+     *
+     * @param userId the ID of the user to be deleted (optional)
+     * @param username the username of the user to be deleted (optional)
+     * @return a success message if the user is deleted successfully, or an error message if no valid parameters are provided
+     */
+
     @DeleteMapping("/delete")
     public String deleteUser(@RequestParam(required = false) Long userId, @RequestParam(required = false) String username) {
         if (userId != null) {
