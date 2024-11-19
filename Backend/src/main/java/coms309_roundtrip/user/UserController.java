@@ -1,5 +1,6 @@
 package coms309_roundtrip.user;
 
+import coms309_roundtrip.socialMedia.comments.Comment;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -108,6 +109,15 @@ public class UserController {
      *
      */
 
+    @Operation(summary = "register a user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "user registered successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Comment.class))),
+            @ApiResponse(responseCode = "404", description = "user registration unsuccessful", content = @Content),
+            @ApiResponse(responseCode = "400", description = "Invalid input provided", content = @Content)
+    })
+
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(
             @RequestParam String firstName, @RequestParam String lastName,
@@ -181,6 +191,12 @@ public class UserController {
      * @param username the username of the user to be deleted (optional)
      * @return a success message if the user is deleted successfully, or an error message if no valid parameters are provided
      */
+
+    @Operation(summary = "Delete a user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "user deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "user not found")
+    })
 
     @DeleteMapping("/delete")
     public String deleteUser(@RequestParam(required = false) Long userId, @RequestParam(required = false) String username) {

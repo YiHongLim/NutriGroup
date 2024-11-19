@@ -1,6 +1,7 @@
 package coms309_roundtrip.BarcodeScanner;
 
 import coms309_roundtrip.socialMedia.comments.Comment;
+import coms309_roundtrip.socialMedia.posts.Post;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -22,13 +23,11 @@ public class BarcodeController {
         this.barcodeService = barcodeService;
     }
 
-    @Operation(summary = "Get a product by code")
+    @Operation(summary = "find food with barcode")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Found the product",
-                    content = { @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = Comment.class)) }),
-            @ApiResponse(responseCode = "404", description = "product not found",
-                    content = @Content)
+            @ApiResponse(responseCode = "201", description = "scan successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class))),
+            @ApiResponse(responseCode = "404", description = "scan unsuccessful", content = @Content)
     })
 
     @PostMapping("/scan")
