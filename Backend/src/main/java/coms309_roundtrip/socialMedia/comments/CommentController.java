@@ -4,6 +4,12 @@ import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.socialMedia.posts.PostRepository;
 import coms309_roundtrip.user.ApplicationUser;
 import coms309_roundtrip.user.UserRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +20,7 @@ import org.springframework.web.service.annotation.GetExchange;
 import java.util.List;
 
 @RestController
+@RestControllerAdvice
 @RequestMapping("/comments")
 public class CommentController {
 
@@ -28,8 +35,18 @@ public class CommentController {
         this.userRepository = userRepository;
     }
 
+    @Operation(summary = "Get a comment by postId")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Found the comment",
+            content = { @Content(mediaType = "application/json",
+            schema = @Schema(implementation = Comment.class)) }),
+            @ApiResponse(responseCode = "404", description = "Comment not found",
+            content = @Content)
+    })
     @GetMapping("/post/{postId}")
-    public ResponseEntity<List<Comment>> getCommentsByPostId(@PathVariable Long postId) {
+    public ResponseEntity<List<Comment>> getCommentsByPostId(@PathVariable Long postId,
+                                                             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Get comments by postID", required = true, content = @Content(mediaType = "application/json",
+                                                             schema = @Schema(implementation = Comment.class), examples = @ExampleObject(value = "{ \"content\": \"Great post\", \"userId\": 1"))) @RequestBody Comment comment){
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         List<Comment> comments = commentRepository.findByPost(post);
         return new ResponseEntity<>(comments, HttpStatus.OK);
