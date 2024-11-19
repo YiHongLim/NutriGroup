@@ -4,6 +4,11 @@ import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.socialMedia.posts.PostRepository;
 import coms309_roundtrip.user.ApplicationUser;
 import coms309_roundtrip.user.UserRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -27,22 +32,36 @@ public class LikeController {
         this.userRepository = userRepository;
     }
 
-    // New GET endpoint to get likes by post ID
-    @GetMapping("/post/{postId}")
+    @Operation(summary = "Get all likes by post ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Likes retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Like.class))),
+            @ApiResponse(responseCode = "404", description = "Post not found", content = @Content)
+    })    @GetMapping("/post/{postId}")
     public ResponseEntity<List<Like>> getLikesByPostId(@PathVariable Long postId) {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         List<Like> likes = likeRepository.findByPost(post);
         return new ResponseEntity<>(likes, HttpStatus.OK);
     }
 
-    // New GET endpoint to get likes by user ID
-    @GetMapping("/user/{userId}")
+    @Operation(summary = "Get all likes by user ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Likes retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Like.class))),
+            @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    })    @GetMapping("/user/{userId}")
     public ResponseEntity<List<Like>> getLikesByUserId(@PathVariable Long userId) {
         ApplicationUser user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
         List<Like> likes = likeRepository.findByUser(user);
         return new ResponseEntity<>(likes, HttpStatus.OK);
     }
 
+    @Operation(summary = "Add a like to a post")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Like added successfully"),
+            @ApiResponse(responseCode = "400", description = "User already liked this post", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Post or user not found", content = @Content)
+    })
     @PostMapping("/add/{postId}/{userId}")
     @Transactional
     public ResponseEntity<String> addLike(@PathVariable Long  postId, @PathVariable Long userId) {
@@ -59,7 +78,11 @@ public class LikeController {
         return ResponseEntity.ok("Like added");
     }
 
-
+    @Operation(summary = "Remove a like from a post")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Like removed successfully"),
+            @ApiResponse(responseCode = "404", description = "Post or like not found", content = @Content)
+    })
     @DeleteMapping("/remove/{postId}/{userId}")
     @Transactional
     public ResponseEntity<String> removeLikeFromPost(@PathVariable Long postId, @PathVariable Long userId) {
