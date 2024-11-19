@@ -47,6 +47,7 @@ dependencies {
     implementation ("com.google.zxing:core:3.4.0")
     implementation ("com.journeyapps:zxing-android-embedded:4.2.0")
     implementation ("com.squareup.okhttp3:okhttp:4.9.3")
+    implementation(files("C:\\Users\\Christian\\AppData\\Local\\Android\\Sdk\\platforms\\android-35\\android.jar"))
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

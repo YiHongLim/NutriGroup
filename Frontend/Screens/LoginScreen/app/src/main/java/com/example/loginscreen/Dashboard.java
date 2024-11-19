@@ -43,6 +43,9 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * @author Christian Ordaz, cordaz@iastate.edu
+ */
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
@@ -62,10 +65,13 @@ public class Dashboard extends AppCompatActivity {
     // for food, its a get, del, put, and post
     //private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
     private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/food";
-    //private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//info?id=11";
     //private static final String URL_JSON_ARRAY_PUT = "";
 
-
+    /**
+     * When the Dashboard Activity starts, it will first initialize all variables
+     * through a helper method, greet the  user, and get their macro goals.
+     * @param savedInstanceState
+     */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dashboard);
@@ -161,13 +167,22 @@ public class Dashboard extends AppCompatActivity {
 
     }
 
-
+    /**
+     * Helper method to check if the current time is past 6:00 PM,
+     * and sets a boolean accordingly
+     * @return true if it is past 6:00 PM, false otherwise
+     */
     private boolean isPastSixPM() {
         Calendar calendar = Calendar.getInstance();
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
         return hour >= 18; // 6 PM is hour 18
     }
 
+    /**
+     * This will send a notification to the current user
+     * if they have not made 50% progress on their calorie goal
+     * and if it is passed 6:00 PM
+     */
     private void sendProgressNotification() {
         String channelId = "progress_channel";
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -191,7 +206,8 @@ public class Dashboard extends AppCompatActivity {
     }
 
     /**
-     * get the users goal by id from the db
+     * Get the users macro goal information from the DB and sets
+     * the macro tracker's goals accordingly.
      */
     private void getGoal() {
         JsonObjectRequest goalReq = new JsonObjectRequest(
@@ -257,7 +273,11 @@ public class Dashboard extends AppCompatActivity {
     }
 
 
-    // updates when refresh
+    /**
+     * When the user clicks loads into Dashboard or clicks the Refresh button
+     * it will update the dashboard. This will set the macro totals on the tracker,
+     * and update percentages based on the macro goals.
+     */
     private void updateDashboard() {
         double calTotal = 0, proteinTotal = 0, fatTotal = 0, carbTotal = 0;
 
@@ -301,8 +321,11 @@ public class Dashboard extends AppCompatActivity {
     }
 
 
-
-    // get req for users foods
+    /**
+     * This helper method gets the food that the user has stored in their tracker.
+     * It will update the food List View to showcase each individual food, their macros,
+     * and the user can modify/delete the food.
+     */
     private void makeJsonArrayReq() {
         JsonArrayRequest jsonArrReq = new JsonArrayRequest(
                 Request.Method.GET,
@@ -369,7 +392,9 @@ public class Dashboard extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);
     }
 
-    // Init helper
+    /**
+     * Helper method to initialize most of the variables
+     */
     private void initialize() {
 
         firstName = findViewById(R.id.first_name);
