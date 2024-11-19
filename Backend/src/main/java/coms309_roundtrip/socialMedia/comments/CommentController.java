@@ -52,6 +52,13 @@ public class CommentController {
         return new ResponseEntity<>(comments, HttpStatus.OK);
     }
 
+    @Operation(summary = "Get comments by userId")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comments retrieved successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Comment.class))),
+            @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    })
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Comment>> getCommentsByUserId(@PathVariable Long userId) {
         ApplicationUser user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
@@ -59,6 +66,14 @@ public class CommentController {
         return new ResponseEntity<>(comments, HttpStatus.OK);
     }
 
+    @Operation(summary = "Add a comment to a post")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Comment added successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Comment.class))),
+            @ApiResponse(responseCode = "404", description = "Post or User not found", content = @Content),
+            @ApiResponse(responseCode = "400", description = "Invalid input provided", content = @Content)
+    })
     @PostMapping("/add/{postId}/{userId}")
     public ResponseEntity<String> addComment(@PathVariable Long postId, @PathVariable Long userId, @RequestBody Comment commentDetails) {
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
@@ -75,6 +90,13 @@ public class CommentController {
         return new ResponseEntity<>("Comment: \"" + comment.getContent() + "\" added", HttpStatus.CREATED);
     }
 
+    @Operation(summary = "Update a comment")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comment updated successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Comment.class))),
+            @ApiResponse(responseCode = "404", description = "Comment not found", content = @Content)
+    })
     @PutMapping("update/{commentId}")
     public ResponseEntity<Comment> updateComment(@PathVariable Long commentId, @RequestBody Comment commentDetails) {
         Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new RuntimeException("Comment not found"));
@@ -83,6 +105,11 @@ public class CommentController {
         return new ResponseEntity<>(comment, HttpStatus.OK);
     }
 
+    @Operation(summary = "Delete a comment")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comment deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Comment not found")
+    })
     @DeleteMapping("/delete/{commentId}")
     public ResponseEntity<String> deleteComment(@PathVariable Long commentId) {
         Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new RuntimeException("Comment not found"));

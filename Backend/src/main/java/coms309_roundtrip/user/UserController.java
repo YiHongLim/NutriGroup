@@ -1,5 +1,10 @@
 package coms309_roundtrip.user;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,14 +24,23 @@ public class UserController {
 //    @Autowired
 //    private PasswordEncoder passwordEncoder;
 
-    // List all users
+    @Operation(summary = "List all users")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Found all users",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApplicationUser.class)))
+    })
     @GetMapping()
     public ResponseEntity<List<ApplicationUser>> listAllUsers() {
         List<ApplicationUser> applicationUsers = userRepository.findAll();
         return ResponseEntity.ok(applicationUsers);
     }
 
-    // TODO: Get user by ID
+    @Operation(summary = "Get user by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApplicationUser.class))),
+            @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    })
     @GetMapping("/{id}")
     public ResponseEntity<ApplicationUser> getUserById(@PathVariable Long id) {
         Optional<ApplicationUser> user = userRepository.findById(id);
@@ -36,6 +50,12 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
+    @Operation(summary = "Get user by username")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApplicationUser.class))),
+            @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    })
     @GetMapping("/username/{username}")
     public ResponseEntity<ApplicationUser> getUserByUsername(@PathVariable String username) {
         Optional<ApplicationUser> user = Optional.ofNullable(userRepository.findByUsername(username));
@@ -45,7 +65,12 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
-    // Log in a user
+    @Operation(summary = "Log in a user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User logged in successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApplicationUser.class))),
+            @ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content)
+    })
     @GetMapping("/login")
     public ResponseEntity<ApplicationUser> loginUser(@RequestParam String username, @RequestParam String password) {
         Optional<ApplicationUser> user = Optional.ofNullable(userRepository.findByUsername(username));
@@ -112,7 +137,12 @@ public class UserController {
 
     }
 
-    // Update user details
+    @Operation(summary = "Update a user's details")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User updated successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApplicationUser.class))),
+            @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    })
     @PutMapping("edit/{id}")
     public ResponseEntity<ApplicationUser> updateUser(@PathVariable Long id, @RequestBody ApplicationUser updatedApplicationUserData) {
         Optional<ApplicationUser> existingUser = userRepository.findById(id);
