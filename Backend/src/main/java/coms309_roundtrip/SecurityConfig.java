@@ -36,6 +36,9 @@ public class SecurityConfig {
                                 .requestMatchers(new AntPathRequestMatcher("/api/barcode/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/chat/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/swagger-ui/index.html/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/swagger-ui-custom.html")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/**")).permitAll()
 
                                 .anyRequest().authenticated()
                 );

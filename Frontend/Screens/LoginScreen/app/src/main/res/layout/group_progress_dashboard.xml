@@ -22,7 +22,7 @@
             android:textSize="14sp"
             android:backgroundTint="#4B0082"
             android:textColor="#FFFFFF"
-            android:onClick="onBackButtonClick"/>
+            />
     </LinearLayout>
 
     <TextView

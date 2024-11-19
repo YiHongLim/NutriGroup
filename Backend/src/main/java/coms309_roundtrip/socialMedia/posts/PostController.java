@@ -4,6 +4,11 @@ import coms309_roundtrip.socialMedia.likes.Like;
 import coms309_roundtrip.socialMedia.likes.LikeRepository;
 import coms309_roundtrip.user.ApplicationUser;
 import coms309_roundtrip.user.UserRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,13 +31,23 @@ public class PostController {
         this.userRepository = userRepository;
     }
 
+    @Operation(summary = "Get all posts")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Posts retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class)))
+    })
     @GetMapping
     public ResponseEntity<List<Post>> getAllPosts() {
         List<Post> posts = postRepository.findAll();
         return ResponseEntity.ok(posts);
     }
 
-    // New GET endpoint to get posts by post ID
+    @Operation(summary = "Get a post by post ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Post retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class))),
+            @ApiResponse(responseCode = "404", description = "Post not found", content = @Content)
+    })
     @GetMapping("/{postId}")
     public ResponseEntity<Post> getPostById(@PathVariable Long postId) {
         Post post = postRepository.findById(postId).orElse(null);
@@ -42,8 +57,12 @@ public class PostController {
         return ResponseEntity.ok(post);
     }
 
-    // Get posts by user ID
-    @GetMapping("/user/{userId}")
+    @Operation(summary = "Get a post by post ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Post retrieved successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class))),
+            @ApiResponse(responseCode = "404", description = "Post not found", content = @Content)
+    })    @GetMapping("/user/{userId}")
     public ResponseEntity<List<Post>> getPostsByUserId(@PathVariable Long userId) {
         ApplicationUser user = userRepository.findById(userId)
             .orElseThrow(() -> new RuntimeException("User not found"));
@@ -54,8 +73,12 @@ public class PostController {
         return ResponseEntity.ok(post);
     }
 
-    // New POST endpoint to create posts by user ID
-    @PostMapping("/{userId}")
+    @Operation(summary = "Create a new post by user ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Post created successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class))),
+            @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    })    @PostMapping("/{userId}")
     public ResponseEntity<Post> createPost(@PathVariable Long userId, @RequestBody Post post) {
         // Find the user by userId
         ApplicationUser user = userRepository.findById(userId)
@@ -69,7 +92,12 @@ public class PostController {
         return new ResponseEntity<>(savedPost, HttpStatus.CREATED);
     }
 
-    @PutMapping("/{postId}")
+    @Operation(summary = "Update a post")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Post updated successfully",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = Post.class))),
+            @ApiResponse(responseCode = "404", description = "Post not found", content = @Content)
+    })
     public ResponseEntity<Post> updatePost(@PathVariable Long postId, @RequestBody Post postDetails) {
         Optional<Post> post = postRepository.findById(postId);
         if (post.isPresent()) {
@@ -83,6 +111,11 @@ public class PostController {
         }
     }
 
+    @Operation(summary = "Delete a post")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Post removed successfully"),
+            @ApiResponse(responseCode = "404", description = "Post not found", content = @Content)
+    })
     @DeleteMapping("/{postId}")
     public ResponseEntity<Post> deletePost(@PathVariable Long postId) {
         Optional<Post> post = postRepository.findById(postId);

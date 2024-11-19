@@ -23,6 +23,10 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/**
+ * Implements a Dashboard that extends the Group Dashboard to show a single group and the groups users
+ * The group users are shown in a list format and you are able to view their profile straight from this page.
+ */
 public class SingleGroupDashboard extends AppCompatActivity implements WebSocketListener {
 
     private TextView groupNameText, groupCaloriesText, groupProteinText, groupCarbsText, groupFatText, membersHeader;
@@ -35,6 +39,11 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
     //private static final String GETUSERS = "http://coms-3090-071.class.las.iastate.edu:8080/users
 
 
+    /**
+     * Creates the layout of the page using savedInstanceState if something goes wrong, and initializing
+     * all the values with the XML files.
+     * @param savedInstanceState
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,6 +65,11 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         getUsers();
 
         backButton.setOnClickListener(new View.OnClickListener() {
+
+            /**
+             * if the back button is pressed, it will return the user to the group dashboard
+             * @param view the current view.
+             */
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(SingleGroupDashboard.this, GroupDashboard.class);
@@ -64,6 +78,10 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         });
 
         groupDashboardButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * if the groupDashboard button is pressed, it brings you to the group dashboard.
+             * @param view the current view.
+             */
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(SingleGroupDashboard.this, SingleGroupDashboard.class);
@@ -72,6 +90,10 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         });
 
         groupProgressDashboardButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * if the group progress button is pressed, it brings you to the group Progress Dashboard.
+             * @param view the current view.
+             */
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(SingleGroupDashboard.this, GroupProgressDashboard.class);
@@ -80,6 +102,11 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         });
 
         chatButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * if the chat button is pressed, it brings you to the chat page and connects you to the
+             * WebSocketManager.
+             * @param view the current view.
+             */
             @Override
             public void onClick(View view) {
 
@@ -97,6 +124,11 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
 
     }
 
+
+    /**
+     * Uses a GET REQ through a JSON array to get a list of users that fills the Listview the page has associated
+     * with.
+     */
     private void getUsers() {
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
@@ -142,6 +174,10 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         Volley.newRequestQueue(this).add(jsonArrayRequest);
     }
 
+    /**
+     * Updates the group totals for calories, protein, carbs, and fat by calculating the total of all users
+     * in the group and setting the text to the value.
+     */
     private void updateGroupTotals() {
         int totalCalories = 0;
         int totalProtein = 0;
@@ -161,21 +197,39 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         groupFatText.setText("Total Fat: " + totalFat + " g");
     }
 
+    /**
+     * placement method for onWebSocketOpen
+     * @param handshakedata Information about the server handshake.
+     */
     @Override
     public void onWebSocketOpen(ServerHandshake handshakedata) {
 
     }
 
+    /**
+     * placement method for onWebSocketMessage
+     * @param message The received WebSocket message.
+     */
     @Override
     public void onWebSocketMessage(String message) {
 
     }
 
+    /**
+     * Placement method for onWebSocketClose
+     * @param code   The status code indicating the reason for closure.
+     * @param reason A human-readable explanation for the closure.
+     * @param remote Indicates whether the closure was initiated by the remote endpoint.
+     */
     @Override
     public void onWebSocketClose(int code, String reason, boolean remote) {
 
     }
 
+    /**
+     * placement method for onWebSocketError
+     * @param ex The exception that describes the error.
+     */
     @Override
     public void onWebSocketError(Exception ex) {
 

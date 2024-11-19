@@ -58,7 +58,7 @@ public class FoodController
     @PutMapping("/edit/{id}")
     public ResponseEntity<Food> updateFood
             (@PathVariable long id, @RequestParam int calories,
-             @RequestParam int protein, @RequestParam int fat,
+                   @RequestParam int protein, @RequestParam int fat,
              @RequestParam int carbohydrates, @RequestParam int servingSize,
              @RequestParam String name)
     {

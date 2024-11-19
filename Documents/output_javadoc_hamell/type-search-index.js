@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"com.example.loginscreen","l":"GroupObject"},{"p":"com.example.loginscreen","l":"RegisterScreen"},{"p":"com.example.loginscreen","l":"SingleGroupDashboard"}];updateSearchResults();
