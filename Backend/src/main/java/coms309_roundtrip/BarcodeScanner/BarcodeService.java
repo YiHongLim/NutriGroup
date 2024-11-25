@@ -1,26 +1,40 @@
 package coms309_roundtrip.BarcodeScanner;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.HttpClientErrorException;
 
 @Service
 public class BarcodeService {
 
+    private static final String API_URL = "https://world.openfoodfacts.org/api/v0/product/";
+
     public boolean validateBarcode(Barcode barcode) {
-        // A basic validation checking for 12-digit EAN format
-        String barcodePattern = "\\d{12}";
+        String barcodePattern = "\\d{12}"; // 12-digit EAN format
         return barcode.getCode().matches(barcodePattern);
     }
 
-    // Method to retrieve product details based on the barcode
     public String getProductDetails(Barcode barcode) {
-        String code = barcode.getCode();
-
-        if (code.startsWith("123456")) {
-            return "Product Name: Example Product A, Category: Electronics";
-        } else if (code.startsWith("654321")) {
-            return "Product Name: Example Product B, Category: Grocery";
-        } else {
-            return null;  // Product not found
+        RestTemplate restTemplate = new RestTemplate();
+        String url = API_URL + barcode.getCode() + ".json";
+        try {
+            String jsonResponse = restTemplate.getForObject(url, String.class);
+            assert jsonResponse != null;
+            return parseProductDetails(jsonResponse);
+        } catch (HttpClientErrorException e) {
+            return "Product not found or invalid barcode.";
         }
     }
+
+    private String parseProductDetails(String jsonResponse) {
+        // Basic JSON parsing (you can use a library like Jackson or Gson for structured parsing)
+        if (jsonResponse.contains("\"status\":1")) { // Check if product exists
+            int start = jsonResponse.indexOf("\"product_name\":\"") + 16;
+            int end = jsonResponse.indexOf("\"", start);
+            String productName = jsonResponse.substring(start, end);
+            return "Product found: " + productName;
+        }
+        return "Product details unavailable.";
+    }
+    
 }
