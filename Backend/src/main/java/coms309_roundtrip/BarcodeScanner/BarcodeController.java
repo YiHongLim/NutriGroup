@@ -1,5 +1,10 @@
 package coms309_roundtrip.BarcodeScanner;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import coms309_roundtrip.FoodTable.Food;
+import coms309_roundtrip.FoodTable.FoodRepository;
 import coms309_roundtrip.socialMedia.comments.Comment;
 import coms309_roundtrip.socialMedia.posts.Post;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,6 +17,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/barcode")
 public class BarcodeController {
@@ -19,8 +27,11 @@ public class BarcodeController {
     private final BarcodeService barcodeService;
 
     @Autowired
-    public BarcodeController(BarcodeService barcodeService) {
+    private final FoodRepository foodRepository;
+
+    public BarcodeController(BarcodeService barcodeService, FoodRepository foodRepository) {
         this.barcodeService = barcodeService;
+        this.foodRepository = foodRepository;
     }
 
     @Operation(summary = "find food with barcode")
@@ -31,14 +42,64 @@ public class BarcodeController {
     })
 
     @PostMapping("/scan")
-    public ResponseEntity<String> scanBarcode(@RequestBody String barcodeData) {
-        Barcode barcode = new Barcode(barcodeData);
-        boolean isValid = barcodeService.validateBarcode(barcode);
+    public ResponseEntity<String> scanBarcode(@RequestBody Barcode barcode) {
 
-        if (isValid) {
-            return ResponseEntity.ok("Barcode is valid: " + barcode.getCode());
-        } else {
+        if (barcode == null || barcode.getCode() == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Error: Barcode is null or invalid.");
+        }
+
+        System.out.println("Received barcode: " + barcode.getCode());
+
+        boolean isValid = barcodeService.validateBarcode(barcode);
+        if (!isValid) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid barcode format.");
+        }
+
+        String productDetails = barcodeService.getProductDetails(barcode);
+        if (productDetails == null || productDetails.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Error: Product details not found.");
+        }
+
+        System.out.println("Product details string: " + productDetails);
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        try {
+            JsonNode jsonNode = objectMapper.readTree(productDetails);
+
+            if (jsonNode.get("name") == null) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body("Error: Missing product name.");
+            }
+
+            String name = jsonNode.get("name").asText();
+            int calories = jsonNode.has("calories") ? jsonNode.get("calories").asInt(0) : 0;
+            int protein = jsonNode.has("protein") ? jsonNode.get("protein").asInt(0) : 0;
+            int fat = jsonNode.has("fat") ? jsonNode.get("fat").asInt(0) : 0;
+            int carbohydrates = jsonNode.has("carbohydrates") ? jsonNode.get("carbohydrates").asInt(0) : 0;
+            int servingSize = jsonNode.has("servingSize") ? jsonNode.get("servingSize").asInt(1) : 1;
+
+            Food food = new Food();
+
+            food.setName(name != null ? name : "Unknown Product");
+            food.setCalories(calories);
+            food.setProtein(protein);
+            food.setFat(fat);
+            food.setCarbohydrates(carbohydrates);
+            food.setServingSize(servingSize);
+
+            foodRepository.save(food);
+
+            return ResponseEntity.ok("Product added: " + food.getName() + "\nid: " + food.getId());
+
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Error: Invalid product detail format.");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error: Failed to process product details.");
         }
     }
 
