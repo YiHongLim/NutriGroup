@@ -26,17 +26,15 @@ public class MikhailMcDadeSystemTest {
 
     @Test
     public void getAllFoodTest() {
-        // Send request and receive response
+
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .when()
                 .get("/food");
 
-        // Check status code
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
 
-        // Additional checks can be added to validate the response body if needed
     }
 
     @Test
