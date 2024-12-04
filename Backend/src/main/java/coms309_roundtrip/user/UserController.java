@@ -1,5 +1,6 @@
 package coms309_roundtrip.user;
 
+import coms309_roundtrip.socialMedia.comments.Comment;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -90,6 +91,33 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
     }
 
+    /**
+     * Handles HTTP POST requests to register a new user in the system.
+     *
+     * This method accepts user details, checks if a username based on the
+     * concatenation of last name and first name already exists, and if not,
+     * creates a new user and saves it to the repository.
+     *
+     * @param firstName the first name of the user to be registered (required)
+     * @param lastName the last name of the user to be registered (required)
+     * @param password the password for the user account (required)
+     * @param email the email address of the user to be registered (required)
+     * @return a {@link ResponseEntity} containing:
+     *
+     * A success message and the ID of the newly registered user if registration is successful
+     * A bad request message if the username is already in use
+     *
+     */
+
+    @Operation(summary = "register a user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "user registered successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = Comment.class))),
+            @ApiResponse(responseCode = "404", description = "user registration unsuccessful", content = @Content),
+            @ApiResponse(responseCode = "400", description = "Invalid input provided", content = @Content)
+    })
+
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(
             @RequestParam String firstName, @RequestParam String lastName,
@@ -163,6 +191,12 @@ public class UserController {
      * @param username the username of the user to be deleted (optional)
      * @return a success message if the user is deleted successfully, or an error message if no valid parameters are provided
      */
+
+    @Operation(summary = "Delete a user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "user deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "user not found")
+    })
 
     @DeleteMapping("/delete")
     public String deleteUser(@RequestParam(required = false) Long userId, @RequestParam(required = false) String username) {
