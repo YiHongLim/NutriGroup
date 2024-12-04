@@ -34,7 +34,6 @@ public class MikhailMcDadeSystemTest {
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
-
     }
 
     @Test
