@@ -2,50 +2,65 @@ package myapp;
 
 import myapp.Controller.StringController;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.test.web.servlet.MockMvc;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.http.ResponseEntity;
+import myapp.Model.StringEntity;
+import org.springframework.test.context.junit4.SpringRunner;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+@RunWith(SpringRunner.class)
 @WebMvcTest(StringController.class)
 public class MikhailSystemTest {
 
     @Autowired
-    private MockMvc mockMvc;
+    private TestRestTemplate restTemplate;
 
     @Test
-    public void testComplexDataSubmission() throws Exception {
+    public void testReverseString() {
+        String requestBody = "hello";
+        ResponseEntity<StringEntity[]> response = restTemplate.postForEntity(
+                "/reverse", requestBody, StringEntity[].class);
 
-        mockMvc.perform(MockMvcRequestBuilders.post("/submit")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"key\": \"value\"}"))
-                .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.jsonPath("$.response").value("expectedValue"));
+        assertThat(response.getBody()).isNotEmpty();
+        assertThat(response.getBody()[0].getData()).isEqualTo("olleh");
     }
 
     @Test
-    public void testPageRenderingAndContent() throws Exception {
-        
-        mockMvc.perform(MockMvcRequestBuilders.get("/page"))
-                .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content().string(org.hamcrest.Matchers.containsString("Expected Page Content")));
+    public void testCapitalizeString() {
+        String requestBody = "hello";
+        ResponseEntity<StringEntity[]> response = restTemplate.postForEntity(
+                "/capitalize", requestBody, StringEntity[].class);
+
+        assertThat(response.getBody()).isNotEmpty();
+        assertThat(response.getBody()[0].getData()).isEqualTo("HELLO");
     }
 
     @Test
-    public void testDatabaseInteraction() throws Exception {
+    public void testReverseStringMultipleEntries() {
+        String requestBody1 = "apple";
+        String requestBody2 = "banana";
 
-        mockMvc.perform(MockMvcRequestBuilders.get("/data"))
-                .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.jsonPath("$.dataList[0].name").value("John"));
+        restTemplate.postForEntity("/reverse", requestBody1, StringEntity[].class);
+        restTemplate.postForEntity("/reverse", requestBody2, StringEntity[].class);
+
+        ResponseEntity<StringEntity[]> response = restTemplate.getForEntity("/reverse", StringEntity[].class);
+
+        assertThat(response.getBody()).hasSizeGreaterThan(1);
     }
 
     @Test
-    public void testAuthorizationAndAccessControl() throws Exception {
+    public void testCapitalizeStringDatabaseCheck() {
+        String requestBody = "world";
+        restTemplate.postForEntity("/capitalize", requestBody, StringEntity[].class);
 
-        mockMvc.perform(MockMvcRequestBuilders.get("/protected-resource")
-                        .header("Authorization", "Bearer sampleToken"))
-                .andExpect(MockMvcResultMatchers.status().isForbidden());
+        ResponseEntity<StringEntity[]> response = restTemplate.getForEntity("/capitalize", StringEntity[].class);
+
+        assertThat(response.getBody()).isNotEmpty();
+        assertThat(response.getBody()[0].getData()).isEqualTo("WORLD");
     }
 }
+

@@ -36,6 +36,8 @@ public class SecurityConfig {
                                 .requestMatchers(new AntPathRequestMatcher("/api/barcode/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/chat/**")).permitAll()
                                 .requestMatchers(new AntPathRequestMatcher("/posts/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/LiquidTable/**")).permitAll()
+                                .requestMatchers(new AntPathRequestMatcher("/addFriend/**")).permitAll()
 
                                 .anyRequest().authenticated()
                 );
