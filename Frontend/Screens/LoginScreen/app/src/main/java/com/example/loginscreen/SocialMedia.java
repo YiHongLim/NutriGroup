@@ -207,39 +207,5 @@ public class SocialMedia extends AppCompatActivity{
         adapter = new PostListAdapter(this, new ArrayList<>(), userOwned);
     }
 
-    /*
 
-
-
-    private void initializeWebSocket() {
-        URI uri = URI.create("ws://your_websocket_server_url");  // Replace with your server URL
-        webSocketClient = new WebSocketClient(uri) {
-            @Override
-            public void onOpen(ServerHandshake handshakedata) {
-                Log.d("WebSocket", "Connected to notification server");
-            }
-
-            @Override
-            public void onMessage(String message) {
-                runOnUiThread(() -> showNotification(message));
-            }
-
-            @Override
-            public void onClose(int code, String reason, boolean remote) {
-                Log.d("WebSocket", "Connection closed");
-            }
-
-            @Override
-            public void onError(Exception ex) {
-                Log.e("WebSocket", "Error: " + ex.getMessage());
-            }
-        };
-        webSocketClient.connect();
-    }
-
-    private void showNotification(String message) {
-        Toast.makeText(SocialMedia.this, message, Toast.LENGTH_SHORT).show();
-        // Alternatively, update a TextView or ListView with the message
-    }
-    */
 }
