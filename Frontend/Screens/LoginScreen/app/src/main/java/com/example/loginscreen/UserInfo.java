@@ -251,7 +251,7 @@ public class UserInfo extends AppCompatActivity {
         post = findViewById(R.id.add_post);
         userPostList = findViewById(R.id.post_list);
 
-        adapter = new PostListAdapter(getApplicationContext(), new ArrayList<>(), userOwned);
+        adapter = new PostListAdapter(this, new ArrayList<>(), userOwned);
     }
 
 
