@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AddFood.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">AddFood.java</span></div><h1>AddFood.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+import android.content.Intent;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import org.json.JSONException;
+import org.json.JSONObject;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+import java.util.Map;
+
+<span class="nc" id="L23">public class AddFood extends AppCompatActivity {</span>
+
+    Button goBack, add;
+    EditText name, cal, pro, carb, fat, serv;
+<span class="nc" id="L27">    String URL_JSON_ARRAY_POST = &quot;https://coms-3090-071.class.las.iastate.edu/food/new&quot;;</span>
+    private String jsonBody;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L32">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L33">        setContentView(R.layout.add_food);</span>
+<span class="nc" id="L34">        initialize();</span>
+
+<span class="nc" id="L36">        goBack.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L39">                startActivity(new Intent(AddFood.this, Dashboard.class));</span>
+<span class="nc" id="L40">            }</span>
+        });
+
+<span class="nc" id="L43">        add.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc bnc" id="L46" title="All 2 branches missed.">                if (name.getText().toString().isEmpty() ||</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">                        cal.getText().toString().isEmpty() ||</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">                        pro.getText().toString().isEmpty() ||</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">                        carb.getText().toString().isEmpty() ||</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">                        fat.getText().toString().isEmpty() ||</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">                        serv.getText().toString().isEmpty()) {</span>
+<span class="nc" id="L52">                    Toast.makeText(getApplicationContext(), &quot;At least one field is empty&quot;, Toast.LENGTH_LONG).show();</span>
+                } else {
+                    try {
+                        // Parse inputs and ensure they're correct types
+<span class="nc" id="L56">                        String foodName = name.getText().toString();</span>
+<span class="nc" id="L57">                        int calories = Integer.parseInt(cal.getText().toString());   // Parse as int</span>
+<span class="nc" id="L58">                        int protein = Integer.parseInt(pro.getText().toString());   // Parse as int</span>
+<span class="nc" id="L59">                        int carbohydrates = Integer.parseInt(carb.getText().toString()); // Parse as int</span>
+<span class="nc" id="L60">                        int fats = Integer.parseInt(fat.getText().toString());      // Parse as int</span>
+<span class="nc" id="L61">                        int servingSize = Integer.parseInt(serv.getText().toString()); // Parse as int</span>
+
+                        // Create a JSON object with the appropriate types
+<span class="nc" id="L64">                        JSONObject postObj = new JSONObject();</span>
+<span class="nc" id="L65">                        postObj.put(&quot;name&quot;, foodName);</span>
+<span class="nc" id="L66">                        postObj.put(&quot;calories&quot;, calories);           // int type</span>
+<span class="nc" id="L67">                        postObj.put(&quot;carbohydrates&quot;, carbohydrates); // int type</span>
+<span class="nc" id="L68">                        postObj.put(&quot;protein&quot;, protein);             // int type</span>
+<span class="nc" id="L69">                        postObj.put(&quot;fat&quot;, fats);                    // int type</span>
+<span class="nc" id="L70">                        postObj.put(&quot;servingSize&quot;, servingSize);     // int type</span>
+
+                        // Convert the JSONObject to a string
+                        // Call the method to send the JSON request as a string
+<span class="nc" id="L74">                        makeJsonReq(postObj);</span>
+
+<span class="nc" id="L76">                    } catch (NumberFormatException e) {</span>
+                        // Show an error if there's an issue with number formatting
+<span class="nc" id="L78">                        Toast.makeText(getApplicationContext(), &quot;Please enter valid numbers for the macros&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L79">                    } catch (JSONException e) {</span>
+<span class="nc" id="L80">                        throw new RuntimeException(e);</span>
+<span class="nc" id="L81">                    }</span>
+                }
+<span class="nc" id="L83">            }</span>
+        });
+<span class="nc" id="L85">    }</span>
+
+
+    private void makeJsonReq(JSONObject postBody) {
+
+<span class="nc" id="L90">        JsonObjectRequest request = new JsonObjectRequest(</span>
+                Request.Method.POST,
+                URL_JSON_ARRAY_POST,
+                postBody,
+<span class="nc" id="L94">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L97">                        Log.d(&quot;Volley Response&quot;, response.toString());</span>
+<span class="nc" id="L98">                        Toast.makeText(getApplicationContext(), &quot;Item added successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L99">                        startActivity(new Intent(AddFood.this, Dashboard.class));</span>
+<span class="nc" id="L100">                    }</span>
+                },
+<span class="nc" id="L102">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L105">                        Log.e(&quot;Volley Error&quot;, error.toString());</span>
+<span class="nc" id="L106">                        Toast.makeText(getApplicationContext(), &quot;Error adding food item: &quot; + error.toString(), Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L107">                    }</span>
+                }
+<span class="nc" id="L109">        ) {</span>
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L112">                HashMap&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L113">                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="nc" id="L114">                return headers;</span>
+
+            }
+
+        };
+<span class="nc" id="L119">        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);</span>
+<span class="nc" id="L120">    }</span>
+
+
+
+    private void initialize() {
+<span class="nc" id="L125">        goBack = findViewById(R.id.go_back_button);</span>
+<span class="nc" id="L126">        add = findViewById(R.id.add_food_button);</span>
+<span class="nc" id="L127">        name = findViewById(R.id.food_name);</span>
+<span class="nc" id="L128">        cal = findViewById(R.id.user_calories);</span>
+<span class="nc" id="L129">        pro = findViewById(R.id.user_protein);</span>
+<span class="nc" id="L130">        carb = findViewById(R.id.user_carbs);</span>
+<span class="nc" id="L131">        fat = findViewById(R.id.user_fat);</span>
+<span class="nc" id="L132">        serv = findViewById(R.id.serving_size);</span>
+<span class="nc" id="L133">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>
