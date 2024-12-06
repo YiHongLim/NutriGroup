@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SocialMedia.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">SocialMedia.java</span></div><h1>SocialMedia.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import android.widget.ImageView;
+import android.widget.Toast;
+import android.widget.ListView;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+
+<span class="fc" id="L43">public class SocialMedia extends AppCompatActivity{</span>
+
+    private ImageButton notiButton, dmButton;
+    private ListView postList;
+    private Button social, group, dashboard, profile, refresh, delete;
+    private WebSocketClient webSocketClient;
+
+<span class="fc" id="L50">    private String userId = UserSessionSingleton.getInstance().getUserId();</span>
+
+    private PostListAdapter adapter;
+
+    //private static final String URL_JSON_ARRAY = &quot;https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/post&quot;;
+<span class="fc" id="L55">    private String URL_JSON_ARRAY = &quot;http://coms-3090-071.class.las.iastate.edu:8080/posts&quot;;</span>
+<span class="fc" id="L56">    private boolean userOwned = false;</span>
+
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L59">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L60">        setContentView(R.layout.social_media);</span>
+<span class="fc" id="L61">        initialize();</span>
+        //initializeWebSocket();
+
+<span class="fc" id="L64">        postList.setAdapter(adapter);</span>
+
+        // get all posts
+<span class="fc" id="L67">        getPosts();</span>
+
+
+        // on clicks
+<span class="fc" id="L71">        social.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L74">                refresh();</span>
+<span class="nc" id="L75">            }</span>
+        });
+
+<span class="fc" id="L78">        refresh.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L81">                refresh();</span>
+<span class="nc" id="L82">            }</span>
+        });
+
+<span class="fc" id="L85">        dashboard.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L88">                startActivity(new Intent(SocialMedia.this, Dashboard.class));</span>
+<span class="nc" id="L89">            }</span>
+        });
+
+<span class="fc" id="L92">        profile.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L95">                startActivity(new Intent(SocialMedia.this, UserInfo.class));</span>
+<span class="nc" id="L96">            }</span>
+        });
+
+<span class="fc" id="L99">        group.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L102">                startActivity(new Intent(SocialMedia.this, GroupDashboard.class));</span>
+<span class="nc" id="L103">            }</span>
+        });
+
+<span class="fc" id="L106">    }</span>
+
+    private void refresh() {
+<span class="nc" id="L109">        getPosts();</span>
+<span class="nc" id="L110">    }</span>
+
+    // get method to get all posts (might need one for following
+    private void getPosts() {
+<span class="fc" id="L114">        JsonArrayRequest jsonArrayReq = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                URL_JSON_ARRAY,
+                null,
+<span class="fc" id="L118">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="fc" id="L121">                        Log.d(&quot;Volley Response: &quot;, response.toString());</span>
+
+<span class="fc" id="L123">                        adapter.clear();</span>
+
+                        // loop that iterates through each response
+<span class="fc bfc" id="L126" title="All 2 branches covered.">                        for (int i = 0; i &lt; response.length(); i++) {</span>
+                            try {
+<span class="fc" id="L128">                                JSONObject jsonObject = response.getJSONObject(i);</span>
+
+
+<span class="fc" id="L131">                                String username = jsonObject.getString(&quot;username&quot;);</span>
+<span class="fc" id="L132">                                String caption = jsonObject.getString(&quot;content&quot;);</span>
+<span class="fc" id="L133">                                String imageUrl = jsonObject.getString(&quot;imageUrl&quot;);</span>
+<span class="fc" id="L134">                                int likes = Integer.parseInt(jsonObject.getString(&quot;likeCount&quot;));</span>
+
+
+
+<span class="fc" id="L138">                                int comments = Integer.parseInt(jsonObject.getString(&quot;commentCount&quot;));</span>
+<span class="fc" id="L139">                                long id = Long.parseLong(jsonObject.getString(&quot;id&quot;));</span>
+
+
+<span class="fc" id="L142">                                JSONObject userObject = jsonObject.optJSONObject(&quot;user&quot;);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">                                if (userObject != null) {</span>
+<span class="nc" id="L144">                                    String user = userObject.optString(&quot;id&quot;);</span>
+
+                                    // Compare userId with the session's userId
+<span class="nc bnc" id="L147" title="All 2 branches missed.">                                    if (user.equals(UserSessionSingleton.getInstance().getUserId())) {</span>
+<span class="nc" id="L148">                                        UserSessionSingleton.getInstance().setPostId(String.valueOf(id));</span>
+                                    }
+                                }
+
+<span class="fc" id="L152">                                PostItemObject postItem = new PostItemObject(id, username, caption, likes, comments, imageUrl);</span>
+<span class="fc" id="L153">                                adapter.add(postItem);</span>
+
+
+<span class="nc" id="L156">                            } catch (JSONException e) {</span>
+<span class="nc" id="L157">                                e.printStackTrace();</span>
+<span class="fc" id="L158">                            }</span>
+                        }
+<span class="fc" id="L160">                    }</span>
+                },
+<span class="fc" id="L162">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L165">                        Log.e(&quot;Volley Error: &quot;, error.toString());</span>
+<span class="nc" id="L166">                    }</span>
+                }
+<span class="fc" id="L168">        ) {</span>
+            @Override
+            public Map&lt;String, String&gt; getHeaders() {
+<span class="fc" id="L171">                Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+//                headers.put(&quot;Authorization&quot;, &quot;Bearer YOUR_ACCESS_TOKEN&quot;);
+//                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);
+<span class="fc" id="L174">                return headers;</span>
+            }
+
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L179">                Map&lt;String, String&gt; params = new HashMap&lt;&gt;();</span>
+//                params.put(&quot;param1&quot;, &quot;value1&quot;);
+//                params.put(&quot;param2&quot;, &quot;value2&quot;);
+<span class="nc" id="L182">                return params;</span>
+            }
+        };
+<span class="fc" id="L185">        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);</span>
+<span class="fc" id="L186">    }</span>
+
+
+
+    /**
+     * method to initialize all variables
+     */
+    private void initialize() {
+<span class="fc" id="L194">        notiButton = findViewById(R.id.notification_button);</span>
+<span class="fc" id="L195">        dmButton = findViewById(R.id.dm_button);</span>
+
+<span class="fc" id="L197">        postList = findViewById(R.id.list);</span>
+
+<span class="fc" id="L199">        social = findViewById(R.id.social);</span>
+<span class="fc" id="L200">        group = findViewById(R.id.group);</span>
+<span class="fc" id="L201">        dashboard = findViewById(R.id.dash);</span>
+<span class="fc" id="L202">        profile = findViewById(R.id.profile);</span>
+<span class="fc" id="L203">        refresh = findViewById(R.id.refresh);</span>
+
+<span class="fc" id="L205">        delete = findViewById(R.id.delete);</span>
+
+<span class="fc" id="L207">        adapter = new PostListAdapter(this, new ArrayList&lt;&gt;(), userOwned);</span>
+<span class="fc" id="L208">    }</span>
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PostListAdapter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">PostListAdapter.java</span></div><h1>PostListAdapter.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.app.Activity;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.ImageRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+
+
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+<span class="fc" id="L44">public class PostListAdapter extends ArrayAdapter&lt;PostItemObject&gt; {</span>
+
+    private List&lt;PostItemObject&gt; posts;
+    private Context context;
+<span class="fc" id="L48">    private boolean likeClicked = false;</span>
+    private boolean userOwned;
+<span class="fc" id="L50">    private String URL_DEL_POST = &quot;&quot;;</span>
+<span class="fc" id="L51">    private String username = UserSessionSingleton.getInstance().getUsername();</span>
+
+    private static final String CHANNEL_ID = &quot;like_channel&quot;;
+    private WebSocketClient webSocketClient;
+    private static final String WEBSOCKET_URL = &quot;ws://coms-3090-071.class.las.iastate.edu:8080/notification/johndoe&quot;;
+
+    /**
+     * Constructer for PostListAdapter
+     * @param context
+     * @param posts
+     */
+    public PostListAdapter(Context context, List&lt;PostItemObject&gt; posts, boolean userOwned) {
+<span class="fc" id="L63">        super(context, 0, posts);</span>
+<span class="fc" id="L64">        this.posts = posts;</span>
+<span class="fc" id="L65">        this.context = context;</span>
+<span class="fc" id="L66">        this.userOwned = userOwned;</span>
+<span class="fc" id="L67">        createNotificationChannel();</span>
+<span class="fc" id="L68">        initWebSocket();</span>
+
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU) {</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">            if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS)</span>
+                    != PackageManager.PERMISSION_GRANTED) {
+
+                // Show a permission request dialog to the user
+<span class="fc" id="L75">                ActivityCompat.requestPermissions((Activity) context,</span>
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                        100); // 100 is the request code, you can choose any unique code here
+            }
+        }
+<span class="fc" id="L80">    }</span>
+
+
+    // Initialize WebSocket connection
+    private void initWebSocket() {
+        try {
+<span class="fc" id="L86">            URI uri = new URI(WEBSOCKET_URL);</span>
+<span class="fc" id="L87">            webSocketClient = new WebSocketClient(uri) {</span>
+                @Override
+                public void onOpen(ServerHandshake handshakedata) {
+
+<span class="fc" id="L91">                }</span>
+
+                @Override
+                public void onMessage(String message) {
+<span class="nc" id="L95">                    handleIncomingNotification(message);</span>
+<span class="nc" id="L96">                }</span>
+
+                @Override
+                public void onClose(int code, String reason, boolean remote) {
+<span class="nc" id="L100">                }</span>
+
+                @Override
+                public void onError(Exception ex) {
+<span class="nc" id="L104">                    ex.printStackTrace();</span>
+<span class="nc" id="L105">                }</span>
+            };
+
+<span class="fc" id="L108">            webSocketClient.connect();</span>
+<span class="nc" id="L109">        } catch (URISyntaxException e) {</span>
+<span class="nc" id="L110">            e.printStackTrace();</span>
+<span class="fc" id="L111">        }</span>
+<span class="fc" id="L112">    }</span>
+
+    // Handle incoming messages and trigger notifications
+    private void handleIncomingNotification(String message) {
+<span class="nc" id="L116">        Log.d(&quot;Notification&quot;, &quot;Received message: &quot; + message);</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">        if (message.contains(&quot;Like Sent&quot;)) {</span>
+<span class="nc" id="L118">            sendLikeNotification(message);</span>
+<span class="nc" id="L119">            Log.d(&quot;Notification&quot;, &quot;check&quot;);</span>
+        }
+        else{
+<span class="nc" id="L122">            message = &quot;Like Sent!&quot;;</span>
+        }
+<span class="nc" id="L124">    }</span>
+
+    // Send a notification to the user when a message is received via WebSocket
+    private void sendLikeNotification(String message) {
+<span class="nc bnc" id="L128" title="All 2 branches missed.">        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {</span>
+<span class="nc" id="L129">            NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)</span>
+<span class="nc" id="L130">                    .setContentTitle(&quot;Like Notification&quot;)</span>
+<span class="nc" id="L131">                    .setContentText(message)</span>
+<span class="nc" id="L132">                    .setPriority(NotificationCompat.PRIORITY_HIGH)</span>
+<span class="nc" id="L133">                    .setAutoCancel(true)</span>
+<span class="nc" id="L134">                    .setSmallIcon(android.R.drawable.ic_dialog_info);</span>
+
+<span class="nc" id="L136">            NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);</span>
+<span class="nc" id="L137">            notificationManager.notify((int) System.currentTimeMillis(), builder.build());</span>
+<span class="nc" id="L138">        } else {</span>
+<span class="nc" id="L139">            Log.d(&quot;Notification&quot;, &quot;failed&quot;);</span>
+        }
+<span class="nc" id="L141">    }</span>
+
+
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+        // Get the post data for the post in this position
+<span class="fc" id="L146">        PostItemObject post = getItem(position);</span>
+
+        // Check if an existing view is being reused, otherwise inflate the view
+<span class="fc bfc" id="L149" title="All 2 branches covered.">        if(convertView == null) {</span>
+<span class="fc" id="L150">            convertView = LayoutInflater.from(getContext()).inflate(R.layout.post_list_layout, parent, false);</span>
+        }
+
+<span class="fc" id="L153">        TextView like_count = convertView.findViewById(R.id.like_amount);</span>
+<span class="fc" id="L154">        TextView comment_count = convertView.findViewById(R.id.comment_amount);</span>
+<span class="fc" id="L155">        TextView postUsername = convertView.findViewById(R.id.username);</span>
+<span class="fc" id="L156">        TextView post_caption = convertView.findViewById(R.id.caption);</span>
+<span class="fc" id="L157">        Button likeButton = convertView.findViewById(R.id.like_button);</span>
+<span class="fc" id="L158">        Button commentButton = convertView.findViewById(R.id.comment_button);</span>
+<span class="fc" id="L159">        ImageView image = convertView.findViewById(R.id.post_image);</span>
+<span class="fc" id="L160">        Button delete = convertView.findViewById(R.id.delete);</span>
+
+
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">        assert post != null;</span>
+
+
+
+        // Populate the data
+<span class="fc" id="L168">        like_count.setText(String.valueOf(post.getLikes()));</span>
+<span class="fc" id="L169">        comment_count.setText(String.valueOf(post.getComments()));</span>
+<span class="fc" id="L170">        postUsername.setText(post.getPostUsername());</span>
+<span class="fc" id="L171">        post_caption.setText(post.getCaption());</span>
+
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        if(!userOwned) {</span>
+<span class="fc" id="L174">            delete.setVisibility(View.INVISIBLE);</span>
+        }
+
+        /**
+         * make method to determine whether to show delete button
+         */
+<span class="fc" id="L180">        String url = post.getImageUrl();</span>
+
+        // method to set image
+<span class="fc" id="L183">        ImageRequest imageRequest = new ImageRequest(</span>
+                url,
+<span class="fc" id="L185">                new Response.Listener&lt;Bitmap&gt;() {</span>
+                    @Override
+                    public void onResponse(Bitmap response) {
+<span class="fc" id="L188">                        image.setImageBitmap(response);</span>
+<span class="fc" id="L189">                    }</span>
+                },
+                0,
+                0,
+                ImageView.ScaleType.FIT_XY,
+                Bitmap.Config.RGB_565,
+<span class="fc" id="L195">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L198">                        Log.e(&quot;Volley Error&quot;, error.toString());</span>
+<span class="nc" id="L199">                    }</span>
+                }
+        );
+
+<span class="fc" id="L203">        VolleySingleton.getInstance(getContext()).addToRequestQueue(imageRequest);</span>
+
+        // On click listeners for add and comment
+<span class="fc" id="L206">        likeButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+                // URL for the POST and DELETE requests, assuming postId and userId are available
+<span class="nc" id="L210">                long postId = post.getPostId();</span>
+<span class="nc" id="L211">                String userId = UserSessionSingleton.getInstance().getUserId();</span>
+<span class="nc" id="L212">                String URL_POST_REQ = &quot;http://coms-3090-071.class.las.iastate.edu:8080/likes/add/&quot; + postId + &quot;/&quot; + userId;</span>
+<span class="nc" id="L213">                String URL_DELETE_REQ = &quot;http://coms-3090-071.class.las.iastate.edu:8080/likes/remove/&quot; + postId + &quot;/&quot; + userId;</span>
+
+                // Check if the post has been liked
+<span class="nc bnc" id="L216" title="All 2 branches missed.">                if (!likeClicked) {</span>
+                    // Send POST request to add like
+<span class="nc" id="L218">                    StringRequest postReq = new StringRequest(</span>
+                            Request.Method.POST,
+                            URL_POST_REQ,
+<span class="nc" id="L221">                            new Response.Listener&lt;String&gt;() {</span>
+                                @Override
+                                public void onResponse(String response) {
+<span class="nc" id="L224">                                    Log.d(&quot;Volley Response: &quot;, response);</span>
+<span class="nc" id="L225">                                    Toast.makeText(context, response, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L226">                                    like_count.setText(String.valueOf(post.getLikes() + 1));</span>
+<span class="nc" id="L227">                                    likeClicked = true; // Mark as liked</span>
+<span class="nc" id="L228">                                    sendLikeNotificationToServer();</span>
+<span class="nc" id="L229">                                }</span>
+                            },
+<span class="nc" id="L231">                            new Response.ErrorListener() {</span>
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L234">                                    Log.e(&quot;Volley Error: &quot;, error.toString());</span>
+<span class="nc" id="L235">                                }</span>
+                            }
+                    )
+<span class="nc" id="L238">                    {</span>
+                        @Override
+                        public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L241">                            HashMap&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L242">                            headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="nc" id="L243">                            return headers;</span>
+                        }
+                    };
+
+                    // Add the POST request to the Volley request queue
+<span class="nc" id="L248">                    Volley.newRequestQueue(context).add(postReq);</span>
+
+<span class="nc" id="L250">                } else {</span>
+                    // Send DELETE request to remove like
+<span class="nc" id="L252">                    StringRequest deleteReq = new StringRequest(</span>
+                            Request.Method.DELETE,
+                            URL_DELETE_REQ,
+<span class="nc" id="L255">                            new Response.Listener&lt;String&gt;() {</span>
+                                @Override
+                                public void onResponse(String response) {
+<span class="nc" id="L258">                                    Log.d(&quot;Volley Response: &quot;, response);</span>
+<span class="nc" id="L259">                                    Toast.makeText(context, response, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L260">                                    like_count.setText(String.valueOf(post.getLikes()));</span>
+<span class="nc" id="L261">                                    likeClicked = false; // Mark as unliked</span>
+<span class="nc" id="L262">                                }</span>
+                            },
+<span class="nc" id="L264">                            new Response.ErrorListener() {</span>
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L267">                                    Log.e(&quot;Volley Error: &quot;, error.toString());</span>
+<span class="nc" id="L268">                                }</span>
+                            }
+<span class="nc" id="L270">                    ) {</span>
+                        @Override
+                        public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L273">                            HashMap&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L274">                            headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="nc" id="L275">                            return headers;</span>
+                        }
+                    };
+
+                    // Add the DELETE request to the Volley request queue
+<span class="nc" id="L280">                    Volley.newRequestQueue(context).add(deleteReq);</span>
+                }
+<span class="nc" id="L282">            }</span>
+        });
+
+
+
+<span class="fc" id="L287">        commentButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+                // go to comments screen
+<span class="nc" id="L291">                Intent intent = new Intent(context, CommentsScreen.class);</span>
+<span class="nc" id="L292">                intent.putExtra(&quot;POSTID&quot;, post.getPostId());</span>
+<span class="nc" id="L293">                context.startActivity(intent);</span>
+<span class="nc" id="L294">            }</span>
+        });
+
+<span class="fc" id="L297">        delete.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L300">                URL_DEL_POST = &quot;http://coms-3090-071.class.las.iastate.edu:8080/posts/&quot; + post.getPostId();</span>
+
+<span class="nc" id="L302">                StringRequest deletePostReq = new StringRequest(</span>
+                        Request.Method.DELETE,
+<span class="nc" id="L304">                        URL_DEL_POST,</span>
+<span class="nc" id="L305">                        new Response.Listener&lt;String&gt;() {</span>
+                            @Override
+                            public void onResponse(String response) {
+<span class="nc" id="L308">                                Toast.makeText(context, &quot;Post Successfully Deleted&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L309">                                posts.remove(position);</span>
+<span class="nc" id="L310">                                notifyDataSetChanged();</span>
+<span class="nc" id="L311">                            }</span>
+                        },
+<span class="nc" id="L313">                        new Response.ErrorListener() {</span>
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L316">                                Toast.makeText(context, &quot;Deletion failed&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L317">                                Log.e(&quot;Volley Error: &quot;, error.toString());</span>
+<span class="nc" id="L318">                            }</span>
+                        }
+<span class="nc" id="L320">                ) {</span>
+                    @Override
+                    public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L323">                        Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+                        // Add Authorization header (replace with actual token from your session)
+<span class="nc" id="L325">                        headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="nc" id="L326">                        return headers;</span>
+                    }
+
+                    @Override
+                    protected Map&lt;String, String&gt; getParams() {
+                        // No parameters needed for DELETE request
+<span class="nc" id="L332">                        return null;</span>
+                    }
+                };
+
+<span class="nc" id="L336">                Volley.newRequestQueue(context).add(deletePostReq);</span>
+<span class="nc" id="L337">            }</span>
+        });
+
+
+<span class="fc" id="L341">        return convertView;</span>
+    }
+
+    // Send a like message to the WebSocket server when the user clicks the like button
+    private void sendLikeNotificationToServer() {
+<span class="nc" id="L346">        String message = &quot;Like Sent to user &quot;;</span>
+<span class="nc bnc" id="L347" title="All 4 branches missed.">        if (webSocketClient != null &amp;&amp; webSocketClient.isOpen()) {</span>
+<span class="nc" id="L348">            webSocketClient.send(message);</span>
+<span class="nc" id="L349">            Log.d(&quot;WebSocket&quot;, &quot;Message sent: &quot; + message);</span>
+        } else {
+<span class="nc" id="L351">            Log.e(&quot;WebSocket&quot;, &quot;WebSocket not open. Cannot send message.&quot;);</span>
+        }
+<span class="nc" id="L353">    }</span>
+
+    private void createNotificationChannel() {
+<span class="pc bpc" id="L356" title="1 of 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {</span>
+<span class="fc" id="L357">            NotificationManager notificationManager = context.getSystemService(NotificationManager.class);</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">            if (notificationManager.getNotificationChannel(CHANNEL_ID) == null) { // Check if the channel already exists</span>
+<span class="fc" id="L359">                CharSequence name = &quot;Like Notifications&quot;;</span>
+<span class="fc" id="L360">                String description = &quot;Notifications for user likes&quot;;</span>
+<span class="fc" id="L361">                int importance = NotificationManager.IMPORTANCE_HIGH;</span>
+<span class="fc" id="L362">                NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);</span>
+<span class="fc" id="L363">                channel.setDescription(description);</span>
+<span class="fc" id="L364">                notificationManager.createNotificationChannel(channel);</span>
+            }
+        }
+<span class="fc" id="L367">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

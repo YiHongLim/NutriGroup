@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SingleGroupDashboard.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">SingleGroupDashboard.java</span></div><h1>SingleGroupDashboard.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+/**
+ * Implements a Dashboard that extends the Group Dashboard to show a single group and the groups users
+ * The group users are shown in a list format and you are able to view their profile straight from this page.
+ */
+<span class="nc" id="L30">public class SingleGroupDashboard extends AppCompatActivity implements WebSocketListener {</span>
+
+    private TextView groupNameText, groupCaloriesText, groupProteinText, groupCarbsText, groupFatText, membersHeader;
+    private Button backButton, groupDashboardButton, groupProgressDashboardButton, chatButton;
+    private ListView groupMembersListView;
+<span class="nc" id="L35">    private ArrayList&lt;SingleGroupObject&gt; singleGroupList = new ArrayList&lt;&gt;();</span>
+    private SingleGroupAdapter adapter;
+
+    private static final String GETUSERS = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers&quot;;
+    //private static final String GETUSERS = &quot;http://coms-3090-071.class.las.iastate.edu:8080/users
+
+
+    /**
+     * Creates the layout of the page using savedInstanceState if something goes wrong, and initializing
+     * all the values with the XML files.
+     * @param savedInstanceState
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L49">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L50">        setContentView(R.layout.single_group_dashboard);</span>
+
+<span class="nc" id="L52">        groupNameText = findViewById(R.id.groupNameText);</span>
+<span class="nc" id="L53">        groupCaloriesText = findViewById(R.id.groupCaloriesText);</span>
+<span class="nc" id="L54">        groupProteinText = findViewById(R.id.groupProteinText);</span>
+<span class="nc" id="L55">        groupCarbsText = findViewById(R.id.groupCarbsText);</span>
+<span class="nc" id="L56">        groupFatText = findViewById(R.id.groupFatText);</span>
+<span class="nc" id="L57">        membersHeader = findViewById(R.id.membersHeader);</span>
+
+<span class="nc" id="L59">        groupMembersListView = findViewById(R.id.groupMembersListView);</span>
+
+<span class="nc" id="L61">        backButton = findViewById(R.id.backButton);</span>
+<span class="nc" id="L62">        groupDashboardButton = findViewById(R.id.groupDashboardButton);</span>
+<span class="nc" id="L63">        groupProgressDashboardButton = findViewById(R.id.groupProgressDashboardButton);</span>
+<span class="nc" id="L64">        chatButton = findViewById(R.id.chatButton);</span>
+<span class="nc" id="L65">        getUsers();</span>
+
+<span class="nc" id="L67">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+
+            /**
+             * if the back button is pressed, it will return the user to the group dashboard
+             * @param view the current view.
+             */
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L75">                Intent intent = new Intent(SingleGroupDashboard.this, GroupDashboard.class);</span>
+<span class="nc" id="L76">                startActivity(intent);</span>
+<span class="nc" id="L77">            }</span>
+        });
+
+<span class="nc" id="L80">        groupDashboardButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * if the groupDashboard button is pressed, it brings you to the group dashboard.
+             * @param view the current view.
+             */
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L87">                Intent intent = new Intent(SingleGroupDashboard.this, SingleGroupDashboard.class);</span>
+<span class="nc" id="L88">                startActivity(intent);</span>
+<span class="nc" id="L89">            }</span>
+        });
+
+<span class="nc" id="L92">        groupProgressDashboardButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * if the group progress button is pressed, it brings you to the group Progress Dashboard.
+             * @param view the current view.
+             */
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L99">                Intent intent = new Intent(SingleGroupDashboard.this, GroupProgressDashboard.class);</span>
+<span class="nc" id="L100">                startActivity(intent);</span>
+<span class="nc" id="L101">            }</span>
+        });
+
+<span class="nc" id="L104">        chatButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * if the chat button is pressed, it brings you to the chat page and connects you to the
+             * WebSocketManager.
+             * @param view the current view.
+             */
+            @Override
+            public void onClick(View view) {
+
+                // Establish WebSocket connection and set listener
+<span class="nc" id="L114">                WebSocketManager.getInstance().connectWebSocket();</span>
+<span class="nc" id="L115">                WebSocketManager.getInstance().setWebSocketListener(SingleGroupDashboard.this);</span>
+<span class="nc" id="L116">                WebSocketManager.getInstance().sendMessage(groupNameText.getText().toString() + &quot; user has joined the chatroom.&quot;);</span>
+
+
+<span class="nc" id="L119">                Intent intent = new Intent(SingleGroupDashboard.this, GroupMessageView.class);</span>
+<span class="nc" id="L120">                startActivity(intent);</span>
+<span class="nc" id="L121">            }</span>
+        });
+
+
+<span class="nc" id="L125">    }</span>
+
+
+    /**
+     * Uses a GET REQ through a JSON array to get a list of users that fills the Listview the page has associated
+     * with.
+     */
+    private void getUsers() {
+<span class="nc" id="L133">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                GETUSERS,
+                null,
+<span class="nc" id="L137">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="nc" id="L140">                        singleGroupList.clear();</span>
+
+<span class="nc bnc" id="L142" title="All 2 branches missed.">                        for (int i = 0; i &lt; response.length(); i++) {</span>
+                            try {
+<span class="nc" id="L144">                                JSONObject username = response.getJSONObject(i);</span>
+<span class="nc" id="L145">                                String userName = username.getString(&quot;username&quot;);</span>
+<span class="nc" id="L146">                                int totalCalories = username.getInt(&quot;totalcalories&quot;);</span>
+<span class="nc" id="L147">                                int totalProtein = username.getInt(&quot;totalprotein&quot;);</span>
+<span class="nc" id="L148">                                int totalCarbs = username.getInt(&quot;totalcarbs&quot;);</span>
+<span class="nc" id="L149">                                int totalFat = username.getInt(&quot;totalfat&quot;);</span>
+
+<span class="nc" id="L151">                                SingleGroupObject groupObject = new SingleGroupObject(userName, totalCalories, totalProtein, totalCarbs, totalFat);</span>
+<span class="nc" id="L152">                                singleGroupList.add(groupObject);</span>
+
+<span class="nc" id="L154">                            } catch (JSONException e) {</span>
+<span class="nc" id="L155">                                e.printStackTrace();</span>
+<span class="nc" id="L156">                                Toast.makeText(SingleGroupDashboard.this, &quot;Error parsing data&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L157">                            }</span>
+                        }
+
+<span class="nc" id="L160">                        adapter = new SingleGroupAdapter(SingleGroupDashboard.this, singleGroupList);</span>
+<span class="nc" id="L161">                        groupMembersListView.setAdapter(adapter);</span>
+<span class="nc" id="L162">                        adapter.notifyDataSetChanged();</span>
+<span class="nc" id="L163">                        updateGroupTotals();</span>
+<span class="nc" id="L164">                    }</span>
+                },
+<span class="nc" id="L166">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L169">                        Toast.makeText(getApplicationContext(), &quot;Failed to fetch users&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L170">                    }</span>
+                }
+        );
+
+<span class="nc" id="L174">        Volley.newRequestQueue(this).add(jsonArrayRequest);</span>
+<span class="nc" id="L175">    }</span>
+
+    /**
+     * Updates the group totals for calories, protein, carbs, and fat by calculating the total of all users
+     * in the group and setting the text to the value.
+     */
+    private void updateGroupTotals() {
+<span class="nc" id="L182">        int totalCalories = 0;</span>
+<span class="nc" id="L183">        int totalProtein = 0;</span>
+<span class="nc" id="L184">        int totalCarbs = 0;</span>
+<span class="nc" id="L185">        int totalFat = 0;</span>
+
+<span class="nc bnc" id="L187" title="All 2 branches missed.">        for (SingleGroupObject member : singleGroupList) {</span>
+<span class="nc" id="L188">            totalCalories += member.getTotalCalories();</span>
+<span class="nc" id="L189">            totalProtein += member.getTotalProtein();</span>
+<span class="nc" id="L190">            totalCarbs += member.getTotalCarbs();</span>
+<span class="nc" id="L191">            totalFat += member.getTotalFat();</span>
+<span class="nc" id="L192">        }</span>
+
+<span class="nc" id="L194">        groupCaloriesText.setText(&quot;Total Calories: &quot; + totalCalories + &quot; kcal&quot;);</span>
+<span class="nc" id="L195">        groupProteinText.setText(&quot;Total Protein: &quot; + totalProtein + &quot; g&quot;);</span>
+<span class="nc" id="L196">        groupCarbsText.setText(&quot;Total Carbohydrates: &quot; + totalCarbs + &quot; g&quot;);</span>
+<span class="nc" id="L197">        groupFatText.setText(&quot;Total Fat: &quot; + totalFat + &quot; g&quot;);</span>
+<span class="nc" id="L198">    }</span>
+
+    /**
+     * placement method for onWebSocketOpen
+     * @param handshakedata Information about the server handshake.
+     */
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+
+<span class="nc" id="L207">    }</span>
+
+    /**
+     * placement method for onWebSocketMessage
+     * @param message The received WebSocket message.
+     */
+    @Override
+    public void onWebSocketMessage(String message) {
+
+<span class="nc" id="L216">    }</span>
+
+    /**
+     * Placement method for onWebSocketClose
+     * @param code   The status code indicating the reason for closure.
+     * @param reason A human-readable explanation for the closure.
+     * @param remote Indicates whether the closure was initiated by the remote endpoint.
+     */
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+
+<span class="nc" id="L227">    }</span>
+
+    /**
+     * placement method for onWebSocketError
+     * @param ex The exception that describes the error.
+     */
+    @Override
+    public void onWebSocketError(Exception ex) {
+
+<span class="nc" id="L236">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

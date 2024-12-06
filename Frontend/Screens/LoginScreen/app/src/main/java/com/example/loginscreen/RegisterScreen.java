@@ -31,7 +31,10 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.ImageView;
 
-
+/**
+ * Implements a register screen that allows the user to create an account, the account will be stored in
+ * a database, as long as all information is accurate and not already present in the database.
+ */
 public class RegisterScreen extends AppCompatActivity {
 
     Button register, btlogin; //Initializes the buttons for the register page
@@ -41,13 +44,18 @@ public class RegisterScreen extends AppCompatActivity {
 
     //Initializes the postman server, doing this for now until the first table is complete
     //GIT WORKS, Just Need to work with Backend to Setup.
-    public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
-    //public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/register";
+    //public static final String URL_POST_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
+    public static final String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/register";
 
+    /**
+     * Creates the page that we see on screen by using the savedInstanceState to reload UI if needed, aswell as
+     * initializing views with the layout to ensure that everything looks correct on screen.
+     * @param savedInstanceState
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.register_screen); //Sets the screen to register screen
+        setContentView(R.layout.register_screen);
 
         //Initializes the Buttons for the screen
         btlogin = findViewById(R.id.backToLoginButton);
@@ -68,19 +76,30 @@ public class RegisterScreen extends AppCompatActivity {
         passedit = findViewById(R.id.passwordInput);
         emailedit = findViewById(R.id.emailInput);
 
-        //When the user clicks the back to login menu, it brings them back to the login
+
         btlogin.setOnClickListener(new View.OnClickListener() {
+
+            /**
+             * When the user clicks the login button, it returns the user to the login screen.
+             * @param v the current view.
+             */
             @Override
-            public void onClick(View v) {
+             public void onClick(View v) {
                 Intent intent = new Intent(RegisterScreen.this, LoginScreen.class);
                 startActivity(intent);
             }
         });
 
+
         register.setOnClickListener(new View.OnClickListener() {
+
+            /**
+             * When the user clicks register, the file will ensure that everything has a value and that
+             * the value is not repeated.
+             * @param V
+             */
             @Override
             public void onClick(View V) {
-                //Converts all values to a string.
 
                 fname = fnameEdit.getText().toString();
                 lname = lnameedit.getText().toString();
@@ -107,11 +126,20 @@ public class RegisterScreen extends AppCompatActivity {
         });
     }
 
+    /**
+     * Creates a post request that posts your account to the server database when the account is
+     * successfully created, and brings you to the dashboard upon registration
+     */
     private void postRequest() {
         StringRequest request = new StringRequest(
                 Request.Method.POST,
                 URL_POST_REQ,
                 new Response.Listener<String>() {
+
+                    /**
+                     * Prints out the response if the Account is successfully created.
+                     * @param response
+                     */
                     @Override
                     public void onResponse(String response) {
                         Toast.makeText(getApplicationContext(), "Account Successfully Created", Toast.LENGTH_SHORT).show();
@@ -120,6 +148,10 @@ public class RegisterScreen extends AppCompatActivity {
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * prints out the error if there is an error creating the account
+                     * @param error
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(getApplicationContext(), "Error Making your Account: " + error.getMessage(), Toast.LENGTH_LONG).show();
@@ -127,6 +159,10 @@ public class RegisterScreen extends AppCompatActivity {
                     }
                 }
         ) {
+            /**
+             * gets the parameters of the values in the String Request.
+             * @return
+             */
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
@@ -138,6 +174,11 @@ public class RegisterScreen extends AppCompatActivity {
                 return params;
             }
 
+            /**
+             * gets the headers of the string request.
+             * @return headers.
+             * @throws AuthFailureError error if header is not authenticated.
+             */
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();

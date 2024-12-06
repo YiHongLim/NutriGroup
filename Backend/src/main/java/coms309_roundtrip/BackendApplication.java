@@ -111,7 +111,6 @@ public CommandLineRunner dataLoader() {
 
         System.out.println("Sample user data loaded.");
 
-        // Fetch all existing groups
         List<Group> groups = groupRepository.findAll();
 
         if (groups.stream().noneMatch(group -> "Project Team".equals(group.getGroupName()))) {
@@ -130,7 +129,6 @@ public CommandLineRunner dataLoader() {
 
         System.out.println("Sample group data loaded.");
 
-        // Fetch all existing posts
         List<Post> posts = postRepository.findAll();
 
         if (posts.stream().noneMatch(post -> "Excited to start a new project!".equals(post.getContent()))) {
