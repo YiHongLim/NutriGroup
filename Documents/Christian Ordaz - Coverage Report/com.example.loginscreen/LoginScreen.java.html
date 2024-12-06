@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">LoginScreen.java</span></div><h1>LoginScreen.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.os.Bundle;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+
+import android.os.Bundle;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.DefaultRetryPolicy;
+import com.android.volley.NetworkResponse;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.HttpHeaderParser;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+
+import android.util.Log;
+import android.view.View;
+import android.widget.Toast;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.ImageView;
+
+
+
+import android.view.Menu;
+import android.view.MenuItem;
+
+<span class="fc" id="L46">public class LoginScreen extends AppCompatActivity {</span>
+
+    Button login;
+    Button signUp;
+    Button delete;
+    Button testing;
+    EditText username, password;
+<span class="fc" id="L53">    Boolean userClicked = false;</span>
+    String reqUsername, reqPassword, enteredUser, enteredPass;
+    TextView user, pass, user1, pass1;
+
+<span class="fc" id="L57">    private String URL_GET_REQ = &quot;ws://coms-3090-071.class.las.iastate.edu:8080/chat/username&quot;;</span>
+
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L63">        super.onCreate(savedInstanceState);</span>
+
+        // Set the content view to main
+<span class="fc" id="L66">        setContentView(R.layout.activity_main);</span>
+<span class="fc" id="L67">        username = (EditText) findViewById(R.id.username);</span>
+<span class="fc" id="L68">        password = (EditText) findViewById(R.id.password);</span>
+<span class="fc" id="L69">        login = (Button) findViewById(R.id.loginButton);</span>
+<span class="fc" id="L70">        signUp = (Button) findViewById(R.id.registerButton);</span>
+<span class="fc" id="L71">        delete = (Button) findViewById(R.id.deleteButton);</span>
+<span class="fc" id="L72">        testing = (Button) findViewById(R.id.testing);</span>
+
+        // uncomment to test tracking user and pass
+<span class="fc" id="L75">        user = (TextView) findViewById(R.id.user);</span>
+<span class="fc" id="L76">        pass = (TextView) findViewById(R.id.pass);</span>
+<span class="fc" id="L77">        user1 = (TextView) findViewById(R.id.user1);</span>
+<span class="fc" id="L78">        pass1 = (TextView) findViewById(R.id.pass1);</span>
+
+
+        // When the user first clicks the username EditText field, it clears
+<span class="fc" id="L82">        username.setOnFocusChangeListener(new View.OnFocusChangeListener() {</span>
+            @Override
+            public void onFocusChange(View view, boolean b) {
+<span class="fc bfc" id="L85" title="All 2 branches covered.">                if (!userClicked) {</span>
+<span class="fc" id="L86">                    username.setText(&quot;&quot;);</span>
+<span class="fc" id="L87">                    userClicked = true;</span>
+                }
+<span class="fc" id="L89">            }</span>
+        });
+
+        //When the user clicks on the register button, it will send them to the register page
+<span class="fc" id="L93">        signUp.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View V) {
+<span class="nc" id="L96">                Intent intent = new Intent(LoginScreen.this, RegisterScreen.class);</span>
+<span class="nc" id="L97">                startActivity(intent);</span>
+<span class="nc" id="L98">            }</span>
+
+        });
+
+<span class="fc" id="L102">        testing.setOnClickListener(new View.OnClickListener() {</span>
+                                       @Override
+                                       public void onClick(View V) {
+<span class="nc" id="L105">                                           Intent intent = new Intent(LoginScreen.this, Dashboard.class);</span>
+<span class="nc" id="L106">                                           startActivity(intent);</span>
+<span class="nc" id="L107">                                       }</span>
+                                   });
+
+<span class="fc" id="L110">        delete.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View V) {
+<span class="nc" id="L113">                Intent intent = new Intent(LoginScreen.this, DeleteUser.class);</span>
+<span class="nc" id="L114">                startActivity(intent);</span>
+<span class="nc" id="L115">            }</span>
+        });
+
+
+
+        // Make json obj req when clicked
+<span class="fc" id="L121">        login.setOnClickListener(new View.OnClickListener() {</span>
+
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L125">                enteredUser = username.getText().toString();</span>
+<span class="fc" id="L126">                enteredPass = password.getText().toString();</span>
+
+<span class="pc bpc" id="L128" title="2 of 4 branches missed.">                if(enteredUser.isEmpty() || !userClicked) {</span>
+<span class="nc" id="L129">                    Toast.makeText(getApplicationContext(), &quot;Please enter a Username&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">                } else if(enteredPass.isEmpty()) {</span>
+<span class="nc" id="L131">                    Toast.makeText(getApplicationContext(), &quot;Please enter a password&quot;, Toast.LENGTH_LONG).show();</span>
+                }
+                // uncomment to test
+                /*
+                else {
+                    user.setText(enteredUser);
+                    pass.setText(enteredPass);
+                }
+                */
+                //uncomment to function
+                else {
+
+<span class="fc" id="L143">                    makeJsonObjReq();</span>
+
+                }
+<span class="fc" id="L146">            }</span>
+        });
+<span class="fc" id="L148">    }</span>
+
+    // Set on click listener for login button, create GET methods.
+    private void makeJsonObjReq () {
+<span class="fc" id="L152">        String usernameParam = enteredUser;</span>
+<span class="fc" id="L153">        String passwordParam = enteredPass;</span>
+<span class="fc" id="L154">        URL_GET_REQ = &quot;http://coms-3090-071.class.las.iastate.edu:8080/users/login?username=&quot; + usernameParam + &quot;&amp;password=&quot; + passwordParam;</span>
+<span class="fc" id="L155">        JsonObjectRequest jsonObjReq = new JsonObjectRequest(</span>
+                Request.Method.GET,
+                URL_GET_REQ,
+                null, // Pass null as the request body since it's a GET request
+<span class="fc" id="L159">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="fc" id="L162">                        Log.d(&quot;Volley Response&quot;, response.toString());</span>
+                        try {
+
+<span class="fc" id="L165">                              reqUsername = response.getString(&quot;username&quot;);</span>
+<span class="fc" id="L166">                              reqPassword = response.getString(&quot;password&quot;);</span>
+<span class="fc" id="L167">                              String id = response.getString(&quot;id&quot;);</span>
+
+
+                            /**
+                             * uncomment to test response text
+                             user1.setText(reqUsername);
+                             pass1.setText(reqPassword);
+                             */
+<span class="pc bpc" id="L175" title="2 of 4 branches missed.">                            if (enteredPass.equals(reqPassword) &amp;&amp; enteredUser.equals(reqUsername)) {</span>
+<span class="fc" id="L176">                                Toast.makeText(getApplicationContext(), &quot;Login Successful&quot;, Toast.LENGTH_LONG).show();</span>
+                                //startActivity(new Intent(LoginScreen.this, UserInfo.class));
+
+                                // Set singleton variables to given username and id
+<span class="fc" id="L180">                                UserSessionSingleton.getInstance().setUserId(id);</span>
+<span class="fc" id="L181">                                UserSessionSingleton.getInstance().setUsername(reqUsername);</span>
+
+                                // pass username/id into dashboard
+<span class="fc" id="L184">                                Intent intent = new Intent(LoginScreen.this, Dashboard.class);</span>
+<span class="fc" id="L185">                                startActivity(intent);</span>
+<span class="fc" id="L186">                            } else {</span>
+<span class="nc" id="L187">                                Toast.makeText(getApplicationContext(), &quot;Either username or password is incorrect&quot;, Toast.LENGTH_LONG).show();</span>
+                            }
+
+<span class="nc" id="L190">                        } catch (JSONException e) {</span>
+<span class="nc" id="L191">                            e.printStackTrace();</span>
+<span class="fc" id="L192">                        }</span>
+<span class="fc" id="L193">                    }</span>
+                },
+<span class="fc" id="L195">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L198">                        Log.e(&quot;Volley Error&quot;, error.toString());</span>
+<span class="nc" id="L199">                        Toast.makeText(getApplicationContext(), &quot;Make Request Failed&quot;, Toast.LENGTH_LONG).show();</span>
+
+<span class="nc" id="L201">                    }</span>
+                }
+<span class="fc" id="L203">        ) {</span>
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="fc" id="L206">                HashMap&lt;String, String&gt; headers = new HashMap&lt;String, String&gt;();</span>
+//                headers.put(&quot;Authorization&quot;, &quot;Bearer YOUR_ACCESS_TOKEN&quot;);
+//                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);
+<span class="fc" id="L209">                return headers;</span>
+            }
+
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L214">                Map&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();</span>
+//                params.put(&quot;param1&quot;, &quot;value1&quot;);
+//                params.put(&quot;param2&quot;, &quot;value2&quot;);
+<span class="nc" id="L217">                return params;</span>
+            }
+        };
+
+
+
+        // Need to remember to add this every time
+<span class="fc" id="L224">        Volley.newRequestQueue(this).add(jsonObjReq);</span>
+
+
+<span class="fc" id="L227">    };</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

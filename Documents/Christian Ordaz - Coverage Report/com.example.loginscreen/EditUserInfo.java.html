@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EditUserInfo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">EditUserInfo.java</span></div><h1>EditUserInfo.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+
+import android.os.Bundle;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+
+import android.os.Bundle;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.NetworkResponse;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.HttpHeaderParser;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.w3c.dom.Text;
+
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+
+import android.util.Log;
+import android.view.View;
+import android.widget.Switch;
+import android.widget.Toast;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.ImageView;
+
+
+
+import android.view.Menu;
+import android.view.MenuItem;
+
+<span class="nc" id="L49">public class EditUserInfo extends AppCompatActivity {</span>
+
+    ImageView bannerImg, profileImg;
+
+    EditText editUsername, editFull, editDisc, editEmail, editPassword;
+    Button confirm;
+    private String id;
+
+    //public static final String URL_PUT_REQ =&quot;https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/info?id=12&quot;;
+<span class="nc" id="L58">    public String URL_PUT_REQ = &quot;&quot;;</span>
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L60">        super.onCreate(savedInstanceState);</span>
+
+<span class="nc" id="L62">        setContentView(R.layout.edit_user_info);</span>
+        // initialize helper for better organization due to number of elements
+<span class="nc" id="L64">        initialize();</span>
+
+<span class="nc" id="L66">        Bundle extras = getIntent().getExtras();</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        assert extras != null;</span>
+<span class="nc" id="L68">        id = extras.getString(&quot;USERID&quot;);</span>
+
+
+<span class="nc" id="L71">        confirm.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+                // JSON Obj for post
+<span class="nc" id="L75">                makeJsonObjPut();</span>
+<span class="nc" id="L76">                startActivity(new Intent(EditUserInfo.this, UserInfo.class));</span>
+<span class="nc" id="L77">            }</span>
+        });
+
+<span class="nc" id="L80">    }</span>
+
+    private void makeJsonObjPut () {
+
+<span class="nc" id="L84">        URL_PUT_REQ = &quot;http://coms-3090-071.class.las.iastate.edu:8080/users/edit/1&quot;;</span>
+
+<span class="nc" id="L86">        JSONObject putData = new JSONObject();</span>
+        try {
+<span class="nc" id="L88">            putData.put(&quot;username&quot;, editUsername.getText().toString());</span>
+<span class="nc" id="L89">            putData.put(&quot;email&quot;, editEmail.getText().toString());</span>
+
+<span class="nc" id="L91">        } catch (JSONException e) {</span>
+<span class="nc" id="L92">            e.printStackTrace();</span>
+<span class="nc" id="L93">        }</span>
+
+<span class="nc" id="L95">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                URL_PUT_REQ,
+                putData,
+<span class="nc" id="L99">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the response
+<span class="nc" id="L103">                        Log.d(&quot;VolleyResponse&quot;, response.toString());</span>
+<span class="nc" id="L104">                        Toast.makeText(getApplicationContext(), &quot;Response: &quot; + response.toString(), Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L105">                    }</span>
+                },
+<span class="nc" id="L107">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle the error
+<span class="nc" id="L111">                        Log.e(&quot;VolleyError&quot;, error.toString());</span>
+<span class="nc" id="L112">                        Toast.makeText(getApplicationContext(), &quot;Error: &quot; + error.toString(), Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L113">                    }</span>
+                }
+<span class="nc" id="L115">        ){</span>
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L118">                HashMap&lt;String, String&gt; headers = new HashMap&lt;String, String&gt;();</span>
+//                headers.put(&quot;Authorization&quot;, &quot;Bearer YOUR_ACCESS_TOKEN&quot;);
+//                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);
+<span class="nc" id="L121">                return headers;</span>
+            }
+
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L126">                Map&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();</span>
+//                params.put(&quot;param1&quot;, &quot;value1&quot;);
+//                params.put(&quot;param2&quot;, &quot;value2&quot;);
+<span class="nc" id="L129">                return params;</span>
+            }
+        };
+<span class="nc" id="L132">        Volley.newRequestQueue(this).add(jsonObjectRequest);</span>
+<span class="nc" id="L133">    }</span>
+
+    protected void initialize() {
+<span class="nc" id="L136">        bannerImg = findViewById(R.id.banner_image);</span>
+<span class="nc" id="L137">        editUsername = findViewById(R.id.username_edit);</span>
+<span class="nc" id="L138">        editDisc = findViewById(R.id.description_edit);</span>
+<span class="nc" id="L139">        editEmail = findViewById(R.id.email_edit);</span>
+<span class="nc" id="L140">        editPassword = findViewById(R.id.password_edit);</span>
+<span class="nc" id="L141">        editFull = findViewById(R.id.name_edit);</span>
+<span class="nc" id="L142">        confirm = findViewById(R.id.confirm_button);</span>
+
+<span class="nc" id="L144">        editDisc.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L145">        editPassword.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L146">        editFull.setVisibility(View.INVISIBLE);</span>
+
+
+
+<span class="nc" id="L150">    }</span>
+
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

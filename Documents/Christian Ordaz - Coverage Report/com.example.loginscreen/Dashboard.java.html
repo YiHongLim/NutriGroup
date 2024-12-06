@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Dashboard.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">Dashboard.java</span></div><h1>Dashboard.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+
+
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import android.widget.ImageView;
+import android.widget.Toast;
+import android.widget.ListView;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.UnsupportedEncodingException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * @author Christian Ordaz, cordaz@iastate.edu
+ */
+<span class="fc" id="L49">public class Dashboard extends AppCompatActivity {</span>
+
+    private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
+    private Button addFood, refresh, dashboard, groups, social, profile, setGoal, barcodeScanner;
+
+    private FoodListAdapter adapter;
+    private ListView listView;
+<span class="fc" id="L56">    private ArrayList&lt;FoodItemObject&gt; totalList = new ArrayList&lt;&gt;();</span>
+
+    private boolean goalSet;
+
+<span class="fc" id="L60">    private String GET_GOAL_URL = &quot;http://coms-3090-071.class.las.iastate.edu:8080/users/&quot; + UserSessionSingleton.getInstance().getUserId() + &quot;/personalGoals&quot;;</span>
+    //private String GET_GOAL_URL = &quot;https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/goal&quot;;
+
+    // get user name
+    private static final String URL_JSON_NAME = &quot;&quot;;
+    // for food, its a get, del, put, and post
+    //private static final String URL_JSON_ARRAY = &quot;http://coms-3090-071.class.las.iastate.edu:8080/food&quot;;
+    private static final String URL_JSON_ARRAY = &quot;https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/food&quot;;
+    //private static final String URL_JSON_ARRAY_PUT = &quot;&quot;;
+
+    /**
+     * When the Dashboard Activity starts, it will first initialize all variables
+     * through a helper method, greet the  user, and get their macro goals.
+     * @param savedInstanceState
+     */
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L76">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L77">        setContentView(R.layout.dashboard);</span>
+        // init all views/buttons
+<span class="fc" id="L79">        initialize();</span>
+
+<span class="fc" id="L81">        adapter = new FoodListAdapter(this, new ArrayList&lt;&gt;());</span>
+<span class="fc" id="L82">        listView.setAdapter(adapter);</span>
+
+<span class="fc" id="L84">        firstName.setText(&quot;Hello, &quot; + UserSessionSingleton.getInstance().getUsername());</span>
+<span class="fc" id="L85">        getGoal();</span>
+
+
+
+
+        // when the user refreshes, iterate through each food and add up macros then update dashboard
+<span class="fc" id="L91">        refresh.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L94">                makeJsonArrayReq();</span>
+
+<span class="fc" id="L96">            }</span>
+        });
+
+        // when the user refreshes, iterate through each food and add up macros then update dashboard
+<span class="fc" id="L100">        barcodeScanner.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L103">                Intent intent = new Intent(Dashboard.this, BarcodeScanner.class);</span>
+<span class="nc" id="L104">                startActivity(intent);</span>
+<span class="nc" id="L105">            }</span>
+        });
+
+
+
+
+        // When the user clicks, take them to a new screen where they can create a new food, or add an already existing food
+        // When they select or create a food, add it to the foods list
+<span class="fc" id="L113">        addFood.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+                // need to push the adapter to the add food class, so if successful it adds (or make refresh)
+
+<span class="nc" id="L118">                startActivity(new Intent(Dashboard.this, AddFood.class));</span>
+<span class="nc" id="L119">            }</span>
+        });
+
+        //when the user clicks on the dashboard button, it brings them to the dashboard class.
+<span class="fc" id="L123">        dashboard.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L126">                startActivity(new Intent(Dashboard.this, Dashboard.class));</span>
+<span class="nc" id="L127">            }</span>
+        });
+
+        //when the user clicks on groups, it brings them to the group dashboard.
+<span class="fc" id="L131">        groups.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L134">                startActivity(new Intent(Dashboard.this, GroupDashboard.class));</span>
+<span class="nc" id="L135">            }</span>
+        });
+
+<span class="fc" id="L138">        social.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L141">                startActivity(new Intent(Dashboard.this, SocialMedia.class));</span>
+<span class="fc" id="L142">            }</span>
+        });
+
+<span class="fc" id="L145">        profile.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L148">                startActivity(new Intent(Dashboard.this, UserInfo.class));</span>
+<span class="fc" id="L149">            }</span>
+        });
+
+<span class="fc" id="L152">        setGoal.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="pc bpc" id="L155" title="1 of 2 branches missed.">                if(!goalSet) {</span>
+                    // go to create goal screen
+<span class="nc" id="L157">                    startActivity(new Intent(Dashboard.this, CreatePersonalGoal.class));</span>
+                } else {
+                    // go to update goal
+<span class="fc" id="L160">                    startActivity(new Intent(Dashboard.this, UpdatePersonalGoal.class));</span>
+                }
+<span class="fc" id="L162">            }</span>
+        });
+
+
+
+
+<span class="fc" id="L168">    }</span>
+
+    /**
+     * Helper method to check if the current time is past 6:00 PM,
+     * and sets a boolean accordingly
+     * @return true if it is past 6:00 PM, false otherwise
+     */
+    private boolean isPastSixPM() {
+<span class="fc" id="L176">        Calendar calendar = Calendar.getInstance();</span>
+<span class="fc" id="L177">        int hour = calendar.get(Calendar.HOUR_OF_DAY);</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">        return hour &gt;= 18; // 6 PM is hour 18</span>
+    }
+
+    /**
+     * This will send a notification to the current user
+     * if they have not made 50% progress on their calorie goal
+     * and if it is passed 6:00 PM
+     */
+    private void sendProgressNotification() {
+<span class="nc" id="L187">        String channelId = &quot;progress_channel&quot;;</span>
+<span class="nc" id="L188">        NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);</span>
+
+        // Create the notification channel if needed
+<span class="nc bnc" id="L191" title="All 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {</span>
+<span class="nc" id="L192">            NotificationChannel channel = new NotificationChannel(channelId, &quot;Progress Notifications&quot;, NotificationManager.IMPORTANCE_HIGH);</span>
+<span class="nc" id="L193">            notificationManager.createNotificationChannel(channel);</span>
+        }
+
+        // Create the notification
+<span class="nc" id="L197">        Notification notification = new NotificationCompat.Builder(this, channelId)</span>
+<span class="nc" id="L198">                .setContentTitle(&quot;MAKE PROGRESS!&quot;)</span>
+<span class="nc" id="L199">                .setContentText(&quot;Your calorie progress is less than 50%. Keep pushing!&quot;)</span>
+<span class="nc" id="L200">                .setSmallIcon(android.R.drawable.ic_dialog_info) // Make sure you have an icon</span>
+<span class="nc" id="L201">                .setPriority(NotificationCompat.PRIORITY_HIGH)</span>
+<span class="nc" id="L202">                .build();</span>
+
+        // Trigger the notification
+<span class="nc" id="L205">        notificationManager.notify(1, notification);</span>
+<span class="nc" id="L206">    }</span>
+
+    /**
+     * Get the users macro goal information from the DB and sets
+     * the macro tracker's goals accordingly.
+     */
+    private void getGoal() {
+<span class="fc" id="L213">        JsonObjectRequest goalReq = new JsonObjectRequest(</span>
+                Request.Method.GET,
+                GET_GOAL_URL,
+                null,
+<span class="fc" id="L217">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="fc" id="L220">                        Log.d(&quot;Volley Response: &quot;, response.toString());</span>
+<span class="pc bpc" id="L221" title="2 of 4 branches missed.">                        if (response.has(&quot;calorieGoal&quot;) &amp;&amp; response.has(&quot;proteinGoal&quot;) &amp;&amp;</span>
+<span class="pc bpc" id="L222" title="2 of 4 branches missed.">                                response.has(&quot;carbGoal&quot;) &amp;&amp; response.has(&quot;fatGoal&quot;)) {</span>
+
+                            try {
+<span class="fc" id="L225">                                int calorieGoalValue = response.getInt(&quot;calorieGoal&quot;);</span>
+<span class="fc" id="L226">                                int proteinGoalValue = response.getInt(&quot;proteinGoal&quot;);</span>
+<span class="fc" id="L227">                                int carbGoalValue = response.getInt(&quot;carbGoal&quot;);</span>
+<span class="fc" id="L228">                                int fatGoalValue = response.getInt(&quot;fatGoal&quot;);</span>
+
+                                // Set goal values in TextViews
+<span class="fc" id="L231">                                calGoal.setText(String.valueOf(calorieGoalValue));</span>
+<span class="fc" id="L232">                                proteinGoal.setText(String.valueOf(proteinGoalValue));</span>
+<span class="fc" id="L233">                                carbGoal.setText(String.valueOf(carbGoalValue));</span>
+<span class="fc" id="L234">                                fatGoal.setText(String.valueOf(fatGoalValue));</span>
+
+
+<span class="fc" id="L237">                                int calPercentage = (int) ((Integer.parseInt(cals.getText().toString()) / (double) calorieGoalValue) * 100);</span>
+<span class="fc" id="L238">                                int proteinPercentage = (int) ((Integer.parseInt(protein.getText().toString()) / (double) proteinGoalValue) * 100);</span>
+<span class="fc" id="L239">                                int carbPercentage = (int) ((Integer.parseInt(carbs.getText().toString()) / (double) carbGoalValue) * 100);</span>
+<span class="fc" id="L240">                                int fatPercentage = (int) ((Integer.parseInt(fat.getText().toString()) / (double) fatGoalValue) * 100);</span>
+
+                                // Convert percentages to String before setting in TextView
+<span class="fc" id="L243">                                calPercent.setText(String.valueOf(calPercentage));</span>
+<span class="fc" id="L244">                                proteinPercent.setText(String.valueOf(proteinPercentage));</span>
+<span class="fc" id="L245">                                carbPercent.setText(String.valueOf(carbPercentage));</span>
+<span class="fc" id="L246">                                fatPercent.setText(String.valueOf(fatPercentage));</span>
+                                // Save these values to be used for calculating percentages
+<span class="fc" id="L248">                                goalSet = true;</span>
+<span class="fc" id="L249">                                Toast.makeText(getApplicationContext(), &quot;User Goal Found&quot;, Toast.LENGTH_LONG).show();</span>
+
+                                // Call updateDashboard to reflect the updated goals
+<span class="fc" id="L252">                                updateDashboard();</span>
+
+<span class="nc" id="L254">                            } catch (JSONException e) {</span>
+<span class="nc" id="L255">                                e.printStackTrace();</span>
+<span class="pc" id="L256">                            }</span>
+                        } else {
+                            // No goals found, set goalSet to false
+<span class="nc" id="L259">                            goalSet = false;</span>
+<span class="nc" id="L260">                            Toast.makeText(getApplicationContext(), &quot;No goals found for user&quot;, Toast.LENGTH_LONG).show();</span>
+                        }
+<span class="fc" id="L262">                    }</span>
+                },
+<span class="fc" id="L264">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L267">                        Toast.makeText(getApplicationContext(), &quot;User does not have a goal&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L268">                        Log.e(&quot;Volley Error: &quot;, error.toString());</span>
+<span class="nc" id="L269">                    }</span>
+                }
+        );
+<span class="fc" id="L272">        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(goalReq);</span>
+<span class="fc" id="L273">    }</span>
+
+
+    /**
+     * When the user clicks loads into Dashboard or clicks the Refresh button
+     * it will update the dashboard. This will set the macro totals on the tracker,
+     * and update percentages based on the macro goals.
+     */
+    private void updateDashboard() {
+<span class="fc" id="L282">        double calTotal = 0, proteinTotal = 0, fatTotal = 0, carbTotal = 0;</span>
+
+        // Sum up the nutrients from the food items
+<span class="fc bfc" id="L285" title="All 2 branches covered.">        if (!totalList.isEmpty()) {</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">            for (FoodItemObject foodItem : totalList) {</span>
+<span class="fc" id="L287">                calTotal += foodItem.getCals();</span>
+<span class="fc" id="L288">                proteinTotal += foodItem.getProtein();</span>
+<span class="fc" id="L289">                fatTotal += foodItem.getFat();</span>
+<span class="fc" id="L290">                carbTotal += foodItem.getCarbs();</span>
+<span class="fc" id="L291">            }</span>
+
+            // Update the current nutrient values
+<span class="fc" id="L294">            cals.setText(String.valueOf(calTotal));</span>
+<span class="fc" id="L295">            protein.setText(String.valueOf(proteinTotal));</span>
+<span class="fc" id="L296">            carbs.setText(String.valueOf(carbTotal));</span>
+<span class="fc" id="L297">            fat.setText(String.valueOf(fatTotal));</span>
+
+            // Parse goal values from TextViews
+<span class="fc" id="L300">            int calorieGoalValue = Integer.parseInt(calGoal.getText().toString());</span>
+<span class="fc" id="L301">            int proteinGoalValue = Integer.parseInt(proteinGoal.getText().toString());</span>
+<span class="fc" id="L302">            int carbGoalValue = Integer.parseInt(carbGoal.getText().toString());</span>
+<span class="fc" id="L303">            int fatGoalValue = Integer.parseInt(fatGoal.getText().toString());</span>
+
+            // Calculate and update percentages
+<span class="fc" id="L306">            int calPercentage = (int) ((calTotal / calorieGoalValue) * 100);</span>
+<span class="fc" id="L307">            int proteinPercentage = (int) ((proteinTotal / proteinGoalValue) * 100);</span>
+<span class="fc" id="L308">            int carbPercentage = (int) ((carbTotal / carbGoalValue) * 100);</span>
+<span class="fc" id="L309">            int fatPercentage = (int) ((fatTotal / fatGoalValue) * 100);</span>
+
+            // Set percentage values in TextViews
+<span class="fc" id="L312">            calPercent.setText(String.valueOf(calPercentage));</span>
+<span class="fc" id="L313">            proteinPercent.setText(String.valueOf(proteinPercentage));</span>
+<span class="fc" id="L314">            carbPercent.setText(String.valueOf(carbPercentage));</span>
+<span class="fc" id="L315">            fatPercent.setText(String.valueOf(fatPercentage));</span>
+
+<span class="pc bpc" id="L317" title="1 of 2 branches missed.">            if(isPastSixPM()) {</span>
+<span class="fc" id="L318">                Toast.makeText(getApplicationContext(), &quot;You have less the 50% progress made and it is past 6:00 PM, MAKE PROGRESS!&quot;, Toast.LENGTH_LONG).show();</span>
+            }
+        }
+<span class="fc" id="L321">    }</span>
+
+
+    /**
+     * This helper method gets the food that the user has stored in their tracker.
+     * It will update the food List View to showcase each individual food, their macros,
+     * and the user can modify/delete the food.
+     */
+    private void makeJsonArrayReq() {
+<span class="fc" id="L330">        JsonArrayRequest jsonArrReq = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                URL_JSON_ARRAY,
+                null,
+<span class="fc" id="L334">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="fc" id="L337">                        Log.d(&quot;Volley Response: &quot;, response.toString());</span>
+                        // for loop to iterate each JSON arr object
+
+<span class="fc" id="L340">                        adapter.clear();</span>
+<span class="fc" id="L341">                        totalList.clear();</span>
+
+<span class="fc bfc" id="L343" title="All 2 branches covered.">                        for(int i = 0; i &lt; response.length(); i++) {</span>
+                            try {
+<span class="fc" id="L345">                                JSONObject jsonObject = response.getJSONObject(i);</span>
+<span class="fc" id="L346">                                String name = jsonObject.getString(&quot;name&quot;);</span>
+<span class="fc" id="L347">                                int id = Integer.parseInt(jsonObject.getString(&quot;id&quot;));</span>
+<span class="fc" id="L348">                                double calories = Double.parseDouble(jsonObject.getString(&quot;calories&quot;));</span>
+<span class="fc" id="L349">                                double fat = Double.parseDouble(jsonObject.getString(&quot;fat&quot;));</span>
+<span class="fc" id="L350">                                double carbohydrates = Double.parseDouble(jsonObject.getString(&quot;carbohydrates&quot;));</span>
+<span class="fc" id="L351">                                double protein = Double.parseDouble(jsonObject.getString(&quot;protein&quot;));</span>
+<span class="fc" id="L352">                                int servings = Integer.parseInt(jsonObject.getString(&quot;servingSize&quot;));</span>
+
+
+<span class="fc" id="L355">                                FoodItemObject foodItem = new FoodItemObject(id, name, calories, protein, carbohydrates, fat, servings);</span>
+<span class="fc" id="L356">                                totalList.add(foodItem);</span>
+<span class="fc" id="L357">                                adapter.add(foodItem);</span>
+<span class="nc" id="L358">                            } catch (JSONException e) {</span>
+<span class="nc" id="L359">                                e.printStackTrace();</span>
+<span class="fc" id="L360">                            }</span>
+                        }
+<span class="fc" id="L362">                        updateDashboard();</span>
+
+
+
+<span class="fc" id="L366">                    }</span>
+                },
+<span class="fc" id="L368">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L371">                        Log.e(&quot;Volley Error&quot;, error.toString());</span>
+<span class="nc" id="L372">                    }</span>
+                }
+<span class="fc" id="L374">        ) {</span>
+            @Override
+            public Map&lt;String, String&gt; getHeaders() {
+<span class="fc" id="L377">                Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+//                headers.put(&quot;Authorization&quot;, &quot;Bearer YOUR_ACCESS_TOKEN&quot;);
+//                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);
+<span class="fc" id="L380">                return headers;</span>
+            }
+
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L385">                Map&lt;String, String&gt; params = new HashMap&lt;&gt;();</span>
+//                params.put(&quot;param1&quot;, &quot;value1&quot;);
+//                params.put(&quot;param2&quot;, &quot;value2&quot;);
+<span class="nc" id="L388">                return params;</span>
+            }
+
+        };
+<span class="fc" id="L392">        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrReq);</span>
+<span class="fc" id="L393">    }</span>
+
+    /**
+     * Helper method to initialize most of the variables
+     */
+    private void initialize() {
+
+<span class="fc" id="L400">        firstName = findViewById(R.id.first_name);</span>
+
+<span class="fc" id="L402">        cals = findViewById(R.id.cal_num);</span>
+<span class="fc" id="L403">        calGoal = findViewById(R.id.cal_goal_num);</span>
+<span class="fc" id="L404">        calPercent = findViewById(R.id.cal_perc_num);</span>
+
+<span class="fc" id="L406">        protein = findViewById(R.id.protein_num);</span>
+<span class="fc" id="L407">        proteinGoal = findViewById(R.id.protein_goal_num);</span>
+<span class="fc" id="L408">        proteinPercent = findViewById(R.id.protein_perc_num);</span>
+
+<span class="fc" id="L410">        carbs = findViewById(R.id.carbs_num);</span>
+<span class="fc" id="L411">        carbGoal = findViewById(R.id.carb_goal_num);</span>
+<span class="fc" id="L412">        carbPercent = findViewById(R.id.carb_perc_num);</span>
+
+<span class="fc" id="L414">        fat = findViewById(R.id.fat_num);</span>
+<span class="fc" id="L415">        fatGoal = findViewById(R.id.fat_goal_num);</span>
+<span class="fc" id="L416">        fatPercent = findViewById(R.id.fat_perc_num);</span>
+
+<span class="fc" id="L418">        addFood = findViewById(R.id.add_button);</span>
+<span class="fc" id="L419">        refresh = findViewById(R.id.refresh);</span>
+<span class="fc" id="L420">        barcodeScanner = findViewById(R.id.barcodebutton);</span>
+
+<span class="fc" id="L422">        listView = findViewById(R.id.listView);</span>
+
+<span class="fc" id="L424">        dashboard = findViewById(R.id.dash);</span>
+<span class="fc" id="L425">        groups = findViewById(R.id.group);</span>
+<span class="fc" id="L426">        profile = findViewById(R.id.profile);</span>
+<span class="fc" id="L427">        social = findViewById(R.id.social);</span>
+
+<span class="fc" id="L429">        setGoal = findViewById(R.id.setGoal);</span>
+
+<span class="fc" id="L431">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

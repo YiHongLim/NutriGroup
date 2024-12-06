@@ -20,7 +20,7 @@ android {
 
     buildTypes {
         debug{
-            enableUnitTestCoverage = true
+            enableAndroidTestCoverage = true
         }
 
         release {
@@ -53,11 +53,15 @@ dependencies {
     implementation ("com.google.zxing:core:3.4.0")
     implementation ("com.journeyapps:zxing-android-embedded:4.2.0")
     implementation ("com.squareup.okhttp3:okhttp:4.9.3")
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.espresso.contrib)
-    androidTestImplementation(libs.espresso.intents)
+    testImplementation (libs.junit)
+    androidTestImplementation (libs.test.rules)
+    androidTestImplementation (libs.runner)
+    androidTestImplementation (libs.junit.v115)
+    androidTestImplementation (libs.espresso.core.v351)
+    androidTestImplementation (libs.espresso.contrib.v340)
+    androidTestImplementation (libs.espresso.intents.v340)
+
+
 
 
 }

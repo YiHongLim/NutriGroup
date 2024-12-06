@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GroupProgressAdapter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">GroupProgressAdapter.java</span></div><h1>GroupProgressAdapter.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.List;
+
+public class GroupProgressAdapter extends ArrayAdapter&lt;GroupProgressObject&gt; {
+
+    private Context context;
+    private List&lt;GroupProgressObject&gt; users;
+    private static final String CHANNEL_ID = &quot;nudge_channel&quot;;
+    private WebSocketClient webSocketClient;
+    private static final String WEBSOCKET_URL = &quot;ws://coms-3090-071.class.las.iastate.edu:8080/notification/johndoe&quot;; //websocket server endpoint.
+
+    public GroupProgressAdapter(Context context, List&lt;GroupProgressObject&gt; users) {
+<span class="nc" id="L37">        super(context, 0, users);</span>
+<span class="nc" id="L38">        this.context = context;</span>
+<span class="nc" id="L39">        this.users = users;</span>
+<span class="nc" id="L40">        createNotificationChannel();</span>
+<span class="nc" id="L41">        initWebSocket();</span>
+<span class="nc" id="L42">    }</span>
+
+    // Initialize WebSocket connection
+    private void initWebSocket() {
+        try {
+<span class="nc" id="L47">            URI uri = new URI(WEBSOCKET_URL);</span>
+<span class="nc" id="L48">            webSocketClient = new WebSocketClient(uri) {</span>
+                @Override
+                public void onOpen(ServerHandshake handshakedata) {
+
+<span class="nc" id="L52">                }</span>
+
+                @Override
+                public void onMessage(String message) {
+<span class="nc" id="L56">                    handleIncomingNotification(message);</span>
+<span class="nc" id="L57">                }</span>
+
+                @Override
+                public void onClose(int code, String reason, boolean remote) {
+<span class="nc" id="L61">                }</span>
+
+                @Override
+                public void onError(Exception ex) {
+<span class="nc" id="L65">                    ex.printStackTrace();</span>
+<span class="nc" id="L66">                }</span>
+            };
+
+<span class="nc" id="L69">            webSocketClient.connect();</span>
+<span class="nc" id="L70">        } catch (URISyntaxException e) {</span>
+<span class="nc" id="L71">            e.printStackTrace();</span>
+<span class="nc" id="L72">        }</span>
+<span class="nc" id="L73">    }</span>
+
+    // Handle incoming messages and trigger notifications
+    private void handleIncomingNotification(String message) {
+<span class="nc bnc" id="L77" title="All 2 branches missed.">        if (message.contains(&quot;Nudge Sent&quot;)) {</span>
+<span class="nc" id="L78">            sendNudgeNotification(message);</span>
+        }
+        else{
+<span class="nc" id="L81">            message = &quot;Nudge Sent!&quot;;</span>
+        }
+<span class="nc" id="L83">    }</span>
+
+    // Send a notification to the user when a message is received via WebSocket
+    private void sendNudgeNotification(String message) {
+<span class="nc bnc" id="L87" title="All 2 branches missed.">        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {</span>
+<span class="nc" id="L88">            NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)</span>
+<span class="nc" id="L89">                    .setContentTitle(&quot;Nudge Notification&quot;)</span>
+<span class="nc" id="L90">                    .setContentText(message)</span>
+<span class="nc" id="L91">                    .setPriority(NotificationCompat.PRIORITY_HIGH)</span>
+<span class="nc" id="L92">                    .setAutoCancel(true)</span>
+<span class="nc" id="L93">                    .setSmallIcon(android.R.drawable.ic_dialog_info);</span>
+
+<span class="nc" id="L95">            NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);</span>
+<span class="nc" id="L96">            notificationManager.notify((int) System.currentTimeMillis(), builder.build());</span>
+        }
+<span class="nc" id="L98">    }</span>
+
+    @NonNull
+    @Override
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+<span class="nc" id="L103">        GroupProgressObject user = getItem(position);</span>
+
+<span class="nc bnc" id="L105" title="All 2 branches missed.">        if (convertView == null) {</span>
+<span class="nc" id="L106">            convertView = LayoutInflater.from(getContext()).inflate(R.layout.group_progress_listlayout, parent, false);</span>
+        }
+
+<span class="nc" id="L109">        TextView personName = convertView.findViewById(R.id.personName);</span>
+<span class="nc" id="L110">        TextView personCalories = convertView.findViewById(R.id.personCalories);</span>
+<span class="nc" id="L111">        TextView personProtein = convertView.findViewById(R.id.personProtein);</span>
+<span class="nc" id="L112">        TextView personCarbs = convertView.findViewById(R.id.personCarbs);</span>
+<span class="nc" id="L113">        TextView personFat = convertView.findViewById(R.id.personFat);</span>
+<span class="nc" id="L114">        Button viewProfileButton = convertView.findViewById(R.id.viewProfileButton);</span>
+<span class="nc" id="L115">        Button nudgeButton = convertView.findViewById(R.id.nudgeButton);</span>
+
+<span class="nc bnc" id="L117" title="All 2 branches missed.">        if (user != null) {</span>
+<span class="nc" id="L118">            personName.setText(user.getUsername());</span>
+<span class="nc" id="L119">            personCalories.setText(&quot;Calories: &quot; + user.getTotalCalories());</span>
+<span class="nc" id="L120">            personProtein.setText(&quot;Protein: &quot; + user.getTotalProtein() + &quot;g&quot;);</span>
+<span class="nc" id="L121">            personCarbs.setText(&quot;Carbs: &quot; + user.getTotalCarbs() + &quot;g&quot;);</span>
+<span class="nc" id="L122">            personFat.setText(&quot;Fat: &quot; + user.getTotalFat() + &quot;g&quot;);</span>
+
+<span class="nc" id="L124">            viewProfileButton.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L125">                Intent intent = new Intent(context, UserInfo.class);</span>
+<span class="nc" id="L126">                context.startActivity(intent);</span>
+<span class="nc" id="L127">            });</span>
+
+            // Send a message to the WebSocket server when the &quot;nudge&quot; button is clicked
+<span class="nc" id="L130">            nudgeButton.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L131">                sendNudgeNotificationToServer();</span>
+<span class="nc" id="L132">            });</span>
+        }
+
+<span class="nc" id="L135">        return convertView;</span>
+    }
+
+    // Send a nudge message to the WebSocket server when the user clicks the &quot;nudge&quot; button
+    private void sendNudgeNotificationToServer() {
+        // Example: sending a &quot;Nudge Sent to &lt;username&gt;&quot; message
+<span class="nc" id="L141">        String message = &quot;Nudge Sent to user &quot;;</span>
+<span class="nc bnc" id="L142" title="All 4 branches missed.">        if (webSocketClient != null &amp;&amp; webSocketClient.isOpen()) {</span>
+<span class="nc" id="L143">            webSocketClient.send(message);</span>
+        }
+<span class="nc" id="L145">    }</span>
+
+    private void createNotificationChannel() {
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {</span>
+<span class="nc" id="L149">            CharSequence name = &quot;Nudge Notifications&quot;;</span>
+<span class="nc" id="L150">            String description = &quot;Notifications for user nudges&quot;;</span>
+<span class="nc" id="L151">            int importance = NotificationManager.IMPORTANCE_HIGH;</span>
+<span class="nc" id="L152">            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, name, importance);</span>
+<span class="nc" id="L153">            channel.setDescription(description);</span>
+<span class="nc" id="L154">            NotificationManager notificationManager = context.getSystemService(NotificationManager.class);</span>
+<span class="nc" id="L155">            notificationManager.createNotificationChannel(channel);</span>
+        }
+<span class="nc" id="L157">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>
