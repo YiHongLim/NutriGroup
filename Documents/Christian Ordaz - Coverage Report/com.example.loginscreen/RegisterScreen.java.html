@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegisterScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">RegisterScreen.java</span></div><h1>RegisterScreen.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.content.Intent;
+import android.os.Bundle;
+import com.android.volley.AuthFailureError;
+import com.android.volley.NetworkResponse;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.VolleyLog;
+import com.android.volley.toolbox.HttpHeaderParser;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import org.json.JSONException;
+import org.json.JSONObject;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+import android.util.Base64;
+import android.util.Log;
+import android.view.View;
+import android.widget.Toast;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.ImageView;
+
+/**
+ * Implements a register screen that allows the user to create an account, the account will be stored in
+ * a database, as long as all information is accurate and not already present in the database.
+ */
+<span class="nc" id="L38">public class RegisterScreen extends AppCompatActivity {</span>
+
+    Button register, btlogin; //Initializes the buttons for the register page
+    TextView regtitle, fnametext, lnametext, usertext, passtext, emailtext; //Initializes the textviews for the page.
+    EditText fnameEdit, lnameedit, useredit, passedit, emailedit; //Initializes the edittext for the page.
+    String fname, lname, user, pass, email; //Initializes the string variables through the editText.
+
+    //Initializes the postman server, doing this for now until the first table is complete
+    //GIT WORKS, Just Need to work with Backend to Setup.
+    public static final String URL_POST_REQ = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user&quot;;
+    //public static final String URL_POST_REQ = &quot;http://coms-3090-071.class.las.iastate.edu:8080/users/register&quot;;
+
+    /**
+     * Creates the page that we see on screen by using the savedInstanceState to reload UI if needed, aswell as
+     * initializing views with the layout to ensure that everything looks correct on screen.
+     * @param savedInstanceState
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L57">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L58">        setContentView(R.layout.register_screen);</span>
+
+        //Initializes the Buttons for the screen
+<span class="nc" id="L61">        btlogin = findViewById(R.id.backToLoginButton);</span>
+<span class="nc" id="L62">        register = findViewById(R.id.signupButton);</span>
+
+        //Initializes the Text for the textview
+<span class="nc" id="L65">        regtitle = findViewById(R.id.registrationTitle);</span>
+<span class="nc" id="L66">        fnametext = findViewById(R.id.firstNameLabel);</span>
+<span class="nc" id="L67">        lnametext = findViewById(R.id.lastNameLabel);</span>
+<span class="nc" id="L68">        usertext = findViewById(R.id.usernameLabel);</span>
+<span class="nc" id="L69">        passtext = findViewById(R.id.passwordLabel);</span>
+<span class="nc" id="L70">        emailtext = findViewById(R.id.emailLabel);</span>
+
+        //Initializes the Text for editText
+<span class="nc" id="L73">        fnameEdit = findViewById(R.id.firstNameInput);</span>
+<span class="nc" id="L74">        lnameedit = findViewById(R.id.lastNameInput);</span>
+<span class="nc" id="L75">        useredit = findViewById(R.id.usernameInput);</span>
+<span class="nc" id="L76">        passedit = findViewById(R.id.passwordInput);</span>
+<span class="nc" id="L77">        emailedit = findViewById(R.id.emailInput);</span>
+
+
+<span class="nc" id="L80">        btlogin.setOnClickListener(new View.OnClickListener() {</span>
+
+            /**
+             * When the user clicks the login button, it returns the user to the login screen.
+             * @param v the current view.
+             */
+            @Override
+             public void onClick(View v) {
+<span class="nc" id="L88">                Intent intent = new Intent(RegisterScreen.this, LoginScreen.class);</span>
+<span class="nc" id="L89">                startActivity(intent);</span>
+<span class="nc" id="L90">            }</span>
+        });
+
+
+<span class="nc" id="L94">        register.setOnClickListener(new View.OnClickListener() {</span>
+
+            /**
+             * When the user clicks register, the file will ensure that everything has a value and that
+             * the value is not repeated.
+             * @param V
+             */
+            @Override
+            public void onClick(View V) {
+
+<span class="nc" id="L104">                fname = fnameEdit.getText().toString();</span>
+<span class="nc" id="L105">                lname = lnameedit.getText().toString();</span>
+<span class="nc" id="L106">                user = useredit.getText().toString();</span>
+<span class="nc" id="L107">                pass = passedit.getText().toString();</span>
+<span class="nc" id="L108">                email = emailedit.getText().toString();</span>
+
+                //checks to make sure all values are in place, and that they are abiding to the rules.
+<span class="nc bnc" id="L111" title="All 2 branches missed.">                if (fname.isEmpty()) {</span>
+<span class="nc" id="L112">                    Toast.makeText(getApplicationContext(), &quot;Please enter a First Name&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">                } else if (lname.isEmpty()) {</span>
+<span class="nc" id="L114">                    Toast.makeText(getApplicationContext(), &quot;Please enter a Last Name&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">                } else if (user.isEmpty()) {</span>
+<span class="nc" id="L116">                    Toast.makeText(getApplicationContext(), &quot;Please enter a Username&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L117" title="All 4 branches missed.">                } else if (pass.isEmpty() || pass.length() &lt; 8) {</span>
+<span class="nc" id="L118">                    Toast.makeText(getApplicationContext(), &quot;Please enter a valid Password&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L119" title="All 4 branches missed.">                } else if (email.isEmpty() || !email.contains(&quot;@&quot;)) {</span>
+<span class="nc" id="L120">                    Toast.makeText(getApplicationContext(), &quot;Please enter a valid email&quot;, Toast.LENGTH_LONG).show();</span>
+                } else {
+<span class="nc" id="L122">                    postRequest();</span>
+                }
+
+<span class="nc" id="L125">            }</span>
+        });
+<span class="nc" id="L127">    }</span>
+
+    /**
+     * Creates a post request that posts your account to the server database when the account is
+     * successfully created, and brings you to the dashboard upon registration
+     */
+    private void postRequest() {
+<span class="nc" id="L134">        StringRequest request = new StringRequest(</span>
+                Request.Method.POST,
+                URL_POST_REQ,
+<span class="nc" id="L137">                new Response.Listener&lt;String&gt;() {</span>
+
+                    /**
+                     * Prints out the response if the Account is successfully created.
+                     * @param response
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L145">                        Toast.makeText(getApplicationContext(), &quot;Account Successfully Created&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L146">                        Intent intent = new Intent(RegisterScreen.this, Dashboard.class);</span>
+<span class="nc" id="L147">                        startActivity(intent);</span>
+<span class="nc" id="L148">                    }</span>
+                },
+<span class="nc" id="L150">                new Response.ErrorListener() {</span>
+                    /**
+                     * prints out the error if there is an error creating the account
+                     * @param error
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L157">                        Toast.makeText(getApplicationContext(), &quot;Error Making your Account: &quot; + error.getMessage(), Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L158">                        error.printStackTrace();</span>
+<span class="nc" id="L159">                    }</span>
+                }
+<span class="nc" id="L161">        ) {</span>
+            /**
+             * gets the parameters of the values in the String Request.
+             * @return
+             */
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L168">                Map&lt;String, String&gt; params = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L169">                params.put(&quot;firstName&quot;, fname);</span>
+<span class="nc" id="L170">                params.put(&quot;lastName&quot;, lname);</span>
+<span class="nc" id="L171">                params.put(&quot;username&quot;, user);</span>
+<span class="nc" id="L172">                params.put(&quot;password&quot;, pass);</span>
+<span class="nc" id="L173">                params.put(&quot;email&quot;, email);</span>
+<span class="nc" id="L174">                return params;</span>
+            }
+
+            /**
+             * gets the headers of the string request.
+             * @return headers.
+             * @throws AuthFailureError error if header is not authenticated.
+             */
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L184">                Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L185">                headers.put(&quot;Content-Type&quot;, &quot;application/x-www-form-urlencoded&quot;);</span>
+
+<span class="nc" id="L187">                return headers;</span>
+            }
+        };
+
+<span class="nc" id="L191">        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);</span>
+<span class="nc" id="L192">    }</span>
+}
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

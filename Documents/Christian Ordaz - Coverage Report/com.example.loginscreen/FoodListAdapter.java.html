@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FoodListAdapter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">FoodListAdapter.java</span></div><h1>FoodListAdapter.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+<span class="fc" id="L32">public class FoodListAdapter extends ArrayAdapter&lt;FoodItemObject&gt; {</span>
+    private List&lt;FoodItemObject&gt; items;
+    private Context context;
+<span class="fc" id="L35">    private boolean modifyClicked = false;</span>
+
+
+    public FoodListAdapter(Context context, List&lt;FoodItemObject&gt; items) {
+<span class="fc" id="L39">        super(context, 0, items);</span>
+<span class="fc" id="L40">        this.items = items;</span>
+<span class="fc" id="L41">        this.context = context;</span>
+<span class="fc" id="L42">    }</span>
+
+    @SuppressLint(&quot;SetTextI18n&quot;)
+    @NonNull
+    @Override
+    public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+        // Get the data item for this position
+<span class="fc" id="L49">        FoodItemObject item = getItem(position);</span>
+
+        // Check if an existing view is being reused, otherwise inflate the view
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">        if (convertView == null) {</span>
+<span class="fc" id="L53">            convertView = LayoutInflater.from(getContext()).inflate(R.layout.food_list_layout, parent, false);</span>
+        }
+
+        // Lookup views for data population
+<span class="fc" id="L57">        TextView name = convertView.findViewById(R.id.foodName);</span>
+<span class="fc" id="L58">        TextView calories = convertView.findViewById(R.id.foodCalsValue);</span>
+<span class="fc" id="L59">        TextView protein = convertView.findViewById(R.id.foodProteinValue);</span>
+<span class="fc" id="L60">        TextView carbs = convertView.findViewById(R.id.foodCarbsValue);</span>
+<span class="fc" id="L61">        TextView fat = convertView.findViewById(R.id.foodFatValue);</span>
+<span class="fc" id="L62">        TextView serv = convertView.findViewById(R.id.servingsValue);</span>
+<span class="fc" id="L63">        Button deleteFood = convertView.findViewById(R.id.deleteButton);</span>
+<span class="fc" id="L64">        Button modify = convertView.findViewById(R.id.modifyButton);</span>
+<span class="fc" id="L65">        EditText editServings = convertView.findViewById(R.id.modifyServings);</span>
+
+
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">        assert item != null;  // Ensure item is not null</span>
+
+        // Populate the data into the template view using the data object
+<span class="fc" id="L71">        serv.setText(String.valueOf(item.getServings()));</span>
+<span class="fc" id="L72">        name.setText(item.getName());</span>
+<span class="fc" id="L73">        calories.setText(String.valueOf(item.getCals()));</span>
+<span class="fc" id="L74">        protein.setText(String.valueOf(item.getProtein()));</span>
+<span class="fc" id="L75">        carbs.setText(String.valueOf(item.getCarbs()));</span>
+<span class="fc" id="L76">        fat.setText(String.valueOf(item.getFat()));</span>
+<span class="fc" id="L77">        editServings.setVisibility(View.INVISIBLE);</span>
+
+        // Set the onClickListener for the delete button
+<span class="fc" id="L80">        deleteFood.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+                // Call the method to delete the item from the database
+<span class="nc" id="L84">                deleteItemFromDatabase(item.getName(), position);</span>
+<span class="nc" id="L85">            }</span>
+        });
+
+        //
+<span class="fc" id="L89">        modify.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+                // Call method to update calories
+<span class="nc bnc" id="L93" title="All 2 branches missed.">                if (!modifyClicked) {</span>
+<span class="nc" id="L94">                    serv.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L95">                    editServings.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L96">                    modifyClicked = true;</span>
+                } else {
+                    try {
+<span class="nc" id="L99">                        int newServings = Integer.parseInt(editServings.getText().toString());</span>
+<span class="nc" id="L100">                        serv.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L101">                        editServings.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L102">                        modifyClicked = false;</span>
+<span class="nc" id="L103">                        serv.setText(editServings.getText());</span>
+<span class="nc" id="L104">                        editServings.setText(&quot;&quot;);</span>
+<span class="nc" id="L105">                        updateFoodInDatabase(Integer.toString(item.getId()), item, item.getServings());</span>
+
+<span class="nc" id="L107">                    } catch (NumberFormatException e) {</span>
+<span class="nc" id="L108">                        serv.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L109">                        editServings.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L110">                        modifyClicked = false;</span>
+<span class="nc" id="L111">                        Toast.makeText(getContext().getApplicationContext(), &quot;Enter a number&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L112">                    }</span>
+                }
+
+<span class="nc" id="L115">            }</span>
+        });
+
+        // Return the completed view to render on screen
+<span class="fc" id="L119">        return convertView;</span>
+    }
+
+    private void updateFoodInDatabase(String id, FoodItemObject item, int servings) {
+<span class="nc" id="L123">        String url = &quot;http://coms-3090-071.class.las.iastate.edu:8080/food/edit/1&quot;;</span>
+        //String url = &quot;https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//put?id=1&quot;;
+        // Create a JSONObject with the updated values
+<span class="nc" id="L126">        JSONObject params = new JSONObject();</span>
+        try {
+<span class="nc" id="L128">            params.put(&quot;servingSize&quot;, servings);</span>
+<span class="nc" id="L129">            params.put(&quot;calories&quot;, item.getCals());</span>
+<span class="nc" id="L130">            params.put(&quot;protein&quot;, item.getProtein());</span>
+<span class="nc" id="L131">            params.put(&quot;carbohydrates&quot;, item.getCarbs());</span>
+<span class="nc" id="L132">            params.put(&quot;fat&quot;, item.getFat());</span>
+<span class="nc" id="L133">            params.put(&quot;name&quot;, item.getName());  // Make sure the name is updated too</span>
+<span class="nc" id="L134">        } catch (JSONException e) {</span>
+<span class="nc" id="L135">            e.printStackTrace();</span>
+<span class="nc" id="L136">        }</span>
+
+        // Create the PUT request
+<span class="nc" id="L139">        JsonObjectRequest putRequest = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                url,
+                params,
+<span class="nc" id="L143">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle success response
+<span class="nc" id="L147">                        Toast.makeText(context, &quot;Item updated successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L148">                        item.updateServings(servings);  // Update the item locally</span>
+<span class="nc" id="L149">                        notifyDataSetChanged();  // Refresh the ListView</span>
+<span class="nc" id="L150">                    }</span>
+                },
+<span class="nc" id="L152">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error response
+<span class="nc" id="L156">                        Toast.makeText(context, &quot;Item Updated Successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L157">                    }</span>
+                });
+
+        // Add the request to the request queue
+<span class="nc" id="L161">        VolleySingleton.getInstance(context).addToRequestQueue(putRequest);</span>
+<span class="nc" id="L162">    }</span>
+
+
+    // Method to delete the item from the database and update the ListView
+    private void deleteItemFromDatabase(String name, int position) {
+<span class="nc" id="L167">        String URL_DEL = &quot;http://coms-3090-071.class.las.iastate.edu:8080/food/delete/1&quot;;</span>
+
+<span class="nc" id="L169">        StringRequest delFoodReq = new StringRequest(</span>
+                Request.Method.DELETE,
+                URL_DEL,
+<span class="nc" id="L172">                new Response.Listener&lt;String&gt;() {</span>
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L175">                        Toast.makeText(context, &quot;Food has been deleted&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L176">                    }</span>
+                },
+<span class="nc" id="L178">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L181">                        Toast.makeText(context, &quot;Food failed to be deleted&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L182">                        Log.e(&quot;Volley Error: &quot;, error.toString());</span>
+<span class="nc" id="L183">                    }</span>
+                }
+<span class="nc" id="L185">        ) {</span>
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L188">                Map&lt;String, String&gt; params = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L189">                params.put(&quot;name&quot;, items.get(position).getName());</span>
+<span class="nc" id="L190">                return params;</span>
+            }
+
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L195">                Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L196">                headers.put(&quot;Content-Type&quot;, &quot;application/x-www-form-urlencoded&quot;);</span>
+<span class="nc" id="L197">                return headers;</span>
+            }
+        };
+<span class="nc" id="L200">        VolleySingleton.getInstance(context).addToRequestQueue(delFoodReq);</span>
+<span class="nc" id="L201">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

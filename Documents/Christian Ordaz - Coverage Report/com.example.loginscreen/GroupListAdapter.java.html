@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GroupListAdapter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">GroupListAdapter.java</span></div><h1>GroupListAdapter.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import android.content.Context;
+import android.content.Intent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.List;
+
+<span class="nc" id="L28">public class GroupListAdapter extends ArrayAdapter&lt;GroupObject&gt; {</span>
+
+    private List&lt;GroupObject&gt; items;
+    private Context context;
+
+
+    public GroupListAdapter(Context context, List&lt;GroupObject&gt; items) {
+<span class="nc" id="L35">        super(context, 0, items);</span>
+<span class="nc" id="L36">        this.context = context;</span>
+<span class="nc" id="L37">        this.items = items;</span>
+<span class="nc" id="L38">    }</span>
+
+    @NonNull
+    @Override
+    public View getView(int pos, View convertView, @NonNull ViewGroup p) {
+<span class="nc" id="L43">        GroupObject item = getItem(pos);</span>
+
+<span class="nc bnc" id="L45" title="All 2 branches missed.">        if (convertView == null) {</span>
+<span class="nc" id="L46">            convertView = LayoutInflater.from(getContext()).inflate(R.layout.group_list_layout, p, false);</span>
+
+        }
+
+<span class="nc" id="L50">        TextView name = convertView.findViewById(R.id.groupName);</span>
+<span class="nc" id="L51">        TextView groupSize = convertView.findViewById(R.id.groupSizeValue);</span>
+<span class="nc" id="L52">        TextView description = convertView.findViewById(R.id.description_text);</span>
+<span class="nc" id="L53">        Button joinGroup = convertView.findViewById(R.id.joinButton);</span>
+<span class="nc" id="L54">        Button deleteGroup = convertView.findViewById(R.id.deleteButton);</span>
+<span class="nc" id="L55">        Button viewGroup = convertView.findViewById(R.id.viewGroupButton);</span>
+
+<span class="nc bnc" id="L57" title="All 2 branches missed.">        assert item != null; //checks to ensure that the value of the item is not null</span>
+
+<span class="nc" id="L59">        name.setText(item.getName());</span>
+<span class="nc" id="L60">        description.setText(item.getDescription());</span>
+<span class="nc" id="L61">        groupSize.setText(item.getGroupsize());</span>
+
+
+        //sets an on click listener for when a user clicks on the join group button
+<span class="nc" id="L65">        joinGroup.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L68">                String gs = groupSize.getText().toString();</span>
+                int ngs;
+               try {
+<span class="nc" id="L71">                    ngs = Integer.parseInt(gs) + 1;</span>
+<span class="nc" id="L72">                } catch (NumberFormatException e) {</span>
+<span class="nc" id="L73">                   Toast.makeText(context, &quot;You have officially joined the group&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L74">                  return;</span>
+<span class="nc" id="L75">                }</span>
+
+<span class="nc" id="L77">                groupSize.setText(String.valueOf(ngs));</span>
+<span class="nc" id="L78">                GroupUpdate(ngs, item);</span>
+<span class="nc" id="L79">            }</span>
+        });
+
+        //sets a click listener for when the user wants to delete a group
+<span class="nc" id="L83">        deleteGroup.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L86">                deleteGroupDB(item.getID(), item);</span>
+<span class="nc" id="L87">            }</span>
+        });
+
+<span class="nc" id="L90">        viewGroup.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L93">                Intent intent = new Intent(context, SingleGroupDashboard.class);</span>
+<span class="nc" id="L94">                context.startActivity(intent);</span>
+<span class="nc" id="L95">            }</span>
+        });
+
+<span class="nc" id="L98">        return convertView;</span>
+
+
+    }
+
+    private void GroupUpdate(int newGroupSize, GroupObject item) {
+<span class="nc" id="L104">        String UPDATE_URL = &quot;http://coms3090-071.class.las.iastate.edu:8080/groups/&quot; + item.getID();</span>
+
+<span class="nc" id="L106">        JSONObject object = new JSONObject();</span>
+        try {
+<span class="nc" id="L108">            object.put(&quot;groupsize&quot;, newGroupSize);</span>
+<span class="nc" id="L109">        } catch (JSONException e) {</span>
+<span class="nc" id="L110">            e.printStackTrace();</span>
+<span class="nc" id="L111">        }</span>
+
+<span class="nc" id="L113">        JsonObjectRequest put = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                UPDATE_URL,
+                object,
+<span class="nc" id="L117">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L120">                        Toast.makeText(context, &quot;You have officially joined the group!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L121">                        notifyDataSetChanged();</span>
+<span class="nc" id="L122">                    }</span>
+                },
+<span class="nc" id="L124">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L127">                        Toast.makeText(context, &quot;Error joining the group: &quot; + error.getMessage(), Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L128">                    }</span>
+                }
+        );
+
+<span class="nc" id="L132">        Volley.newRequestQueue(context).add(put);</span>
+<span class="nc" id="L133">    }</span>
+
+    private void deleteGroupDB(long id, GroupObject item) {
+        //String DELETE_URL = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/deleteGroup&quot;; //GET THIS URL FROM HONG
+<span class="nc" id="L137">        String DELETE_URL = &quot;http://coms-3090-071.class.las.iastate.edu:8080/groups/&quot; + item.getID();</span>
+
+<span class="nc" id="L139">        JsonObjectRequest deleteRequest = new JsonObjectRequest(</span>
+                Request.Method.DELETE,
+                DELETE_URL,
+                null,
+<span class="nc" id="L143">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L146">                        Toast.makeText(context, &quot;Group has been deleted&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L147">                        notifyDataSetChanged();</span>
+<span class="nc" id="L148">                    }</span>
+                },
+<span class="nc" id="L150">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L153">                        Toast.makeText(context, &quot;Group has been Deleted&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L154">                        error.printStackTrace();</span>
+<span class="nc" id="L155">                    }</span>
+                }
+        );
+
+<span class="nc" id="L159">        Volley.newRequestQueue(context).add(deleteRequest);</span>
+<span class="nc" id="L160">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>

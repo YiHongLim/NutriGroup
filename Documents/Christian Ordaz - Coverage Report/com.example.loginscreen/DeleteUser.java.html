@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DeleteUser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.loginscreen</a> &gt; <span class="el_source">DeleteUser.java</span></div><h1>DeleteUser.java</h1><pre class="source lang-java linenums">package com.example.loginscreen;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.content.Intent;
+import com.android.volley.AuthFailureError;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import org.json.JSONException;
+import org.json.JSONObject;
+import android.view.View;
+import android.widget.Toast;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import java.util.HashMap;
+import java.util.Map;
+
+<span class="nc" id="L24">public class DeleteUser extends AppCompatActivity {</span>
+
+    Button delete, btlogin;
+    TextView deleteTitle, user, pass, passconfirmed;
+    EditText useredit, passedit, passconfedit;
+    String username, password, confirmedpass;
+
+
+    public static final String URL_GET_USERS = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/users&quot;;
+    //public static final String URL_DELETE_REQ = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/username&quot;;
+    //public stat final String URL_GET_USERS =  &quot;http://coms-3090-071.class.las.iastate.edu:8080/users&quot;
+    public static final String URL_DELETE_REQ = &quot;https://http://coms-3090-071.class.las.iastate.edu:8080/users/delete/username&quot;;
+
+    //private static final String URL_GET_USERS = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user&quot;;
+    //private static final String URL_DELETE_REQ = &quot;https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user&quot;;
+   // public static final String URL_GET_USERS =  &quot;http://coms-3090-071.class.las.iastate.edu:8080/users&quot;;
+    //public static final String URL_DELETE_REQ = &quot;http://coms-3090-071.class.las.iastate.edu:8080/users/delete&quot;;
+
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L46">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L47">        setContentView(R.layout.delete_user_page);</span>
+
+<span class="nc" id="L49">        delete = findViewById(R.id.deleteUserButton);</span>
+<span class="nc" id="L50">        btlogin = findViewById(R.id.backToLoginButton);</span>
+
+<span class="nc" id="L52">        deleteTitle = findViewById(R.id.deleteUserTitle);</span>
+<span class="nc" id="L53">        user = findViewById(R.id.usernameLabel);</span>
+<span class="nc" id="L54">        pass = findViewById(R.id.passwordLabel);</span>
+<span class="nc" id="L55">        passconfirmed = findViewById(R.id.confirmPasswordLabel);</span>
+
+<span class="nc" id="L57">        useredit = findViewById(R.id.usernameInput);</span>
+<span class="nc" id="L58">        passedit = findViewById(R.id.passwordInput);</span>
+<span class="nc" id="L59">        passconfedit = findViewById(R.id.confirmPasswordInput);</span>
+
+<span class="nc" id="L61">        btlogin.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L64">                Intent intent = new Intent(DeleteUser.this, LoginScreen.class);</span>
+<span class="nc" id="L65">                startActivity(intent);</span>
+<span class="nc" id="L66">            }</span>
+        });
+
+<span class="nc" id="L69">        delete.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L72">                username = useredit.getText().toString();</span>
+<span class="nc" id="L73">                password = passedit.getText().toString();</span>
+<span class="nc" id="L74">                confirmedpass = passconfedit.getText().toString();</span>
+
+<span class="nc bnc" id="L76" title="All 2 branches missed.">                if (username.isEmpty()) {</span>
+<span class="nc" id="L77">                    Toast.makeText(getApplicationContext(), &quot;Please enter a Username&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">                } else if (password.isEmpty()) {</span>
+<span class="nc" id="L79">                    Toast.makeText(getApplicationContext(), &quot;Please enter a Password&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">                } else if (confirmedpass.isEmpty()) {</span>
+<span class="nc" id="L81">                    Toast.makeText(getApplicationContext(), &quot;Please confirm your password&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc bnc" id="L82" title="All 2 branches missed.">                } else if (!password.equals(confirmedpass)) {</span>
+<span class="nc" id="L83">                    Toast.makeText(getApplicationContext(), &quot;Passwords do not match&quot;, Toast.LENGTH_LONG).show();</span>
+                } else {
+<span class="nc" id="L85">                    fetchAllUsersAndDelete();</span>
+                }
+<span class="nc" id="L87">            }</span>
+        });
+<span class="nc" id="L89">    }</span>
+
+    private void fetchAllUsersAndDelete() {
+<span class="nc" id="L92">        StringRequest getUsersRequest = new StringRequest(</span>
+                Request.Method.GET,
+                URL_GET_USERS,
+<span class="nc" id="L95">                new Response.Listener&lt;String&gt;() {</span>
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                        if (response.contains(username)) {</span>
+<span class="nc" id="L99">                            deleteUser();</span>
+                        } else {
+<span class="nc" id="L101">                            Toast.makeText(getApplicationContext(), &quot;User not found&quot;, Toast.LENGTH_LONG).show();</span>
+                        }
+<span class="nc" id="L103">                    }</span>
+                },
+<span class="nc" id="L105">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L108">                        Toast.makeText(getApplicationContext(), &quot;Error fetching users: &quot; + error.getMessage(), Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L109">                    }</span>
+                }
+        );
+
+<span class="nc" id="L113">        Volley.newRequestQueue(getApplicationContext()).add(getUsersRequest);</span>
+<span class="nc" id="L114">    }</span>
+
+    private void deleteUser() {
+
+<span class="nc" id="L118">        String usernameToDelete = useredit.getText().toString();</span>
+
+<span class="nc" id="L120">        StringRequest deleteRequest = new StringRequest(</span>
+                Request.Method.DELETE,
+                URL_DELETE_REQ,
+<span class="nc" id="L123">                new Response.Listener&lt;String&gt;() {</span>
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L126">                        Toast.makeText(getApplicationContext(), &quot;User deleted successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L127">                    }</span>
+                },
+<span class="nc" id="L129">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L132">                        Toast.makeText(getApplicationContext(), &quot;Error deleting user: &quot; + error.getMessage(), Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L133">                        error.printStackTrace();</span>
+<span class="nc" id="L134">                    }</span>
+                }
+<span class="nc" id="L136">        ) {</span>
+            @Override
+            protected Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L139">                Map&lt;String, String&gt; params = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L140">                params.put(&quot;username&quot;, usernameToDelete);</span>
+<span class="nc" id="L141">                return params;</span>
+            }
+
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L146">                Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L147">                headers.put(&quot;Content-Type&quot;, &quot;application/x-www-form-urlencoded&quot;);</span>
+<span class="nc" id="L148">                return headers;</span>
+            }
+        };
+
+<span class="nc" id="L152">        Volley.newRequestQueue(getApplicationContext()).add(deleteRequest);</span>
+<span class="nc" id="L153">    }</span>
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span>Generated by the Android Gradle plugin 8.6.0</div></body></html>
