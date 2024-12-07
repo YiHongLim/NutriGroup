@@ -1,2 +1,4 @@
-package coms309_roundtrip.WorkoutTracker.Weightlifting;public class WeightliftingController {
+package coms309_roundtrip.WorkoutTracker.Weightlifting;
+
+public class WeightliftingController {
 }

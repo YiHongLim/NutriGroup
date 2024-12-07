@@ -37,7 +37,9 @@ import java.util.List;
         "coms309_roundtrip.chat",
         "coms309_roundtrip.Notifications",
         "coms309_roundtrip.BarcodeScanner",
-        "coms309_roundtrip.LiquidTable"
+        "coms309_roundtrip.LiquidTable",
+        "coms309_roundtrip.WorkoutTracker.Workout"
+
 })
 public class BackendApplication {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package Service;
+package coms309_roundtrip.Service;
 
 import coms309_roundtrip.WorkoutTracker.Cardio.Cardio;
 import coms309_roundtrip.WorkoutTracker.Cardio.CardioRepository;

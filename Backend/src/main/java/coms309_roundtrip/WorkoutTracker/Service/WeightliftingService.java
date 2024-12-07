@@ -1,4 +1,4 @@
-package Service;
+package coms309_roundtrip.Service;
 
 import coms309_roundtrip.WorkoutTracker.Weightlifting.Weightlifting;
 import coms309_roundtrip.WorkoutTracker.Weightlifting.WeightliftingRepository;
