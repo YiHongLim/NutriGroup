@@ -1,6 +1,11 @@
 package coms309_roundtrip.Notifications;
 
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.Repository;
 
-public interface NotificationRepository extends CrudRepository<Notification, Integer> {
+import java.util.List;
+
+public interface NotificationRepository extends JpaRepository<Notification, Long> {
+    List<Notification> findByUserIdOrderByTimeDesc(Long userId);
 }

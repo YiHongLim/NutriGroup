@@ -1,0 +1,242 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > BarcodeController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309_roundtrip.BarcodeScanner</a>
+</div>
+
+<h1>Coverage Summary for Class: BarcodeController (coms309_roundtrip.BarcodeScanner)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">BarcodeController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (1/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/26)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    6.4%
+  </span>
+  <span class="absValue">
+    (3/47)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309_roundtrip.BarcodeScanner;
+&nbsp;
+&nbsp;import com.fasterxml.jackson.core.JsonProcessingException;
+&nbsp;import com.fasterxml.jackson.databind.JsonNode;
+&nbsp;import com.fasterxml.jackson.databind.ObjectMapper;
+&nbsp;import coms309_roundtrip.FoodTable.Food;
+&nbsp;import coms309_roundtrip.FoodTable.FoodRepository;
+&nbsp;import coms309_roundtrip.socialMedia.comments.Comment;
+&nbsp;import coms309_roundtrip.socialMedia.posts.Post;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.media.Content;
+&nbsp;import io.swagger.v3.oas.annotations.media.Schema;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.HashMap;
+&nbsp;import java.util.Map;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/api/barcode&quot;)
+&nbsp;public class BarcodeController {
+&nbsp;
+&nbsp;    private final BarcodeService barcodeService;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private final FoodRepository foodRepository;
+&nbsp;
+<b class="fc">&nbsp;    public BarcodeController(BarcodeService barcodeService, FoodRepository foodRepository) {</b>
+<b class="fc">&nbsp;        this.barcodeService = barcodeService;</b>
+<b class="fc">&nbsp;        this.foodRepository = foodRepository;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;find food with barcode&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;scan successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = Post.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;scan unsuccessful&quot;, content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @PostMapping(&quot;/scan&quot;)
+&nbsp;    public ResponseEntity&lt;String&gt; scanBarcode(@RequestBody Barcode barcode) {
+&nbsp;
+<b class="nc">&nbsp;        if (barcode == null || barcode.getCode() == null) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.BAD_REQUEST)</b>
+<b class="nc">&nbsp;                    .body(&quot;Error: Barcode is null or invalid.&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        System.out.println(&quot;Received barcode: &quot; + barcode.getCode());</b>
+&nbsp;
+<b class="nc">&nbsp;        boolean isValid = barcodeService.validateBarcode(barcode);</b>
+<b class="nc">&nbsp;        if (!isValid) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(&quot;Invalid barcode format.&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        String productDetails = barcodeService.getProductDetails(barcode);</b>
+<b class="nc">&nbsp;        if (productDetails == null || productDetails.isEmpty()) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(&quot;Error: Product details not found.&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        System.out.println(&quot;Product details string: &quot; + productDetails);</b>
+&nbsp;
+<b class="nc">&nbsp;        ObjectMapper objectMapper = new ObjectMapper();</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            JsonNode jsonNode = objectMapper.readTree(productDetails);</b>
+&nbsp;
+<b class="nc">&nbsp;            if (jsonNode.get(&quot;name&quot;) == null) {</b>
+<b class="nc">&nbsp;                return ResponseEntity.status(HttpStatus.BAD_REQUEST)</b>
+<b class="nc">&nbsp;                        .body(&quot;Error: Missing product name.&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            String name = jsonNode.get(&quot;name&quot;).asText();</b>
+<b class="nc">&nbsp;            int calories = jsonNode.has(&quot;calories&quot;) ? jsonNode.get(&quot;calories&quot;).asInt(0) : 0;</b>
+<b class="nc">&nbsp;            int protein = jsonNode.has(&quot;protein&quot;) ? jsonNode.get(&quot;protein&quot;).asInt(0) : 0;</b>
+<b class="nc">&nbsp;            int fat = jsonNode.has(&quot;fat&quot;) ? jsonNode.get(&quot;fat&quot;).asInt(0) : 0;</b>
+<b class="nc">&nbsp;            int carbohydrates = jsonNode.has(&quot;carbohydrates&quot;) ? jsonNode.get(&quot;carbohydrates&quot;).asInt(0) : 0;</b>
+<b class="nc">&nbsp;            int servingSize = jsonNode.has(&quot;servingSize&quot;) ? jsonNode.get(&quot;servingSize&quot;).asInt(1) : 1;</b>
+&nbsp;
+<b class="nc">&nbsp;            Food food = new Food();</b>
+&nbsp;
+<b class="nc">&nbsp;            food.setName(name != null ? name : &quot;Unknown Product&quot;);</b>
+<b class="nc">&nbsp;            food.setCalories(calories);</b>
+<b class="nc">&nbsp;            food.setProtein(protein);</b>
+<b class="nc">&nbsp;            food.setFat(fat);</b>
+<b class="nc">&nbsp;            food.setCarbohydrates(carbohydrates);</b>
+<b class="nc">&nbsp;            food.setServingSize(servingSize);</b>
+&nbsp;
+<b class="nc">&nbsp;            foodRepository.save(food);</b>
+&nbsp;
+<b class="nc">&nbsp;            return ResponseEntity.ok(&quot;Product added: &quot; + food.getName() + &quot;\nid: &quot; + food.getId());</b>
+&nbsp;
+<b class="nc">&nbsp;        } catch (JsonProcessingException e) {</b>
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.BAD_REQUEST)</b>
+<b class="nc">&nbsp;                    .body(&quot;Error: Invalid product detail format.&quot;);</b>
+<b class="nc">&nbsp;        } catch (Exception e) {</b>
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)</b>
+<b class="nc">&nbsp;                    .body(&quot;Error: Failed to process product details.&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get a product by code&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found the product&quot;,
+&nbsp;                    content = { @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class)) }),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;product not found&quot;,
+&nbsp;                    content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @GetMapping(&quot;/product/{code}&quot;)
+&nbsp;    public ResponseEntity&lt;String&gt; getProductDetails(@PathVariable String code) {
+<b class="nc">&nbsp;        Barcode barcode = new Barcode(code);</b>
+<b class="nc">&nbsp;        String productInfo = barcodeService.getProductDetails(barcode);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (productInfo != null) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(&quot;Product Info: &quot; + productInfo);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(&quot;Product not found.&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-04 21:12</div>
+</div>
+</body>
+</html>

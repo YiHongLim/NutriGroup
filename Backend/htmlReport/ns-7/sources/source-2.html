@@ -1,0 +1,221 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PersonalGoalController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309_roundtrip.personalGoal</a>
+</div>
+
+<h1>Coverage Summary for Class: PersonalGoalController (coms309_roundtrip.personalGoal)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PersonalGoalController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (1/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3.7%
+  </span>
+  <span class="absValue">
+    (1/27)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309_roundtrip.personalGoal;
+&nbsp;
+&nbsp;import coms309_roundtrip.user.ApplicationUser;
+&nbsp;import coms309_roundtrip.user.UserRepository;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.media.Content;
+&nbsp;import io.swagger.v3.oas.annotations.media.Schema;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import org.apache.coyote.Response;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/users/{userId}/personalGoals&quot;)
+<b class="fc">&nbsp;public class PersonalGoalController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private PersonalGoalRepository personalGoalRepository;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private UserRepository userRepository;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Retrieve all personal goals&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;All goals retrieved successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = PersonalGoal.class)))
+&nbsp;    })    @GetMapping(&quot;/all&quot;)
+&nbsp;    public ResponseEntity&lt;List&lt;PersonalGoal&gt;&gt; getAllGoals() {
+<b class="nc">&nbsp;        return ResponseEntity.ok(personalGoalRepository.findAll());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Retrieve personal goals for a specific user&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;User&#39;s goals retrieved successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = PersonalGoal.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User&#39;s goals not found&quot;, content = @Content)
+&nbsp;    })    @GetMapping
+&nbsp;    public ResponseEntity&lt;PersonalGoal&gt; getGoals(@PathVariable Long userId) {
+<b class="nc">&nbsp;        Optional&lt;PersonalGoal&gt; goal = personalGoalRepository.findByUserId(userId);</b>
+<b class="nc">&nbsp;        return goal.map(ResponseEntity::ok).orElseGet(() -&gt; ResponseEntity.notFound().build());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Create a new personal goal for a user&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Goal created successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;User already has a personal goal&quot;, content = @Content),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User not found&quot;, content = @Content)
+&nbsp;    })    @PostMapping
+&nbsp;    public ResponseEntity&lt;String&gt; createGoal(@PathVariable Long userId, @RequestBody PersonalGoal goal) {
+<b class="nc">&nbsp;        Optional&lt;ApplicationUser&gt; user = userRepository.findById(userId);</b>
+<b class="nc">&nbsp;        if (user.isPresent()) {</b>
+<b class="nc">&nbsp;            if (personalGoalRepository.findByUserId(userId).isPresent()) {</b>
+<b class="nc">&nbsp;                return ResponseEntity.badRequest().body(&quot;User already has a personal goal&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            goal.setUser(user.get());</b>
+<b class="nc">&nbsp;            personalGoalRepository.save(goal);</b>
+<b class="nc">&nbsp;            return new ResponseEntity&lt;&gt;(&quot;Goals created successfully&quot;, HttpStatus.CREATED);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return ResponseEntity.notFound().build();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update a user&#39;s personal goal&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Goal updated successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User&#39;s goals not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @PutMapping
+&nbsp;    public ResponseEntity&lt;String&gt; updateGoal(@PathVariable Long userId, @RequestBody PersonalGoal goalDetails) {
+<b class="nc">&nbsp;        Optional&lt;PersonalGoal&gt; goal = personalGoalRepository.findByUserId(userId);</b>
+<b class="nc">&nbsp;        if (goal.isPresent()) {</b>
+<b class="nc">&nbsp;            PersonalGoal updatedGoal = goal.get();</b>
+<b class="nc">&nbsp;            updatedGoal.setCalorieGoal(goalDetails.getCalorieGoal());</b>
+<b class="nc">&nbsp;            updatedGoal.setProteinGoal(goalDetails.getProteinGoal());</b>
+<b class="nc">&nbsp;            updatedGoal.setCarbGoal(goalDetails.getCarbGoal());</b>
+<b class="nc">&nbsp;            updatedGoal.setFatGoal(goalDetails.getFatGoal());</b>
+<b class="nc">&nbsp;            personalGoalRepository.save(updatedGoal);</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(&quot;Goal updated successfully&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return ResponseEntity.notFound().build();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a user&#39;s personal goal&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Goal deleted successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User&#39;s goals not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @DeleteMapping
+&nbsp;    public ResponseEntity&lt;String&gt; deleteGoal(@PathVariable Long userId) {
+<b class="nc">&nbsp;        Optional&lt;PersonalGoal&gt; goal = personalGoalRepository.findByUserId(userId);</b>
+<b class="nc">&nbsp;        if (goal.isPresent()) {</b>
+<b class="nc">&nbsp;            personalGoalRepository.delete(goal.get());</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(&quot;Goal deleted successfully&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            return ResponseEntity.notFound().build();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-04 21:12</div>
+</div>
+</body>
+</html>

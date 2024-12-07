@@ -1,7 +1,6 @@
 package coms309_roundtrip.WorkoutTracker.Cardio;
 
-import coms309_roundtrip.Service.CardioService;
-import org.apache.coyote.Response;
+import coms309_roundtrip.WorkoutTracker.Service.CardioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

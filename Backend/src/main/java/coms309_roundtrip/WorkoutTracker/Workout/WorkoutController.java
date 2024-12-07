@@ -1,6 +1,6 @@
 package coms309_roundtrip.WorkoutTracker.Workout;
 
-import coms309_roundtrip.Service.WorkoutService;
+import coms309_roundtrip.WorkoutTracker.Service.WorkoutService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -61,7 +61,6 @@ public class NotificationSocket {
             // Broadcast message if it's not directed at a specific user
             broadcast(message);
         }
-
     }
 
     /**

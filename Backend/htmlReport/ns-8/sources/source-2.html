@@ -1,0 +1,227 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > CommentController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309_roundtrip.socialMedia.comments</a>
+</div>
+
+<h1>Coverage Summary for Class: CommentController (coms309_roundtrip.socialMedia.comments)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">CommentController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (3/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (20/30)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309_roundtrip.socialMedia.comments;
+&nbsp;
+&nbsp;import coms309_roundtrip.socialMedia.posts.Post;
+&nbsp;import coms309_roundtrip.socialMedia.posts.PostRepository;
+&nbsp;import coms309_roundtrip.user.ApplicationUser;
+&nbsp;import coms309_roundtrip.user.UserRepository;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.media.Content;
+&nbsp;import io.swagger.v3.oas.annotations.media.ExampleObject;
+&nbsp;import io.swagger.v3.oas.annotations.media.Schema;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.security.core.parameters.P;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;import org.springframework.web.service.annotation.GetExchange;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RestControllerAdvice
+&nbsp;@RequestMapping(&quot;/comments&quot;)
+&nbsp;public class CommentController {
+&nbsp;
+&nbsp;    private final CommentRepository commentRepository;
+&nbsp;    private final PostRepository postRepository;
+&nbsp;    private final UserRepository userRepository;
+&nbsp;
+&nbsp;    @Autowired
+<b class="fc">&nbsp;    public CommentController(CommentRepository commentRepository, PostRepository postRepository, UserRepository userRepository) {</b>
+<b class="fc">&nbsp;        this.commentRepository = commentRepository;</b>
+<b class="fc">&nbsp;        this.postRepository = postRepository;</b>
+<b class="fc">&nbsp;        this.userRepository = userRepository;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get a comment by postId&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found the comment&quot;,
+&nbsp;            content = { @Content(mediaType = &quot;application/json&quot;,
+&nbsp;            schema = @Schema(implementation = Comment.class)) }),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Comment not found&quot;,
+&nbsp;            content = @Content)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/post/{postId}&quot;)
+&nbsp;    public ResponseEntity&lt;List&lt;Comment&gt;&gt; getCommentsByPostId(@PathVariable Long postId,
+&nbsp;                                                             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = &quot;Get comments by postID&quot;, required = true, content = @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                                                             schema = @Schema(implementation = Comment.class), examples = @ExampleObject(value = &quot;{ \&quot;content\&quot;: \&quot;Great post\&quot;, \&quot;userId\&quot;: 1&quot;))) @RequestBody Comment comment){
+<b class="nc">&nbsp;        Post post = postRepository.findById(postId).orElseThrow(() -&gt; new RuntimeException(&quot;Post not found&quot;));</b>
+<b class="nc">&nbsp;        List&lt;Comment&gt; comments = commentRepository.findByPost(post);</b>
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(comments, HttpStatus.OK);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get comments by userId&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Comments retrieved successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/user/{userId}&quot;)
+&nbsp;    public ResponseEntity&lt;List&lt;Comment&gt;&gt; getCommentsByUserId(@PathVariable Long userId) {
+<b class="nc">&nbsp;        ApplicationUser user = userRepository.findById(userId).orElseThrow(() -&gt; new RuntimeException(&quot;User not found&quot;));</b>
+<b class="nc">&nbsp;        List&lt;Comment&gt; comments = commentRepository.findByUser(user);</b>
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(comments, HttpStatus.OK);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Add a comment to a post&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Comment added successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Post or User not found&quot;, content = @Content),
+&nbsp;            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Invalid input provided&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @PostMapping(&quot;/add/{postId}/{userId}&quot;)
+&nbsp;    public ResponseEntity&lt;String&gt; addComment(@PathVariable Long postId, @PathVariable Long userId, @RequestBody Comment commentDetails) {
+<b class="fc">&nbsp;        Post post = postRepository.findById(postId).orElseThrow(() -&gt; new RuntimeException(&quot;Post not found&quot;));</b>
+<b class="fc">&nbsp;        ApplicationUser user = userRepository.findById(userId).orElseThrow(() -&gt; new RuntimeException(&quot;User not found&quot;));</b>
+&nbsp;
+<b class="fc">&nbsp;        Comment comment = new Comment();</b>
+<b class="fc">&nbsp;        comment.setContent(commentDetails.getContent());</b>
+<b class="fc">&nbsp;        comment.setUser(user);</b>
+<b class="fc">&nbsp;        comment.setPost(post);</b>
+<b class="fc">&nbsp;        commentRepository.save(comment);</b>
+&nbsp;
+<b class="fc">&nbsp;        post.setCommentCount(post.getCommentCount() + 1);</b>
+<b class="fc">&nbsp;        postRepository.save(post);</b>
+<b class="fc">&nbsp;        return new ResponseEntity&lt;&gt;(&quot;Comment: \&quot;&quot; + comment.getContent() + &quot;\&quot; added&quot;, HttpStatus.CREATED);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update a comment&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Comment updated successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Comment not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;update/{commentId}&quot;)
+&nbsp;    public ResponseEntity&lt;Comment&gt; updateComment(@PathVariable Long commentId, @RequestBody Comment commentDetails) {
+<b class="nc">&nbsp;        Comment comment = commentRepository.findById(commentId).orElseThrow(() -&gt; new RuntimeException(&quot;Comment not found&quot;));</b>
+<b class="nc">&nbsp;        comment.setContent(commentDetails.getContent());</b>
+<b class="nc">&nbsp;        commentRepository.save(comment);</b>
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(comment, HttpStatus.OK);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a comment&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Comment deleted successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Comment not found&quot;)
+&nbsp;    })
+&nbsp;    @DeleteMapping(&quot;/delete/{commentId}&quot;)
+&nbsp;    public ResponseEntity&lt;String&gt; deleteComment(@PathVariable Long commentId) {
+<b class="fc">&nbsp;        Comment comment = commentRepository.findById(commentId).orElseThrow(() -&gt; new RuntimeException(&quot;Comment not found&quot;));</b>
+<b class="fc">&nbsp;        Post post = comment.getPost();</b>
+<b class="fc">&nbsp;        commentRepository.delete(comment);</b>
+&nbsp;
+<b class="fc">&nbsp;        post.setCommentCount(post.getCommentCount() - 1);</b>
+<b class="fc">&nbsp;        postRepository.save(post);</b>
+<b class="fc">&nbsp;        return new ResponseEntity&lt;&gt;(&quot;Comment deleted&quot;, HttpStatus.OK);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-04 21:12</div>
+</div>
+</body>
+</html>

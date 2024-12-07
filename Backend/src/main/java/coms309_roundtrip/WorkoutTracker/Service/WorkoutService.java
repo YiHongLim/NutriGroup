@@ -1,4 +1,4 @@
-package coms309_roundtrip.Service;
+package coms309_roundtrip.WorkoutTracker.Service;
 
 import coms309_roundtrip.WorkoutTracker.Workout.Workout;
 import coms309_roundtrip.WorkoutTracker.Workout.WorkoutRepository;

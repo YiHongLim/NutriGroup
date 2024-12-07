@@ -73,7 +73,7 @@ public class BackendApplication {
     @Autowired
     private BarcodeRepository barcodeRepository;
 
-//    /**
+    /**
 @Bean
 public CommandLineRunner dataLoader() {
     return args -> {
@@ -220,6 +220,6 @@ public CommandLineRunner dataLoader() {
         System.out.println("Sample personal goals loaded.");
     };
 }
-//    **/
+    **/
 
 }
