@@ -76,4 +76,7 @@ public class ApplicationUser {
         this.password = password;
         this.ifActive = ifActive;
     }
+
+
+
 }
