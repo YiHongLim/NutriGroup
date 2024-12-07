@@ -4,17 +4,25 @@ import java.io.IOException;
 import java.util.Hashtable;
 import java.util.Map;
 
+import coms309_roundtrip.user.ApplicationUser;
+import coms309_roundtrip.user.UserRepository;
 import jakarta.websocket.*;
 import jakarta.websocket.server.PathParam;
 import jakarta.websocket.server.ServerEndpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @ServerEndpoint("/notification/{username}")
 @Component
 public class NotificationSocket {
 
+    @Autowired
+    private NotificationService notificationService;
+
+    @Autowired
+    private UserRepository userRepository;
     // Store all socket session and their corresponding username
     // Two maps for the ease of retrieval by key
     private static Map < Session, String > sessionUsernameMap = new Hashtable < > ();

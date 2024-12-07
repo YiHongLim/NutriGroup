@@ -45,8 +45,8 @@ public class Notification {
         this.user = user;
     }
 
-    public Notification(String content, Group group) {
-        this(content, group, null);
+    public Notification(String content, ApplicationUser user) {
+        this(content, null, user);
     }
 
 }
