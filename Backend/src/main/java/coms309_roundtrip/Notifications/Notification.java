@@ -24,7 +24,7 @@ public class Notification {
     private String content;
 
     @Column(nullable = false)
-    private LocalDateTime timestamp;
+    private LocalDateTime time;
 
     @ManyToOne
     @JoinColumn(name = "group_id", nullable = true)
@@ -40,7 +40,7 @@ public class Notification {
 
     public Notification(String content, Group group, ApplicationUser user) {
         this.content = content;
-        this.timestamp = LocalDateTime.now();
+        this.time = LocalDateTime.now();
         this.group = group;
         this.user = user;
     }

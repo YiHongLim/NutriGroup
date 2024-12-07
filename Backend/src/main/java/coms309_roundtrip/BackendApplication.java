@@ -1,13 +1,8 @@
 package coms309_roundtrip;
 
 import coms309_roundtrip.BarcodeScanner.BarcodeRepository;
-import coms309_roundtrip.groups.Group;
-import coms309_roundtrip.personalGoal.PersonalGoal;
-import coms309_roundtrip.socialMedia.comments.Comment;
 import coms309_roundtrip.socialMedia.comments.CommentRepository;
-import coms309_roundtrip.socialMedia.likes.Like;
 import coms309_roundtrip.socialMedia.likes.LikeRepository;
-import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.socialMedia.posts.PostRepository;
 import coms309_roundtrip.user.*;
 import coms309_roundtrip.FoodTable.*;
@@ -18,7 +13,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
-import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
