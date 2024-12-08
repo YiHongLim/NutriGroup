@@ -44,9 +44,7 @@ public class CommentController {
             content = @Content)
     })
     @GetMapping("/post/{postId}")
-    public ResponseEntity<List<Comment>> getCommentsByPostId(@PathVariable Long postId,
-                                                             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Get comments by postID", required = true, content = @Content(mediaType = "application/json",
-                                                             schema = @Schema(implementation = Comment.class), examples = @ExampleObject(value = "{ \"content\": \"Great post\", \"userId\": 1"))) @RequestBody Comment comment){
+    public ResponseEntity<List<Comment>> getCommentsByPostId(@PathVariable Long postId){
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("Post not found"));
         List<Comment> comments = commentRepository.findByPost(post);
         return new ResponseEntity<>(comments, HttpStatus.OK);

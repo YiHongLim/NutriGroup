@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ContextConfiguration(classes = BackendApplication.class)
-@TestPropertySource(properties = "spring.security.enabled=false")
 @RunWith(SpringRunner.class)
 public class YihongSystemTest {
 
@@ -33,37 +32,20 @@ public class YihongSystemTest {
         RestAssured.baseURI = "http://localhost";
     }
 
-//    @Test
-//    public void getCommentsByPostIdTest() {
-//        Long postId = 1L;
-//
-//        // Send the GET request to fetch comments by postId
-//        Response response = RestAssured.given()
-//                .header("Content-Type", "application/json")
-//                .when()
-//                .get("/comments/post/" + postId);
-//
-//        // Assert the response status is 200 OK
-//        assertEquals(200, response.getStatusCode(), "Expected HTTP status 200 but got " + response.getStatusCode());
-//
-//        String responseBody = response.getBody().asString();
-//
-//        try {
-//            // Parse the response body as a JSON Array
-//            JSONArray commentsArray = new JSONArray(responseBody);
-//            System.out.println("Response Body: " + responseBody);
-//
-//            // Assert that the response contains at least one comment
-//            assertTrue(commentsArray.length() > 0, "Should return at least one comment");
-//
-//            // Get the last comment in the array
-//            JSONObject firstComment = commentsArray.getJSONObject(commentsArray.length() - 1);
-//
-//        } catch (JSONException e) {
-//            // Fail the test if the response is not a valid JSON Array
-//            fail("Response is not a valid JSON Array: " + e.getMessage());
-//        }
-//    }
+    @Test
+    public void getCommentsByPostIdTest() {
+        Long postId = 1L;
+
+        // Send the GET request to fetch comments by postId
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .get("/comments/post/" + postId);
+
+        int statusCode = response.getStatusCode();
+        assertEquals(200, statusCode);
+
+    }
 
     @Test
     public void addCommentTest() {
@@ -167,4 +149,41 @@ public class YihongSystemTest {
         assertTrue(responseBody.contains("Like removed successfully"),
                 "Response should confirm like removal");
     }
+
+    @Test
+    public void getAllGroupsTest() {
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .get("/groups");
+
+        assertEquals(200, response.getStatusCode());
+    }
+
+    @Test
+    public void getGroupByIdTest() {
+        Long groupId = 1L;
+
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .get("/groups/" + groupId);
+
+        assertEquals(200, response.getStatusCode());
+    }
+
+    @Test
+    public void createGroupTest() {
+        Long userId = 1L;
+
+        JSONObject requestBody = new JSONObject();
+        try {
+            requestBody.put("name", "Test Group");
+            requestBody.put("description", "This is a test group");
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }
