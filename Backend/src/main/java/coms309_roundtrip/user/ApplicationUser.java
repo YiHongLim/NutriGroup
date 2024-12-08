@@ -44,7 +44,6 @@ public class ApplicationUser {
     @Column(nullable = true)
     private String profilePictureUrl;
 
-
     @ManyToMany(mappedBy = "members")
     @JsonIgnore
     private List<Group> groups;

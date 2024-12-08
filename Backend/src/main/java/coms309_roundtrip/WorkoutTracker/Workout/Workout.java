@@ -1,5 +1,6 @@
 package coms309_roundtrip.WorkoutTracker.Workout;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import coms309_roundtrip.WorkoutTracker.Cardio.Cardio;
 import coms309_roundtrip.WorkoutTracker.Weightlifting.Weightlifting;
 import jakarta.persistence.*;
@@ -31,6 +32,7 @@ public class Workout {
     private int caloriesBurnt;
 
     @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private List<Cardio> cardioActivities;
 
     @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)

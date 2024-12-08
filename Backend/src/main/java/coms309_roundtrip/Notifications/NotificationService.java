@@ -11,6 +11,10 @@ public class NotificationService {
     @Autowired
     private NotificationRepository notificationRepository;
 
+    public Notification save(Notification notification) {
+        return notificationRepository.save(notification);
+    }
+
     public List<Notification> getNotificationsByUserId(Long userId) {
         return notificationRepository.findByUserIdOrderByTimeDesc(userId);
     }
@@ -26,6 +30,5 @@ public class NotificationService {
             throw new RuntimeException("Notification not found");
         }
     }
-
 
 }

@@ -1,5 +1,6 @@
 package coms309_roundtrip.WorkoutTracker.Weightlifting;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import coms309_roundtrip.WorkoutTracker.Workout.Workout;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -29,6 +30,7 @@ public class Weightlifting {
 
     @ManyToOne
     @JoinColumn(name="workout_id", nullable = false)
+    @JsonBackReference
     private Workout workout;
 
     public Weightlifting() {

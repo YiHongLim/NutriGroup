@@ -1,6 +1,7 @@
 package coms309_roundtrip.Notifications;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.Hashtable;
 import java.util.Map;
 
@@ -18,10 +19,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class NotificationSocket {
 
-    @Autowired
     private NotificationService notificationService;
 
-    @Autowired
     private UserRepository userRepository;
     // Store all socket session and their corresponding username
     // Two maps for the ease of retrieval by key
@@ -31,6 +30,10 @@ public class NotificationSocket {
     // server side logger
     private final Logger logger = LoggerFactory.getLogger(NotificationSocket.class);
 
+    public NotificationSocket() {
+        this.userRepository = SpringContext.getBean(UserRepository.class);
+        this.notificationService = SpringContext.getBean(NotificationService.class);
+    }
     /**
      * This method is called when a new WebSocket connection is established.
      *
@@ -42,9 +45,16 @@ public class NotificationSocket {
 
         logger.info("[onOpen] " + username);
 
+        if (username == null || username.trim().isEmpty()) {
+            session.close(new CloseReason(CloseReason.CloseCodes.CANNOT_ACCEPT, "Invalid username"));
+            return;
+        }
+
         sessionUsernameMap.put(session, username);
 
         usernameSessionMap.put(username, session);
+
+        logger.info("Session added for username: " + username);
 
     }
 
@@ -115,7 +125,28 @@ public class NotificationSocket {
      */
     private void sendMessageToPArticularUser(String username, String message) {
         try {
-            usernameSessionMap.get(username).getBasicRemote().sendText(message);
+            Session session = usernameSessionMap.get(username);
+
+            ApplicationUser user = userRepository.findByUsername(username);
+
+            if (session == null) {
+                logger.error("No session found for username: " + username);
+
+                if (user != null) {
+                // Create and save a notification
+                Notification notification = new Notification();
+                notification.setContent(message);
+                notification.setUser(user);
+                notification.setTime(LocalDateTime.now());
+                notificationService.save(notification); // Save to DB
+                logger.info("Notification saved for user: " + username);
+                } else {
+                    logger.error("User not found: " + username);
+                }
+                return;
+            }
+
+            session.getBasicRemote().sendText(message);
         } catch (IOException e) {
             logger.info("[DM Exception] " + e.getMessage());
         }
@@ -129,11 +160,19 @@ public class NotificationSocket {
     private void broadcast(String message) {
         sessionUsernameMap.forEach((session, username) -> {
             try {
+                ApplicationUser user = userRepository.findByUsername(username);
+
+                if (user != null) {
+                    Notification notification = new Notification();
+                    notification.setContent(message);
+                    notification.setUser(user);
+                    notification.setTime(LocalDateTime.now());
+                    notificationService.save(notification);
+                }
                 session.getBasicRemote().sendText(message);
             } catch (IOException e) {
                 logger.info("[Broadcast Exception] " + e.getMessage());
             }
         });
     }
-
 }

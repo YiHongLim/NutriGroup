@@ -15,7 +15,7 @@ public class WorkoutController {
     private WorkoutService workoutService;
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Workout>> getWorkoutsByUserId(Long userId) {
+    public ResponseEntity<List<Workout>> getWorkoutsByUserId(@PathVariable Long userId) {
         List<Workout> workouts = workoutService.getWorkoutsByUserId(userId);
         return ResponseEntity.ok(workouts);
     }
