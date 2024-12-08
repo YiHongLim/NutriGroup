@@ -1,7 +1,5 @@
 package com.example.loginscreen;
 
-
-
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
@@ -242,7 +240,6 @@ public class ChristianSystemTest {
             onView(withId(R.id.carb_goal_num)).check(matches(withText(carbs)));
             onView(withId(R.id.fat_goal_num)).check(matches(withText(fat)));
 
-
         } catch (InterruptedException e) {
             e.printStackTrace();
         } finally {
@@ -250,8 +247,4 @@ public class ChristianSystemTest {
             Intents.release();
         }
     }
-
-
-
-
 }
