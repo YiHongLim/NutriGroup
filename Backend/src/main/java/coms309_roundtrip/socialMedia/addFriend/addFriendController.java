@@ -1,47 +1,74 @@
 package coms309_roundtrip.socialMedia.addFriend;
 
 import coms309_roundtrip.user.ApplicationUser;
+import coms309_roundtrip.user.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/friends")
 public class addFriendController {
 
-    private addFriendRepository addFriendRepository;
+    private final UserRepository userRepository;
+    private final addFriendRepository addFriendRepository;
 
-    @GetMapping()
-    public List<ApplicationUser> getUsers() {
-        return addFriendRepository.findAll();
+    @Autowired
+    public addFriendController(UserRepository userRepository, addFriendRepository addFriendRepository) {
+        this.userRepository = userRepository;
+        this.addFriendRepository = addFriendRepository;
     }
 
-    @GetMapping("/{username}")
-    public ApplicationUser getUser(@PathVariable String username) {
-        return addFriendRepository.findByUsername(username);
-    }
+    @PostMapping("/add/{username}")
+    public ResponseEntity<String> addFriend(@PathVariable String username, @RequestParam String currentUsername) {
+        Optional<ApplicationUser> currentUserOpt = Optional.ofNullable(userRepository.findByUsername(currentUsername));
+        Optional<ApplicationUser> friendUserOpt = Optional.ofNullable(userRepository.findByUsername(username));
 
-    @GetMapping("/{id}")
-    public Optional<ApplicationUser> getUser(@PathVariable long id) {
-        return addFriendRepository.findById(id);
-    }
-
-    @GetMapping("/add/{username}")
-    public ApplicationUser getUserByUsername(@PathVariable String username) {
-        return addFriendRepository.addByUsername(username);
-    }
-
-    @DeleteMapping("/remove/{username}")
-    public String removeUser(@RequestParam(required = false) Long userId, @RequestParam(required = false) @PathVariable String username) {
-        if (userId != null) {
-            addFriendRepository.deleteById(userId);
-            return "friend successfully removed (id): " + userId;
-        } else if (username != null) {
-            addFriendRepository.deleteByUsername(username);
-            return "friend successfully removed (username): " + username;
+        if (currentUserOpt.isEmpty() || friendUserOpt.isEmpty()) {
+            return ResponseEntity.badRequest().body("User or friend not found!");
         }
-        return "Invalid parameters provided!";
+
+        ApplicationUser currentUser = currentUserOpt.get();
+        ApplicationUser friendUser = friendUserOpt.get();
+
+        if (addFriendRepository.existsByUsers(currentUser, friendUser)) {
+            return ResponseEntity.badRequest().body("You are already friends with " + username);
+        }
+
+        addFriend friendship = new addFriend(currentUser, friendUser);
+        addFriendRepository.save(friendship);
+
+        return ResponseEntity.ok("Friend added successfully: " + username);
     }
 
+    // Get friends of a user
+    @GetMapping("/{username}")
+    public ResponseEntity<?> getFriends(@PathVariable String username) {
+        Optional<ApplicationUser> userOpt = Optional.ofNullable(userRepository.findByUsername(username));
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.badRequest().body("User not found!");
+        }
+
+        ApplicationUser user = userOpt.get();
+        return ResponseEntity.ok(addFriendRepository.findFriendsByUser(user));
+    }
+
+    // Remove a friend
+    @DeleteMapping("/remove")
+    public ResponseEntity<String> removeFriend(@RequestParam String username, @RequestParam String currentUsername) {
+        Optional<ApplicationUser> currentUserOpt = Optional.ofNullable(userRepository.findByUsername(currentUsername));
+        Optional<ApplicationUser> friendUserOpt = Optional.ofNullable(userRepository.findByUsername(username));
+
+        if (currentUserOpt.isEmpty() || friendUserOpt.isEmpty()) {
+            return ResponseEntity.badRequest().body("User or friend not found!");
+        }
+
+        ApplicationUser currentUser = currentUserOpt.get();
+        ApplicationUser friendUser = friendUserOpt.get();
+
+        addFriendRepository.deleteByUsers(currentUser, friendUser);
+        return ResponseEntity.ok("Friend successfully removed: " + username);
+    }
 }

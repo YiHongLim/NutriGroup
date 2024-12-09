@@ -23,16 +23,9 @@ public class LiquidController {
         return ResponseEntity.ok(savedLog);
     }
 
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Liquid>> getLogsForUser(@PathVariable Long userId) {
-        List<Liquid> logs = liquidRepository.findByUserId(userId);
-        return ResponseEntity.ok(logs);
-    }
-
-    @GetMapping("/user/{userId}/date/{date}")
-    public ResponseEntity<List<Liquid>> getLogsForUserByDate(@PathVariable Long userId, @PathVariable String date) {
-        LocalDate logDate = LocalDate.parse(date);
-        List<Liquid> logs = liquidRepository.findByUserIdAndDate(userId, logDate);
+    @GetMapping()
+    public ResponseEntity<List<Liquid>> getAllLogs() {
+        List<Liquid> logs = liquidRepository.findAll();
         return ResponseEntity.ok(logs);
     }
 
