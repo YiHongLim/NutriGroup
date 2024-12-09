@@ -19,6 +19,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -44,6 +45,7 @@ public class NotificationCenter extends AppCompatActivity {
         setContentView(R.layout.notification_center);
         initialize();
 
+        notiAdapter = new NotificationListAdapter(this, new ArrayList<>());
         notiList.setAdapter(notiAdapter);
 
         getNotis();
@@ -60,6 +62,7 @@ public class NotificationCenter extends AppCompatActivity {
 
     // helper to get all notifications by user id
     private void getNotis() {
+        URL_GET_NOTI = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getnoti";
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_GET_NOTI,

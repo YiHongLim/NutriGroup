@@ -38,7 +38,7 @@ public class AddCardio extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 // go back to dashboard
-                startActivity(new Intent(AddCardio.this, Dashboard.class));
+                startActivity(new Intent(AddCardio.this, WorkoutTracker.class));
             }
         });
 
@@ -70,6 +70,8 @@ public class AddCardio extends AppCompatActivity {
 
 
     private void postCardio(JSONObject jsonObject) {
+        POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/addcardio";
+
         StringRequest request = new StringRequest(
                 Request.Method.POST,
                 POST_URL,
@@ -78,7 +80,7 @@ public class AddCardio extends AppCompatActivity {
                     public void onResponse(String response) {
                         Log.d("Volley Response: ", response);
                         Toast.makeText(getApplicationContext(), "Cardio Added to Tracker", Toast.LENGTH_LONG).show();
-                        startActivity(new Intent(AddCardio.this, Dashboard.class));
+                        startActivity(new Intent(AddCardio.this, WorkoutTracker.class));
                     }
                 },
                 new Response.ErrorListener() {

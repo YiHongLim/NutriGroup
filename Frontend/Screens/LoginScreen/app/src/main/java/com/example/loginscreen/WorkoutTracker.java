@@ -19,8 +19,11 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class WorkoutTracker extends AppCompatActivity {
@@ -40,11 +43,17 @@ public class WorkoutTracker extends AppCompatActivity {
     private String URL_GET_WEIGHT = "";
     private String URL_GET_CARDIO = "";
 
+
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.workout_tracker);
 
         initialize();
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        String currentDate = sdf.format(new Date());
+        date.setText(currentDate);
 
         weightAdapter = new WeightliftListAdapter(this, new ArrayList<>());
         cardioAdapter = new CardioListAdapter(this, new ArrayList<>());
@@ -79,21 +88,17 @@ public class WorkoutTracker extends AppCompatActivity {
                 startActivity(new Intent(WorkoutTracker.this, AddCardio.class));
             }
         });
+
+        updateTracker();
     }
 
     private void updateTracker() {
-        int intense = 0;
+
         int totalCal = 0;
-        int itemCalVal = 0;
 
         if(!totalCardioList.isEmpty()) {
             for (CardioObject cardioItem: totalCardioList) {
-                intense = cardioItem.getIntesnity();
-
-                // get the intense value from the hashmap, it'll return the value count for the intensity
-                itemCalVal = calVals.get(intense);
-                totalCal += itemCalVal;
-
+                totalCal += cardioItem.getCalories();
             }
 
             cardioCals.setText(String.valueOf(totalCal));
@@ -107,6 +112,9 @@ public class WorkoutTracker extends AppCompatActivity {
         /**
          * THIS IS THE JSON ARRAY REQUEST FOR THE WEIGHTLIFTING GET METHOD
          */
+        // this is for postman testing.
+        URL_GET_WEIGHT = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getweights";
+
         JsonArrayRequest weightArrReq = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_GET_WEIGHT,
@@ -169,6 +177,7 @@ public class WorkoutTracker extends AppCompatActivity {
         /**
          * THIS IS JSON ARR REQ FOR CARDIO
          */
+        URL_GET_CARDIO = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getcardio";
         JsonArrayRequest cardioArrReq = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_GET_CARDIO,
@@ -188,7 +197,7 @@ public class WorkoutTracker extends AppCompatActivity {
                                 int duration = Integer.parseInt(jsonObject.getString("duration"));
                                 int intensity = Integer.parseInt(jsonObject.getString("intensity"));
 
-                                CardioObject cardioItem = new CardioObject(name, duration, intensity, id);
+                                CardioObject cardioItem = new CardioObject(name, duration, intensity, id, 0);
                                 totalCardioList.add(cardioItem);
                                 cardioAdapter.add(cardioItem);
                             } catch (JSONException e) {
@@ -242,6 +251,8 @@ public class WorkoutTracker extends AppCompatActivity {
         cardio = findViewById(R.id.cardio_list);
         weightLift = findViewById(R.id.weightlifting_list);
 
+        totalWeightList = new ArrayList<>();
+        totalCardioList = new ArrayList<>();
 
         calVals.put(1, 1);
         calVals.put(2, 2);

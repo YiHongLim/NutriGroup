@@ -42,6 +42,7 @@ public class WeightliftListAdapter extends ArrayAdapter<WeightliftObject>{
 
     }
 
+    @SuppressLint("SetTextI18n")
     @NonNull
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         WeightliftObject weight = getItem(position);
@@ -55,6 +56,11 @@ public class WeightliftListAdapter extends ArrayAdapter<WeightliftObject>{
         TextView reps = convertView.findViewById(R.id.reps_value);
         TextView lbs = convertView.findViewById(R.id.weight_value);
         Button delete = convertView.findViewById(R.id.delete_button);
+
+        weightName.setText(weight.getWeightName());
+        sets.setText(Integer.toString(weight.getSets()));
+        reps.setText(Integer.toString(weight.getReps()));
+        lbs.setText(Integer.toString(weight.getWeight()));
 
         assert weight != null;
 
@@ -71,7 +77,8 @@ public class WeightliftListAdapter extends ArrayAdapter<WeightliftObject>{
 
 
     private void deleteWeight(WeightliftObject weight, int position) {
-        URL_DEL_WEIGHT = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting/" + String.valueOf(weight.getWeightId());
+        // Use the actual endpoint
+        String URL_DEL_WEIGHT = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deleteweight";
 
         StringRequest deletePostReq = new StringRequest(
                 Request.Method.DELETE,
@@ -80,22 +87,28 @@ public class WeightliftListAdapter extends ArrayAdapter<WeightliftObject>{
                     @Override
                     public void onResponse(String response) {
                         Toast.makeText(context, "Weightlifting Successfully Deleted", Toast.LENGTH_LONG).show();
-                        weights.remove(position);
-                        notifyDataSetChanged();
+
+                        // Validate the position before removing the item
+                        if (position >= 0 && position < weights.size()) {
+                            weights.remove(position);
+                            notifyDataSetChanged();
+                            Log.d("Deletion Success", "Weightlifting item at position " + position + " deleted.");
+                        } else {
+                            Log.e("Deletion Error", "Invalid position: " + position + ", List size: " + weights.size());
+                        }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(context, "Deletion failed", Toast.LENGTH_LONG).show();
-                        Log.e("Volley Error: ", error.toString());
+                        Log.e("Volley Error", error.toString());
                     }
                 }
         ) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();
-                // Add Authorization header (replace with actual token from your session)
                 headers.put("Content-Type", "application/json");
                 return headers;
             }
@@ -109,5 +122,6 @@ public class WeightliftListAdapter extends ArrayAdapter<WeightliftObject>{
 
         Volley.newRequestQueue(context).add(deletePostReq);
     }
+
 
 }

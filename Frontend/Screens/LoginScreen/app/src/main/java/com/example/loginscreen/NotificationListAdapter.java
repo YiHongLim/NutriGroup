@@ -75,7 +75,7 @@ public class NotificationListAdapter extends ArrayAdapter<NotificationObject> {
         if(notiText.getText().toString().contains("liked")) {
             goToComment.setVisibility(View.INVISIBLE);
         } else {
-            goToComment.setVisibility(View.INVISIBLE);
+            goToComment.setVisibility(View.VISIBLE);
         }
 
         // got to the comment section
@@ -92,7 +92,7 @@ public class NotificationListAdapter extends ArrayAdapter<NotificationObject> {
         notiDel.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                URL_DEL_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications/" + notification.getNotificationID();
+                //URL_DEL_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications/" + notification.getNotificationID();
 
                 StringRequest deleteNotiReq = new StringRequest(
                         Request.Method.DELETE,

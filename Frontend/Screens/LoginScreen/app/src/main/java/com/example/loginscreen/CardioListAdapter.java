@@ -25,6 +25,7 @@ import com.android.volley.toolbox.Volley;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,21 +43,34 @@ public class CardioListAdapter extends ArrayAdapter<CardioObject> {
     }
 
     @NonNull
+    @Override
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+        // Get the CardioObject for the current position
         CardioObject cardio = getItem(position);
 
-        if(convertView == null) {
+        // Inflate the view if it's not already created (reuse for performance)
+        if (convertView == null) {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.cardio_list, parent, false);
         }
 
+        // Ensure the object is not null
         assert cardio != null;
 
+        // Initialize the views in the layout
         TextView cardioName = convertView.findViewById(R.id.cardio_name);
         TextView duration = convertView.findViewById(R.id.duration_value);
         TextView intensity = convertView.findViewById(R.id.intensity_value);
-        TextView calories = convertView.findViewById(R.id.calories_value);
+        TextView calories = convertView.findViewById(R.id.calories_value); // Optional, check usage
         Button delete = convertView.findViewById(R.id.delete_button);
 
+        // Populate the views with the data from the CardioObject
+        cardioName.setText(cardio.getCardioName()); // Ensure `getName()` works correctly
+        duration.setText(String.valueOf(cardio.getDuration())); // Convert to string
+        intensity.setText(String.valueOf(cardio.getIntesnity())); // Convert to string
+        calories.setText(String.valueOf(cardio.getCalories()));
+
+
+        // Set the delete button functionality
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -67,9 +81,10 @@ public class CardioListAdapter extends ArrayAdapter<CardioObject> {
         return convertView;
     }
 
-    private void deleteCardio(CardioObject cardio, int position) {
-        URL_DEL_CARDIO = "http://coms-3090-071.class.las.iastate.edu:8080/cardio/" + String.valueOf(cardio.getCardioId());
 
+    private void deleteCardio(CardioObject cardio, int position) {
+        // Use the actual endpoint
+        String URL_DEL_CARDIO = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deletecardio";
 
         StringRequest deletePostReq = new StringRequest(
                 Request.Method.DELETE,
@@ -78,22 +93,28 @@ public class CardioListAdapter extends ArrayAdapter<CardioObject> {
                     @Override
                     public void onResponse(String response) {
                         Toast.makeText(context, "Cardio Successfully Deleted", Toast.LENGTH_LONG).show();
-                        cardios.remove(position);
-                        notifyDataSetChanged();
+
+                        // Validate the position before removing the item
+                        if (position >= 0 && position < cardios.size()) {
+                            cardios.remove(position);
+                            notifyDataSetChanged();
+                            Log.d("Deletion Success", "Cardio at position " + position + " deleted.");
+                        } else {
+                            Log.e("Deletion Error", "Invalid position: " + position + ", List size: " + cardios.size());
+                        }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(context, "Deletion failed", Toast.LENGTH_LONG).show();
-                        Log.e("Volley Error: ", error.toString());
+                        Log.e("Volley Error", error.toString());
                     }
                 }
         ) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();
-                // Add Authorization header (replace with actual token from your session)
                 headers.put("Content-Type", "application/json");
                 return headers;
             }
@@ -107,6 +128,7 @@ public class CardioListAdapter extends ArrayAdapter<CardioObject> {
 
         Volley.newRequestQueue(context).add(deletePostReq);
     }
+
 
 
 }
