@@ -265,25 +265,26 @@ public CommandLineRunner dataLoader() {
         }
         return user; // Return the existing or newly created user
     }
-private void createWorkoutWithActivities(ApplicationUser user, String workoutName, String date, int caloriesBurnt,
+
+    private void createWorkoutWithActivities(ApplicationUser user, String workoutName, String date, int caloriesBurnt,
                                          String cardioName, int duration, int intensity,
                                          String weightliftingName, int sets, int reps, int weight) {
-    // Check if workout already exists
-    if (workoutRepository.findByNameAndUserId(workoutName, user.getId()).isEmpty()) {
-        // Create workout
-        Workout workout = new Workout(workoutName, user.getId(), date, caloriesBurnt);
-        workoutRepository.save(workout);
+        // Check if workout already exists
+        if (workoutRepository.findByNameAndUserId(workoutName, user.getId()).isEmpty()) {
+            // Create workout
+            Workout workout = new Workout(workoutName, user.getId(), date, caloriesBurnt);
+            workoutRepository.save(workout);
 
-        // Create cardio activity
-        Cardio cardio = new Cardio(cardioName, duration, intensity, workout);
-        cardioRepository.save(cardio);
+            // Create cardio activity
+            Cardio cardio = new Cardio(cardioName, duration, intensity, workout);
+            cardioRepository.save(cardio);
 
-        // Create weightlifting activity
-        Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight, workout);
-        weightliftingRepository.save(weightlifting);
+            // Create weightlifting activity
+            Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight, workout);
+            weightliftingRepository.save(weightlifting);
 
-        System.out.println("Workout created: " + workoutName + " for user: " + user.getUsername());
+            System.out.println("Workout created: " + workoutName + " for user: " + user.getUsername());
+        }
     }
-}
 
 }
