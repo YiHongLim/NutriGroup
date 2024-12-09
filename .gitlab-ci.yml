@@ -10,10 +10,6 @@ maven-build:
   tags:                 # to specify which runner to execute this job
     - springboot_tag    # change to your runner's tag
   script:               # what to execute for this job
-    - echo "Building the project..."
-    - export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
-    - export PATH=$JAVA_HOME/bin:$PATH
-    - echo $JAVA_HOME
     - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
     - mvn package       # maven package
   artifacts:            # where to output the packaged jar file, change 'Backend' to to where you have the pom.xml
