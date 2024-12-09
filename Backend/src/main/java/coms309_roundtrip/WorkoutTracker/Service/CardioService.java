@@ -1,0 +1,44 @@
+package coms309_roundtrip.WorkoutTracker.Service;
+
+import coms309_roundtrip.WorkoutTracker.Cardio.Cardio;
+import coms309_roundtrip.WorkoutTracker.Cardio.CardioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class CardioService {
+
+    @Autowired
+    private CardioRepository cardioRepository;
+
+    public List<Cardio> getCardioByWorkoutId(Long workoutId) {
+        return cardioRepository.findByWorkoutId(workoutId);
+    }
+
+    public Cardio addCardio(Cardio cardio) {
+        return cardioRepository.save(cardio);
+    }
+
+    public Cardio editCardio(Long cardioId, Cardio updatedCardio) {
+        Optional<Cardio> existingCardio = cardioRepository.findById(cardioId);
+        if (existingCardio.isPresent()) {
+            Cardio cardio = existingCardio.get();
+            cardio.setName(updatedCardio.getName());
+            cardio.setDuration(updatedCardio.getDuration());
+            cardio.setIntensity(updatedCardio.getIntensity());
+            return cardioRepository.save(cardio);
+        }
+        throw new RuntimeException("Cardio activity not found");
+    }
+
+    public void deleteCardio(Long cardioId) {
+        if (cardioRepository.existsById(cardioId)) {
+            cardioRepository.deleteById(cardioId);
+        } else {
+            throw new RuntimeException("Cardio activity not found");
+        }
+    }
+}

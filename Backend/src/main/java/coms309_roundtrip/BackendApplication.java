@@ -1,6 +1,12 @@
 package coms309_roundtrip;
 
 import coms309_roundtrip.BarcodeScanner.BarcodeRepository;
+import coms309_roundtrip.WorkoutTracker.Cardio.Cardio;
+import coms309_roundtrip.WorkoutTracker.Cardio.CardioRepository;
+import coms309_roundtrip.WorkoutTracker.Weightlifting.Weightlifting;
+import coms309_roundtrip.WorkoutTracker.Weightlifting.WeightliftingRepository;
+import coms309_roundtrip.WorkoutTracker.Workout.Workout;
+import coms309_roundtrip.WorkoutTracker.Workout.WorkoutRepository;
 import coms309_roundtrip.groups.Group;
 import coms309_roundtrip.personalGoal.PersonalGoal;
 import coms309_roundtrip.socialMedia.comments.Comment;
@@ -29,13 +35,18 @@ import java.util.List;
         "coms309_roundtrip.user",
         "coms309_roundtrip.groups",
         "coms309_roundtrip.FoodTable",
+        "coms309_roundtrip.addFriend",
         "coms309_roundtrip.socialMedia.comments",
         "coms309_roundtrip.socialMedia.posts",
         "coms309_roundtrip.socialMedia.likes",
         "coms309_roundtrip.personalGoal",
         "coms309_roundtrip.chat",
         "coms309_roundtrip.Notifications",
-        "coms309_roundtrip.BarcodeScanner"
+        "coms309_roundtrip.BarcodeScanner",
+        "coms309_roundtrip.LiquidTable",
+        "coms309_roundtrip.WorkoutTracker.Workout",
+        "coms309_roundtrip.WorkoutTracker.Cardio",
+        "coms309_roundtrip.WorkoutTracker.Weightlifting"
 })
 public class BackendApplication {
     public static void main(String[] args) {
@@ -69,7 +80,16 @@ public class BackendApplication {
     @Autowired
     private BarcodeRepository barcodeRepository;
 
-//    /**
+    @Autowired
+    private WorkoutRepository workoutRepository;
+
+    @Autowired
+    private CardioRepository cardioRepository;
+
+    @Autowired
+    private WeightliftingRepository weightliftingRepository;
+
+/**
 @Bean
 public CommandLineRunner dataLoader() {
     return args -> {
@@ -77,56 +97,65 @@ public CommandLineRunner dataLoader() {
         List<ApplicationUser> users = userRepository.findAll();
 
         // Check if sample users already exist before creating them
-        if (users.stream().noneMatch(user -> "johndoe".equals(user.getUsername()))) {
-            ApplicationUser user1 = new ApplicationUser();
-            user1.setUsername("johndoe");
-            user1.setEmail("johndoe@example.com");
-            user1.setPassword("password123");
-            user1.setIfActive(true);
-            userRepository.save(user1);
-            users.add(user1);  // Add to list to avoid re-fetching
-        }
-
-        if (users.stream().noneMatch(user -> "janedoe".equals(user.getUsername()))) {
-            ApplicationUser user2 = new ApplicationUser();
-            user2.setUsername("janedoe");
-            user2.setEmail("janedoe@example.com");
-            user2.setPassword("password456");
-            user2.setIfActive(true);
-            userRepository.save(user2);
-            users.add(user2);
-        }
-
-        if (users.stream().noneMatch(user -> "alexsmith".equals(user.getUsername()))) {
-            ApplicationUser user3 = new ApplicationUser();
-            user3.setUsername("alexsmith");
-            user3.setEmail("alexsmith@example.com");
-            user3.setPassword("password789");
-            user3.setIfActive(true);
-            userRepository.save(user3);
-            users.add(user3);
-        }
+        ApplicationUser user1 = createUserIfNotExists("johndoe", "johndoe@example.com", "password123");
+        ApplicationUser user2 = createUserIfNotExists("janedoe", "janedoe@example.com", "password456");
+        ApplicationUser user3 = createUserIfNotExists("alexsmith", "alexsmith@example.com", "password789");
 
         System.out.println("Sample user data loaded.");
 
+        // Add multiple workouts for user1
+        createWorkoutWithActivities(user1, "Morning Cardio", "2024-12-07", 500,
+                "Running", 30, 7,
+                "Bench Press", 4, 12, 80);
+        createWorkoutWithActivities(user1, "Afternoon Strength", "2024-12-08", 600,
+                "Cycling", 45, 6,
+                "Deadlift", 3, 10, 100);
+
+        // Add workouts for user2
+        createWorkoutWithActivities(user2, "Evening Routine", "2024-12-07", 400,
+                "Swimming", 25, 5,
+                "Squat", 4, 8, 120);
+
+        createWorkoutWithActivities(user2, "Weekend Hike", "2024-12-09", 350,
+                "Hiking", 60, 5,
+                "Pull-ups", 3, 15, 0);
+
+        // Add workouts for user3
+        createWorkoutWithActivities(user3, "Strength and Cardio", "2024-12-10", 550,
+                "Rowing", 40, 6,
+                "Overhead Press", 4, 10, 60);
+
+        System.out.println("Sample data for workouts, cardio, and weightlifting loaded.");
+
+        // Load other entities like groups, posts, comments, likes, and personal goals
+        loadGroups();
+        loadPostsAndComments();
+        loadLikes();
+        loadPersonalGoals(user1, user2, user3);
+
+        System.out.println("All sample data loaded successfully.");
+    };
+}
+
+    private void loadGroups() {
         List<Group> groups = groupRepository.findAll();
 
         if (groups.stream().noneMatch(group -> "Project Team".equals(group.getGroupName()))) {
             Group group1 = new Group("Project Team");
             group1.setMembers(List.of(userRepository.findByUsername("johndoe"), userRepository.findByUsername("janedoe")));
             groupRepository.save(group1);
-            groups.add(group1);
         }
 
         if (groups.stream().noneMatch(group -> "Hiking Buddies".equals(group.getGroupName()))) {
             Group group2 = new Group("Hiking Buddies");
             group2.setMembers(List.of(userRepository.findByUsername("janedoe"), userRepository.findByUsername("alexsmith")));
             groupRepository.save(group2);
-            groups.add(group2);
         }
 
         System.out.println("Sample group data loaded.");
+    }
 
+    private void loadPostsAndComments() {
         List<Post> posts = postRepository.findAll();
 
         if (posts.stream().noneMatch(post -> "Excited to start a new project!".equals(post.getContent()))) {
@@ -135,7 +164,6 @@ public CommandLineRunner dataLoader() {
             post1.setUser(userRepository.findByUsername("johndoe"));
             post1.setImageUrl("https://gratisography.com/wp-content/uploads/2024/10/gratisography-cool-cat-800x525.jpg");
             postRepository.save(post1);
-            posts.add(post1);
         }
 
         if (posts.stream().noneMatch(post -> "Yosemite trip was amazing!".equals(post.getContent()))) {
@@ -144,12 +172,10 @@ public CommandLineRunner dataLoader() {
             post2.setUser(userRepository.findByUsername("janedoe"));
             post2.setImageUrl("https://gratisography.com/wp-content/uploads/2024/03/gratisography-funflower-800x525.jpg");
             postRepository.save(post2);
-            posts.add(post2);
         }
 
         System.out.println("Sample posts loaded.");
 
-        // Fetch all existing comments
         List<Comment> comments = commentRepository.findAll();
 
         if (comments.stream().noneMatch(comment -> "Good luck with your project!".equals(comment.getContent()))) {
@@ -158,12 +184,12 @@ public CommandLineRunner dataLoader() {
             comment1.setUser(userRepository.findByUsername("janedoe"));
             comment1.setPost(postRepository.findByContent("Excited to start a new project!"));
             commentRepository.save(comment1);
-            comments.add(comment1);
         }
 
         System.out.println("Sample comments loaded.");
+    }
 
-        // Fetch all existing likes
+    private void loadLikes() {
         List<Like> likes = likeRepository.findAll();
         Post post1 = postRepository.findByContent("Excited to start a new project!");
         Post post2 = postRepository.findByContent("Yosemite trip was amazing!");
@@ -175,7 +201,6 @@ public CommandLineRunner dataLoader() {
             like1.setUser(user1);
             like1.setPost(post2);
             likeRepository.save(like1);
-            likes.add(like1);
         }
 
         if (likes.stream().noneMatch(like -> like.getPost().equals(post1) && like.getUser().equals(user2))) {
@@ -183,12 +208,12 @@ public CommandLineRunner dataLoader() {
             like2.setUser(user2);
             like2.setPost(post1);
             likeRepository.save(like2);
-            likes.add(like2);
         }
 
         System.out.println("Sample likes loaded.");
+    }
 
-        // Fetch all existing personal goals
+    private void loadPersonalGoals(ApplicationUser user1, ApplicationUser user2, ApplicationUser user3) {
         List<PersonalGoal> personalGoals = personalGoalRepository.findAll();
 
         if (personalGoals.stream().noneMatch(goal -> goal.getUser().equals(user1))) {
@@ -199,7 +224,6 @@ public CommandLineRunner dataLoader() {
             goal1.setFatGoal(70);
             goal1.setUser(user1);
             personalGoalRepository.save(goal1);
-            personalGoals.add(goal1);
         }
 
         if (personalGoals.stream().noneMatch(goal -> goal.getUser().equals(user2))) {
@@ -210,12 +234,56 @@ public CommandLineRunner dataLoader() {
             goal2.setFatGoal(60);
             goal2.setUser(user2);
             personalGoalRepository.save(goal2);
-            personalGoals.add(goal2);
+        }
+
+        if (personalGoals.stream().noneMatch(goal -> goal.getUser().equals(user3))) {
+            PersonalGoal goal3 = new PersonalGoal();
+            goal3.setCalorieGoal(2100);
+            goal3.setProteinGoal(140);
+            goal3.setCarbGoal(230);
+            goal3.setFatGoal(75);
+            goal3.setUser(user3);
+            personalGoalRepository.save(goal3);
         }
 
         System.out.println("Sample personal goals loaded.");
-    };
+    }
+ **/
+
+    private ApplicationUser createUserIfNotExists(String username, String email, String password) {
+        // Check if the user already exists in the database
+        ApplicationUser user = userRepository.findByUsername(username);
+        if (user == null) {
+            // Create a new user if not found
+            user = new ApplicationUser();
+            user.setUsername(username);
+            user.setEmail(email);
+            user.setPassword(passwordEncoder.encode(password)); // Encoding the password
+            user.setIfActive(true);
+            userRepository.save(user);
+            System.out.println("User created: " + username);
+        }
+        return user; // Return the existing or newly created user
+    }
+private void createWorkoutWithActivities(ApplicationUser user, String workoutName, String date, int caloriesBurnt,
+                                         String cardioName, int duration, int intensity,
+                                         String weightliftingName, int sets, int reps, int weight) {
+    // Check if workout already exists
+    if (workoutRepository.findByNameAndUserId(workoutName, user.getId()).isEmpty()) {
+        // Create workout
+        Workout workout = new Workout(workoutName, user.getId(), date, caloriesBurnt);
+        workoutRepository.save(workout);
+
+        // Create cardio activity
+        Cardio cardio = new Cardio(cardioName, duration, intensity, workout);
+        cardioRepository.save(cardio);
+
+        // Create weightlifting activity
+        Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight, workout);
+        weightliftingRepository.save(weightlifting);
+
+        System.out.println("Workout created: " + workoutName + " for user: " + user.getUsername());
+    }
 }
-//    **/
 
 }

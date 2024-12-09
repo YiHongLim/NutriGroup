@@ -1,0 +1,286 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FoodController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309_roundtrip.FoodTable</a>
+</div>
+
+<h1>Coverage Summary for Class: FoodController (coms309_roundtrip.FoodTable)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FoodController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (1/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3.1%
+  </span>
+  <span class="absValue">
+    (1/32)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309_roundtrip.FoodTable;
+&nbsp;
+&nbsp;
+&nbsp;import coms309_roundtrip.socialMedia.comments.Comment;
+&nbsp;import coms309_roundtrip.socialMedia.posts.Post;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.media.Content;
+&nbsp;import io.swagger.v3.oas.annotations.media.Schema;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;
+&nbsp;/**
+&nbsp; * REST controller for managing food items in the system.
+&nbsp; *
+&nbsp; * This controller provides endpoints to perform CRUD operations on food items,
+&nbsp; * including retrieving all foods, retrieving a specific food by ID, adding new food items,
+&nbsp; * updating existing food items, and deleting food items by ID.
+&nbsp; *
+&nbsp; * @author Mikhail McDade
+&nbsp; *
+&nbsp; */
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/food&quot;)
+&nbsp;public class FoodController
+&nbsp;{
+&nbsp;    //================================ for constructor-based Dependency Injection ===========================
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private final FoodRepository foodRepository;
+&nbsp;
+&nbsp;    @Autowired
+<b class="fc">&nbsp;    public FoodController(FoodRepository foodRepository) { this.foodRepository = foodRepository; }</b>
+&nbsp;
+&nbsp;    //=============================== section for handling adding and Delete food ===========================
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Retrieves all food items from the repository.
+&nbsp;     *
+&nbsp;     * @return a list of all {@link Food} items.
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get all food&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found the food&quot;,
+&nbsp;                    content = { @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class)) }),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;there is no food&quot;,
+&nbsp;                    content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @GetMapping()
+<b class="nc">&nbsp;    List&lt;Food&gt; getALlFood(){ return foodRepository.findAll(); }</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Retrieves a specific food item by its ID.
+&nbsp;     *
+&nbsp;     * @param id the ID of the food item to retrieve.
+&nbsp;     * @return an {@link Optional} containing the food item if found, or empty if not.
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get food by id&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found the food&quot;,
+&nbsp;                    content = { @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class)) }),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;food not found&quot;,
+&nbsp;                    content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @GetMapping(&quot;/{id}&quot;)
+<b class="nc">&nbsp;    Optional&lt;Food&gt; getByID(@PathVariable long id){ return foodRepository.findById(id); }</b>
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Create a new food&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;created new food successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = Post.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;unable to add new food&quot;, content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @PostMapping(&quot;/new&quot;)
+&nbsp;    public ResponseEntity&lt;String&gt; newFood
+&nbsp;            (@RequestParam int calories, @RequestParam int protein,
+&nbsp;             @RequestParam int fat, @RequestParam int carbohydrates,
+&nbsp;             @RequestParam int servingSize, @RequestParam String name) {
+&nbsp;
+<b class="nc">&nbsp;        Food newFood = new Food();</b>
+&nbsp;
+<b class="nc">&nbsp;        newFood.setCalories(calories);</b>
+<b class="nc">&nbsp;        newFood.setProtein(protein);</b>
+<b class="nc">&nbsp;        newFood.setFat(fat);</b>
+<b class="nc">&nbsp;        newFood.setCarbohydrates(carbohydrates);</b>
+<b class="nc">&nbsp;        newFood.setServingSize(servingSize);</b>
+<b class="nc">&nbsp;        newFood.setName(name);</b>
+&nbsp;
+<b class="nc">&nbsp;        Food savedFood = foodRepository.save(newFood);</b>
+&nbsp;
+<b class="nc">&nbsp;        return ResponseEntity.ok(&quot;food created successfully: &quot; + savedFood);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update a food&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;food updated successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;food not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @PutMapping(&quot;/edit/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;Food&gt; updateFood
+&nbsp;            (@PathVariable long id, @RequestParam int calories,
+&nbsp;                   @RequestParam int protein, @RequestParam int fat,
+&nbsp;             @RequestParam int carbohydrates, @RequestParam int servingSize,
+&nbsp;             @RequestParam String name)
+&nbsp;    {
+<b class="nc">&nbsp;        Optional&lt;Food&gt; existingFood = foodRepository.findById(id);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (existingFood.isPresent())</b>
+&nbsp;        {
+&nbsp;
+<b class="nc">&nbsp;            Food updatedFood = existingFood.get();</b>
+&nbsp;
+<b class="nc">&nbsp;            if (updatedFood.getCalories() &gt; 0){</b>
+<b class="nc">&nbsp;                updatedFood.setCalories(calories);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if (updatedFood.getProtein() &gt; 0){</b>
+<b class="nc">&nbsp;                updatedFood.setProtein(protein);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if (updatedFood.getFat() &gt; 0){</b>
+<b class="nc">&nbsp;                updatedFood.setFat(fat);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if (updatedFood.getCarbohydrates() &gt; 0){</b>
+<b class="nc">&nbsp;                updatedFood.setCarbohydrates(carbohydrates);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if (updatedFood.getServingSize() &gt; 0){</b>
+<b class="nc">&nbsp;                updatedFood.setServingSize(servingSize);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if (updatedFood.getName() != null &amp;&amp; !updatedFood.getName().isEmpty()){</b>
+<b class="nc">&nbsp;                updatedFood.setName(name);</b>
+&nbsp;            }
+<b class="nc">&nbsp;            Food savedFood = foodRepository.save(updatedFood);</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(savedFood);</b>
+&nbsp;
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(HttpStatus.NOT_FOUND);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a food&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;food deleted successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;food not found&quot;)
+&nbsp;    })
+&nbsp;
+&nbsp;    @DeleteMapping(&quot;/delete/{foodId}&quot;)
+&nbsp;    public String deleteUser(@PathVariable long foodId) {
+<b class="nc">&nbsp;        foodRepository.deleteById(foodId);</b>
+<b class="nc">&nbsp;        return &quot;food deleted successfully (id): &quot; + foodId;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-04 21:12</div>
+</div>
+</body>
+</html>

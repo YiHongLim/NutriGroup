@@ -1,0 +1,328 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UserController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309_roundtrip.user</a>
+</div>
+
+<h1>Coverage Summary for Class: UserController (coms309_roundtrip.user)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UserController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    12.5%
+  </span>
+  <span class="absValue">
+    (1/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    1.8%
+  </span>
+  <span class="absValue">
+    (1/55)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309_roundtrip.user;
+&nbsp;
+&nbsp;import coms309_roundtrip.socialMedia.comments.Comment;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import io.swagger.v3.oas.annotations.media.Content;
+&nbsp;import io.swagger.v3.oas.annotations.media.Schema;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponse;
+&nbsp;import io.swagger.v3.oas.annotations.responses.ApiResponses;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.http.HttpStatus;
+&nbsp;import org.springframework.http.ResponseEntity;
+&nbsp;import org.springframework.security.crypto.password.PasswordEncoder;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;@RestController
+&nbsp;@RequestMapping(&quot;/users&quot;)
+<b class="fc">&nbsp;public class UserController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    private UserRepository userRepository;
+&nbsp;
+&nbsp;//    @Autowired
+&nbsp;//    private PasswordEncoder passwordEncoder;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;List all users&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Found all users&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = ApplicationUser.class)))
+&nbsp;    })
+&nbsp;    @GetMapping()
+&nbsp;    public ResponseEntity&lt;List&lt;ApplicationUser&gt;&gt; listAllUsers() {
+<b class="nc">&nbsp;        List&lt;ApplicationUser&gt; applicationUsers = userRepository.findAll();</b>
+<b class="nc">&nbsp;        return ResponseEntity.ok(applicationUsers);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get user by ID&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;User retrieved successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = ApplicationUser.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;ApplicationUser&gt; getUserById(@PathVariable Long id) {
+<b class="nc">&nbsp;        Optional&lt;ApplicationUser&gt; user = userRepository.findById(id);</b>
+<b class="nc">&nbsp;        if (user.isPresent()) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(user.get());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(HttpStatus.NOT_FOUND);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Get user by username&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;User retrieved successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = ApplicationUser.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/username/{username}&quot;)
+&nbsp;    public ResponseEntity&lt;ApplicationUser&gt; getUserByUsername(@PathVariable String username) {
+<b class="nc">&nbsp;        Optional&lt;ApplicationUser&gt; user = Optional.ofNullable(userRepository.findByUsername(username));</b>
+<b class="nc">&nbsp;        if (user.isPresent()) {</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(user.get());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(HttpStatus.NOT_FOUND);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Log in a user&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;User logged in successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = ApplicationUser.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Unauthorized&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @GetMapping(&quot;/login&quot;)
+&nbsp;    public ResponseEntity&lt;ApplicationUser&gt; loginUser(@RequestParam String username, @RequestParam String password) {
+<b class="nc">&nbsp;        Optional&lt;ApplicationUser&gt; user = Optional.ofNullable(userRepository.findByUsername(username));</b>
+<b class="nc">&nbsp;        if (user.isPresent()) {</b>
+&nbsp;            // Check if the password matches
+<b class="nc">&nbsp;            if (password.equals(user.get().getPassword())) {</b>
+<b class="nc">&nbsp;                ApplicationUser userResponse = new ApplicationUser();</b>
+<b class="nc">&nbsp;                userResponse.setId(user.get().getId());</b>
+<b class="nc">&nbsp;                userResponse.setUsername(user.get().getUsername());</b>
+<b class="nc">&nbsp;                userResponse.setPassword(user.get().getPassword());  // Return password for testing purposes (NOT recommended in production)</b>
+<b class="nc">&nbsp;                userResponse.setEmail(user.get().getEmail());</b>
+<b class="nc">&nbsp;                return ResponseEntity.ok(userResponse);</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                return new ResponseEntity&lt;&gt;(HttpStatus.UNAUTHORIZED);</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(HttpStatus.UNAUTHORIZED);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Handles HTTP POST requests to register a new user in the system.
+&nbsp;     *
+&nbsp;     * This method accepts user details, checks if a username based on the
+&nbsp;     * concatenation of last name and first name already exists, and if not,
+&nbsp;     * creates a new user and saves it to the repository.
+&nbsp;     *
+&nbsp;     * @param firstName the first name of the user to be registered (required)
+&nbsp;     * @param lastName the last name of the user to be registered (required)
+&nbsp;     * @param password the password for the user account (required)
+&nbsp;     * @param email the email address of the user to be registered (required)
+&nbsp;     * @return a {@link ResponseEntity} containing:
+&nbsp;     *
+&nbsp;     * A success message and the ID of the newly registered user if registration is successful
+&nbsp;     * A bad request message if the username is already in use
+&nbsp;     *
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;register a user&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;user registered successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;,
+&nbsp;                            schema = @Schema(implementation = Comment.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;user registration unsuccessful&quot;, content = @Content),
+&nbsp;            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Invalid input provided&quot;, content = @Content)
+&nbsp;    })
+&nbsp;
+&nbsp;    @PostMapping(&quot;/register&quot;)
+&nbsp;    public ResponseEntity&lt;String&gt; registerUser(
+&nbsp;            @RequestParam String firstName, @RequestParam String lastName,
+&nbsp;            @RequestParam String password, @RequestParam String email)
+&nbsp;
+&nbsp;    {
+<b class="nc">&nbsp;        Optional&lt;ApplicationUser&gt; search = Optional.ofNullable(userRepository.findByUsername(lastName + firstName));</b>
+&nbsp;
+<b class="nc">&nbsp;        if(search.isPresent()){</b>
+<b class="nc">&nbsp;            return ResponseEntity.badRequest().body(&quot;Username Is already in Use&quot;);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;//        String encryptedPassword = passwordEncoder.encode(password);
+&nbsp;
+<b class="nc">&nbsp;        ApplicationUser newUser = new ApplicationUser();</b>
+&nbsp;
+<b class="nc">&nbsp;        newUser.setFirstName(firstName);</b>
+<b class="nc">&nbsp;        newUser.setLastName(lastName);</b>
+<b class="nc">&nbsp;        newUser.setUsername(lastName + firstName);</b>
+<b class="nc">&nbsp;        newUser.setEmail(email);</b>
+<b class="nc">&nbsp;        newUser.setPassword(password);</b>
+<b class="nc">&nbsp;        newUser.setIfActive(true);</b>
+&nbsp;
+<b class="nc">&nbsp;        ApplicationUser savedUser = userRepository.save(newUser);</b>
+&nbsp;
+<b class="nc">&nbsp;        return ResponseEntity.ok(&quot;User registered successfully with ID: &quot; + savedUser.getId());</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Update a user&#39;s details&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;User updated successfully&quot;,
+&nbsp;                    content = @Content(mediaType = &quot;application/json&quot;, schema = @Schema(implementation = ApplicationUser.class))),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;User not found&quot;, content = @Content)
+&nbsp;    })
+&nbsp;    @PutMapping(&quot;edit/{id}&quot;)
+&nbsp;    public ResponseEntity&lt;ApplicationUser&gt; updateUser(@PathVariable Long id, @RequestBody ApplicationUser updatedApplicationUserData) {
+<b class="nc">&nbsp;        Optional&lt;ApplicationUser&gt; existingUser = userRepository.findById(id);</b>
+<b class="nc">&nbsp;        if (existingUser.isPresent()) {</b>
+<b class="nc">&nbsp;            ApplicationUser applicationUser = existingUser.get();</b>
+&nbsp;
+<b class="nc">&nbsp;            if (updatedApplicationUserData.getUsername() != null &amp;&amp; !updatedApplicationUserData.getUsername().isEmpty()) {</b>
+<b class="nc">&nbsp;                applicationUser.setUsername(updatedApplicationUserData.getUsername());</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if (updatedApplicationUserData.getEmail() != null &amp;&amp; !updatedApplicationUserData.getEmail().isEmpty()) {</b>
+<b class="nc">&nbsp;                applicationUser.setEmail(updatedApplicationUserData.getEmail());</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if (updatedApplicationUserData.getProfilePictureUrl() != null &amp;&amp; !updatedApplicationUserData.getProfilePictureUrl().isEmpty()) {</b>
+<b class="nc">&nbsp;                applicationUser.setProfilePictureUrl(updatedApplicationUserData.getProfilePictureUrl());</b>
+&nbsp;            }
+&nbsp;
+&nbsp;            // Update description if provided
+<b class="nc">&nbsp;            if (updatedApplicationUserData.getDescription() != null) {</b>
+<b class="nc">&nbsp;                applicationUser.setDescription(updatedApplicationUserData.getDescription());</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            ApplicationUser updatedApplicationUser = userRepository.save(applicationUser);</b>
+<b class="nc">&nbsp;            return ResponseEntity.ok(updatedApplicationUser);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return new ResponseEntity&lt;&gt;(HttpStatus.NOT_FOUND);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Handles HTTP DELETE requests to delete a user from the system.
+&nbsp;     *
+&nbsp;     * If both parameters are null, the method will return an error message indicating invalid parameters.
+&nbsp;     *
+&nbsp;     * @param userId the ID of the user to be deleted (optional)
+&nbsp;     * @param username the username of the user to be deleted (optional)
+&nbsp;     * @return a success message if the user is deleted successfully, or an error message if no valid parameters are provided
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Delete a user&quot;)
+&nbsp;    @ApiResponses(value = {
+&nbsp;            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;user deleted successfully&quot;),
+&nbsp;            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;user not found&quot;)
+&nbsp;    })
+&nbsp;
+&nbsp;    @DeleteMapping(&quot;/delete&quot;)
+&nbsp;    public String deleteUser(@RequestParam(required = false) Long userId, @RequestParam(required = false) String username) {
+<b class="nc">&nbsp;        if (userId != null) {</b>
+<b class="nc">&nbsp;            userRepository.deleteById(userId);</b>
+<b class="nc">&nbsp;            return &quot;User deleted successfully (id): &quot; + userId;</b>
+<b class="nc">&nbsp;        } else if (username != null) {</b>
+<b class="nc">&nbsp;            userRepository.deleteByUsername(username);</b>
+<b class="nc">&nbsp;            return &quot;User deleted successfully (username): &quot; + username;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return &quot;Invalid parameters provided!&quot;;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-04 21:12</div>
+</div>
+</body>
+</html>

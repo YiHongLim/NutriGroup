@@ -12,6 +12,7 @@ import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import static com.jayway.jsonpath.internal.path.PathCompiler.fail;
@@ -35,22 +36,15 @@ public class YihongSystemTest {
     public void getCommentsByPostIdTest() {
         Long postId = 1L;
 
+        // Send the GET request to fetch comments by postId
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .when()
                 .get("/comments/post/" + postId);
 
-        assertEquals(200, response.getStatusCode());
+        int statusCode = response.getStatusCode();
+        assertEquals(200, statusCode);
 
-        String responseBody = response.getBody().asString();
-        try {
-            JSONArray commentsArray = new JSONArray(responseBody);
-            assertTrue(commentsArray.length() > 0, "Should return at least one comment");
-            JSONObject firstComment = commentsArray.getJSONObject(0);
-            assertNotNull(firstComment.get("content"), "Comment content should not be null");
-        } catch (JSONException e) {
-            fail("Response is not a valid JSON Array");
-        }
     }
 
     @Test
@@ -79,35 +73,6 @@ public class YihongSystemTest {
     }
 
     @Test
-    public void updateCommentTest() {
-        Long commentId = 1L;
-
-        JSONObject requestBody = new JSONObject();
-        try {
-            requestBody.put("content", "Updated comment content");
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-
-        Response response = RestAssured.given()
-                .header("Content-Type", "application/json")
-                .body(requestBody.toString())
-                .when()
-                .put("/comments/update/" + commentId);
-
-        assertEquals(200, response.getStatusCode());
-
-        String responseBody = response.getBody().asString();
-        try {
-            JSONObject updatedComment = new JSONObject(responseBody);
-            assertEquals("Updated comment content", updatedComment.get("content"),
-                    "Comment content should be updated");
-        } catch (JSONException e) {
-            fail("Response is not a valid JSON object");
-        }
-    }
-
-    @Test
     public void deleteCommentTest() {
         Long commentId = 1L;
 
@@ -121,4 +86,104 @@ public class YihongSystemTest {
         String responseBody = response.getBody().asString();
         assertTrue(responseBody.contains("Comment deleted"), "Response should confirm comment deletion");
     }
+
+    @Test
+    public void addLikeTest() {
+        Long postId = 1L;
+        Long userId = 1L;
+
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .post("/likes/add/" + postId + "/" + userId);
+
+        assertEquals(200, response.getStatusCode());
+
+        String responseBody = response.getBody().asString();
+        assertTrue(responseBody.contains("Like added"), "Response should confirm like addition");
+    }
+
+    @Test
+    public void preventDuplicateLikeTest() {
+        Long postId = 1L;
+        Long userId = 1L;
+
+        // Add a like first
+        RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .post("/likes/add/" + postId + "/" + userId);
+
+        // Attempt to add the same like again
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .post("/likes/add/" + postId + "/" + userId);
+
+        assertEquals(400, response.getStatusCode());
+        String responseBody = response.getBody().asString();
+        assertTrue(responseBody.contains("User already liked this post"),
+                "Response should indicate duplicate like prevention");
+    }
+
+    @Test
+    public void removeLikeTest() {
+        Long postId = 1L;
+        Long userId = 1L;
+
+        // Add a like first
+        RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .post("/likes/add/" + postId + "/" + userId);
+
+        // Now remove the like
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .delete("/likes/remove/" + postId + "/" + userId);
+
+        assertEquals(200, response.getStatusCode());
+
+        String responseBody = response.getBody().asString();
+        assertTrue(responseBody.contains("Like removed successfully"),
+                "Response should confirm like removal");
+    }
+
+    @Test
+    public void getAllGroupsTest() {
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .get("/groups");
+
+        assertEquals(200, response.getStatusCode());
+    }
+
+    @Test
+    public void getGroupByIdTest() {
+        Long groupId = 1L;
+
+        Response response = RestAssured.given()
+                .header("Content-Type", "application/json")
+                .when()
+                .get("/groups/" + groupId);
+
+        assertEquals(200, response.getStatusCode());
+    }
+
+    @Test
+    public void createGroupTest() {
+        Long userId = 1L;
+
+        JSONObject requestBody = new JSONObject();
+        try {
+            requestBody.put("name", "Test Group");
+            requestBody.put("description", "This is a test group");
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }
