@@ -89,7 +89,7 @@ public class BackendApplication {
     @Autowired
     private WeightliftingRepository weightliftingRepository;
 
-//    /**
+    /**
 @Bean
 public CommandLineRunner dataLoader() {
     return args -> {
@@ -248,7 +248,7 @@ public CommandLineRunner dataLoader() {
 
         System.out.println("Sample personal goals loaded.");
     }
-//    **/
+    **/
 
     private ApplicationUser createUserIfNotExists(String username, String email, String password) {
         // Check if the user already exists in the database

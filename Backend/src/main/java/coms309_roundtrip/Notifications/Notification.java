@@ -3,6 +3,7 @@ package coms309_roundtrip.Notifications;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import coms309_roundtrip.groups.Group;
+import coms309_roundtrip.socialMedia.posts.Post;
 import coms309_roundtrip.user.ApplicationUser;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -26,6 +27,7 @@ public class Notification {
     @Column(nullable = false)
     private LocalDateTime time;
 
+
     @ManyToOne
     @JoinColumn(name = "group_id", nullable = true)
     @JsonBackReference
@@ -36,17 +38,25 @@ public class Notification {
     @JsonManagedReference
     private ApplicationUser user;
 
+    @ManyToOne
+    @JoinColumn(name = "post_id", nullable = true)
+    @JsonBackReference
+    private Post post;
+
     public Notification() {}
 
-    public Notification(String content, Group group, ApplicationUser user) {
+    public Notification(String content, Group group, ApplicationUser user, Post post) {
         this.content = content;
         this.time = LocalDateTime.now();
         this.group = group;
         this.user = user;
+        this.post = post;
     }
 
     public Notification(String content, ApplicationUser user) {
         this(content, null, user);
     }
 
+    public Notification(String content, Object o, ApplicationUser user) {
+    }
 }
