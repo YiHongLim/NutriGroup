@@ -81,7 +81,7 @@ public class UserController {
                 ApplicationUser userResponse = new ApplicationUser();
                 userResponse.setId(user.get().getId());
                 userResponse.setUsername(user.get().getUsername());
-                userResponse.setPassword(user.get().getPassword());  // Return password for testing purposes (NOT recommended in production)
+                userResponse.setPassword(password);  // Return password for testing purposes (NOT recommended in production)
                 userResponse.setEmail(user.get().getEmail());
                 return ResponseEntity.ok(userResponse);
             } else {
