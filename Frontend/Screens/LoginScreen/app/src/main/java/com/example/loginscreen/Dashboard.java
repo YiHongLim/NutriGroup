@@ -49,7 +49,7 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, dashboard, groups, social, profile, setGoal, barcodeScanner;
+    private Button addFood, refresh, dashboard, groups, social, profile, setGoal, barcodeScanner, workout;
 
     private FoodListAdapter adapter;
     private ListView listView;
@@ -92,7 +92,6 @@ public class Dashboard extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 makeJsonArrayReq();
-
             }
         });
 
@@ -107,6 +106,12 @@ public class Dashboard extends AppCompatActivity {
 
 
 
+        workout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Dashboard.this, WorkoutTracker.class));
+            }
+        });
 
         // When the user clicks, take them to a new screen where they can create a new food, or add an already existing food
         // When they select or create a food, add it to the foods list
@@ -418,6 +423,7 @@ public class Dashboard extends AppCompatActivity {
         addFood = findViewById(R.id.add_button);
         refresh = findViewById(R.id.refresh);
         barcodeScanner = findViewById(R.id.barcodebutton);
+        workout = findViewById(R.id.workout_button);
 
         listView = findViewById(R.id.listView);
 

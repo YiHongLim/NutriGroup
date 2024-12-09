@@ -417,17 +417,25 @@
                     android:layout_alignParentStart="true"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="10dp"
-                    android:layout_marginLeft="10dp" />
+                     />
 
                 <Button
                     android:id="@+id/barcodebutton"
-                    android:layout_width="wrap_content"
+                    android:layout_width="95dp"
                     android:layout_height="wrap_content"
                     android:text="Barcode"
-                    android:layout_centerHorizontal="true"
+                    android:textSize="12sp"
                     android:layout_marginTop="15dp"
                     android:layout_toEndOf="@id/food_list"
-                    android:layout_toStartOf="@id/add_button" />
+                     />
+                <Button android:id="@+id/workout_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_toRightOf="@id/barcodebutton"
+                    android:layout_toLeftOf="@id/add_button"
+                    android:layout_marginTop="15dp"
+                    android:text="Workout"
+                    />
 
                 <Button
                     android:id="@+id/add_button"
@@ -437,6 +445,8 @@
                     android:textSize="10sp"
                     android:layout_alignParentEnd="true"
                     android:layout_marginTop="15dp" />
+
+
 
                 <ListView
                     android:id="@+id/listView"
