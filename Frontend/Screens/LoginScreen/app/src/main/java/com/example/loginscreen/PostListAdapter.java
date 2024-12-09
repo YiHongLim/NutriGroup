@@ -262,7 +262,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                     // Send POST request to add noti to user
                     StringRequest postNoti = new StringRequest(
                             Request.Method.POST,
-                            URL_POST_REQ,
+                            URL_POST_NOTI,
                             new Response.Listener<String>() {
                                 @Override
                                 public void onResponse(String response) {
