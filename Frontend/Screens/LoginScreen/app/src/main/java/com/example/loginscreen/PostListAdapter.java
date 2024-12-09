@@ -33,10 +33,13 @@ import com.android.volley.toolbox.Volley;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -211,7 +214,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                 String userId = UserSessionSingleton.getInstance().getUserId();
                 String URL_POST_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/likes/add/" + postId + "/" + userId;
                 String URL_DELETE_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/likes/remove/" + postId + "/" + userId;
-
+                String URL_POST_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications";
                 // Check if the post has been liked
                 if (!likeClicked) {
                     // Send POST request to add like
@@ -246,6 +249,56 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
                     // Add the POST request to the Volley request queue
                     Volley.newRequestQueue(context).add(postReq);
+
+                    JSONObject postBody = new JSONObject();
+                    try {
+                        postBody.put("user", UserSessionSingleton.getInstance().getUserId());
+                        postBody.put("content", "has liked your post!");
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+
+
+                    // Send POST request to add noti to user
+                    StringRequest postNoti = new StringRequest(
+                            Request.Method.POST,
+                            URL_POST_REQ,
+                            new Response.Listener<String>() {
+                                @Override
+                                public void onResponse(String response) {
+                                    Log.d("Volley Response: ", response);
+                                    Toast.makeText(context, response, Toast.LENGTH_LONG).show();
+
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    Log.e("Volley Error: ", error.toString());
+                                }
+                            }
+                    )
+                    {
+                        @Override
+                        public Map<String, String> getHeaders() throws AuthFailureError {
+                            HashMap<String, String> headers = new HashMap<>();
+                            headers.put("Content-Type", "application/json");
+                            return headers;
+                        }
+
+                        @Override
+                        public byte[] getBody() throws AuthFailureError {
+                            return postBody.toString().getBytes(StandardCharsets.UTF_8); // Convert the JSON body to byte array
+                        }
+                    };
+
+                    // Add the POST request to the Volley request queue
+                    Volley.newRequestQueue(context).add(postNoti);
+
+
+
+
+
 
                 } else {
                     // Send DELETE request to remove like

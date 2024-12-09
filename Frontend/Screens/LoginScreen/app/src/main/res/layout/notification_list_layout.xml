@@ -18,7 +18,7 @@
 
     <!-- "has liked your post" TextView -->
     <TextView
-        android:id="@+id/like_text"
+        android:id="@+id/noti_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text=" has liked your post!"
@@ -29,11 +29,21 @@
 
     <!-- Delete Button -->
     <Button
-        android:id="@+id/like_delete"
+        android:id="@+id/noti_delete"
         android:layout_width="wrap_content"
         android:layout_height="40dp"
         android:text="Delete"
         android:layout_below="@+id/user_text"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/go_to_comment"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:text="Go"
+        android:layout_below="@+id/user_text"
+        android:layout_toRightOf="@id/noti_delete"
+        android:layout_marginLeft="10dp"
         android:layout_marginTop="8dp" />
 
 </RelativeLayout>
