@@ -3,9 +3,11 @@ package coms309_roundtrip.socialMedia.addFriend;
 import coms309_roundtrip.user.ApplicationUser;
 import coms309_roundtrip.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -21,22 +23,44 @@ public class addFriendController {
         this.addFriendRepository = addFriendRepository;
     }
 
+    @GetMapping()
+    public ResponseEntity<?> getAllFriendships() {
+        List<addFriend> friendships = addFriendRepository.findAll();
+
+        if (friendships.isEmpty()) {
+            return ResponseEntity.ok("No friendships found.");
+        }
+
+        return ResponseEntity.ok(friendships);
+    }
+
     @PostMapping("/add/{username}")
     public ResponseEntity<String> addFriend(@PathVariable String username, @RequestParam String currentUsername) {
+
+        if (currentUsername.equals(username)) {
+            return ResponseEntity.badRequest().body("You cannot add yourself as a friend.");
+        }
+
         Optional<ApplicationUser> currentUserOpt = Optional.ofNullable(userRepository.findByUsername(currentUsername));
         Optional<ApplicationUser> friendUserOpt = Optional.ofNullable(userRepository.findByUsername(username));
 
-        if (currentUserOpt.isEmpty() || friendUserOpt.isEmpty()) {
-            return ResponseEntity.badRequest().body("User or friend not found!");
+        if (currentUserOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Current user not found: " + currentUsername);
+        }
+
+        if (friendUserOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Friend user not found: " + username);
         }
 
         ApplicationUser currentUser = currentUserOpt.get();
         ApplicationUser friendUser = friendUserOpt.get();
 
+        // Check if users are already friends
         if (addFriendRepository.existsByUsers(currentUser, friendUser)) {
             return ResponseEntity.badRequest().body("You are already friends with " + username);
         }
 
+        // Save the friendship
         addFriend friendship = new addFriend(currentUser, friendUser);
         addFriendRepository.save(friendship);
 

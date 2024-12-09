@@ -35,7 +35,7 @@ import java.util.List;
         "coms309_roundtrip.user",
         "coms309_roundtrip.groups",
         "coms309_roundtrip.FoodTable",
-        "coms309_roundtrip.addFriend",
+        "coms309_roundtrip.socialMedia.addFriend",
         "coms309_roundtrip.socialMedia.comments",
         "coms309_roundtrip.socialMedia.posts",
         "coms309_roundtrip.socialMedia.likes",
