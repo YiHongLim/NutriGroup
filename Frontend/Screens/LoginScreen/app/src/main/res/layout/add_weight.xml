@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/form_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Workout Entry"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Prompt and EditText for Name -->
+    <TextView
+        android:id="@+id/name_prompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Exercise Name:"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/form_title"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <EditText
+        android:id="@+id/name_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter name"
+        android:backgroundTint="#CCCCCC"
+        app:layout_constraintTop_toBottomOf="@id/form_title"
+        app:layout_constraintStart_toEndOf="@id/name_prompt"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp" />
+
+    <!-- Prompt and EditText for Number of Sets -->
+    <TextView
+        android:id="@+id/sets_prompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Number of Sets:"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/name_prompt"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="24dp" />
+
+    <EditText
+        android:id="@+id/sets_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter sets"
+        android:inputType="number"
+        android:backgroundTint="#CCCCCC"
+        app:layout_constraintTop_toBottomOf="@id/name_input"
+        app:layout_constraintStart_toEndOf="@id/sets_prompt"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+         />
+
+    <!-- Prompt and EditText for Number of Reps -->
+    <TextView
+        android:id="@+id/reps_prompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Number of Reps:"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/sets_prompt"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="24dp" />
+
+    <EditText
+        android:id="@+id/reps_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter reps"
+        android:inputType="number"
+        android:backgroundTint="#CCCCCC"
+        app:layout_constraintTop_toBottomOf="@id/sets_input"
+        app:layout_constraintStart_toEndOf="@id/reps_prompt"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+         />
+
+    <!-- Prompt and EditText for Weight -->
+    <TextView
+        android:id="@+id/weight_prompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Weight (lbs):"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/reps_prompt"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="24dp" />
+
+    <EditText
+        android:id="@+id/weight_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter weight"
+        android:inputType="numberDecimal"
+        android:backgroundTint="#CCCCCC"
+        app:layout_constraintTop_toBottomOf="@id/reps_input"
+        app:layout_constraintStart_toEndOf="@id/weight_prompt"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+        />
+
+    <!-- "Add Set" Button -->
+    <Button
+        android:id="@+id/add_set_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add Set"
+        app:layout_constraintTop_toBottomOf="@id/weight_input"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp" />
+
+    <!-- "Go Back" Button -->
+    <Button
+        android:id="@+id/go_back_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Go Back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="24dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
