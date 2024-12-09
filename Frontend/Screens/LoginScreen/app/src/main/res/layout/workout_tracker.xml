@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="8dp">
 
             <TextView
                 android:id="@+id/date_text"
@@ -77,7 +77,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:orientation="horizontal"
             android:layout_marginBottom="8dp">
 
@@ -95,13 +95,26 @@
                 android:text="0"
                 android:textSize="16sp"
                 android:layout_marginStart="8dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/add_cardio_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Cardio"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF" />
         </LinearLayout>
 
         <ListView
             android:id="@+id/cardio_list"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:background="#F1F1F1"
+            android:background="@android:color/darker_gray"
             android:dividerHeight="1dp"
             android:layout_marginBottom="16dp" />
 
@@ -117,7 +130,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:orientation="horizontal"
             android:layout_marginBottom="8dp">
 
@@ -135,15 +148,28 @@
                 android:text="0"
                 android:textSize="16sp"
                 android:layout_marginStart="8dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/add_weightlifting_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Weightlifting"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF" />
         </LinearLayout>
 
         <ListView
             android:id="@+id/weightlifting_list"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            android:background="#F1F1F1"
+            android:background="@android:color/darker_gray"
             android:dividerHeight="1dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="10dp" />
 
         <!-- Go Back Button -->
         <Button
