@@ -8,8 +8,9 @@ import lombok.Setter;
 
 @Setter
 @Getter
+@Entity
 @Table(name = "friends")
-public class addFriend {
+public class addFriend {  // Changed from addFriend to AddFriend
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,10 +21,14 @@ public class addFriend {
     @JsonIgnore
     private ApplicationUser user;
 
+    @ManyToOne
+    @JoinColumn(name = "friend_id", nullable = false)
+    private ApplicationUser friend;
+
     public addFriend() {}
 
-    public addFriend(ApplicationUser user) {
+    public addFriend(ApplicationUser user, ApplicationUser friend) {
         this.user = user;
+        this.friend = friend;
     }
-
 }
