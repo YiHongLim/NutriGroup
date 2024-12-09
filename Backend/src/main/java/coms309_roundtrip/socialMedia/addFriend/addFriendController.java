@@ -2,6 +2,7 @@ package coms309_roundtrip.socialMedia.addFriend;
 
 import coms309_roundtrip.user.ApplicationUser;
 import coms309_roundtrip.user.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -80,6 +81,7 @@ public class addFriendController {
     }
 
     // Remove a friend
+    @Transactional
     @DeleteMapping("/remove")
     public ResponseEntity<String> removeFriend(@RequestParam String username, @RequestParam String currentUsername) {
         Optional<ApplicationUser> currentUserOpt = Optional.ofNullable(userRepository.findByUsername(currentUsername));

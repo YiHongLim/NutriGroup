@@ -214,6 +214,45 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".NotificationCenter"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".WorkoutTracker"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AddCardio"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AddWeightLifting"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
     </application>
 

@@ -103,6 +103,13 @@ public class SocialMedia extends AppCompatActivity{
             }
         });
 
+        notiButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(SocialMedia.this, NotificationCenter.class));
+            }
+        });
+
     }
 
     private void refresh() {

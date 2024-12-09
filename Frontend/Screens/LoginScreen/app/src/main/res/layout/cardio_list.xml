@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp"
+    android:background="#FFFFFF"
+    android:elevation="2dp"
+    android:layout_margin="8dp">
+
+    <!-- Cardio Name -->
+    <TextView
+        android:id="@+id/cardio_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Exercise Name"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_toStartOf="@+id/delete_button"
+        android:layout_marginEnd="8dp" />
+
+    <!-- Delete Button -->
+    <Button
+        android:id="@+id/delete_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete"
+        android:textSize="14sp"
+        android:textColor="#FFFFFF"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true" />
+
+    <!-- Duration -->
+    <TextView
+        android:id="@+id/duration_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Duration:"
+        android:textSize="14sp"
+        android:layout_below="@id/cardio_name"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/duration_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="30"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_below="@id/cardio_name"
+        android:layout_toEndOf="@id/duration_label"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/duration_unit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="min"
+        android:textSize="14sp"
+        android:layout_below="@id/cardio_name"
+        android:layout_toEndOf="@id/duration_value"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp" />
+
+    <!-- Intensity -->
+    <TextView
+        android:id="@+id/intensity_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Intensity:"
+        android:textSize="14sp"
+        android:layout_below="@id/duration_label"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/intensity_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="8"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_below="@id/duration_label"
+        android:layout_toEndOf="@id/intensity_label"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/intensity_scale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="/10"
+        android:textSize="14sp"
+        android:layout_below="@id/duration_label"
+        android:layout_toEndOf="@id/intensity_value"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp" />
+
+    <!-- Calories Burnt -->
+    <TextView
+        android:id="@+id/calories_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calories:"
+        android:textSize="14sp"
+        android:layout_below="@id/intensity_label"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/calories_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="250"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_below="@id/intensity_label"
+        android:layout_toEndOf="@id/calories_label"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp" />
+
+</RelativeLayout>

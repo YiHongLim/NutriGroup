@@ -22,12 +22,14 @@ import com.android.volley.VolleyError;
 
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -230,6 +232,56 @@ public class CommentsScreen extends AppCompatActivity{
 
         // Add the request to the queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+
+
+        String URL_POST_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications";
+
+        JSONObject postBodyNoti = new JSONObject();
+        try {
+            postBodyNoti.put("user", UserSessionSingleton.getInstance().getUserId());
+            postBodyNoti.put("content", "has commented on your post!");
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        // Send POST request to add noti to user
+        StringRequest postNoti = new StringRequest(
+                Request.Method.POST,
+                URL_POST_NOTI,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        Log.d("Volley Response: ", response);
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error: ", error.toString());
+                    }
+                }
+        )
+        {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            public byte[] getBody() throws AuthFailureError {
+                return postBody.toString().getBytes(StandardCharsets.UTF_8); // Convert the JSON body to byte array
+            }
+        };
+
+        // Add the POST request to the Volley request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(postNoti);
+
+
+
     }
 
     /**
