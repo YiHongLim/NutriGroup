@@ -15,25 +15,25 @@ public class WeightliftingController {
     private WeightliftingService weightliftingService;
 
     @GetMapping("/workout/{workoutId}")
-    public ResponseEntity<List<Weightlifting>> getWeightliftingByWorkoutId(Long workoutId) {
+    public ResponseEntity<List<Weightlifting>> getWeightliftingByWorkoutId(@PathVariable Long workoutId) {
         List<Weightlifting> weightlifting = weightliftingService.getWeightliftingByWorkoutId(workoutId);
         return ResponseEntity.ok(weightlifting);
     }
 
     @PostMapping
-    public ResponseEntity<Weightlifting> addWeightlifting(Weightlifting weightlifting) {
+    public ResponseEntity<Weightlifting> addWeightlifting(@RequestBody Weightlifting weightlifting) {
         Weightlifting newWeightlifting = weightliftingService.addWeightlifting(weightlifting);
         return ResponseEntity.ok(newWeightlifting);
     }
 
     @PutMapping("/edit/{weightliftingId}")
-    public ResponseEntity<Weightlifting> editWeightlifting(Long weightliftingId, Weightlifting updatedWeightlifting) {
+    public ResponseEntity<Weightlifting> editWeightlifting(@PathVariable Long weightliftingId, @RequestBody Weightlifting updatedWeightlifting) {
         Weightlifting weightlifting = weightliftingService.editWeightlifting(weightliftingId, updatedWeightlifting);
         return ResponseEntity.ok(weightlifting);
     }
 
     @DeleteMapping("/{weightliftingId}")
-    public void deleteWeightlifting(Long weightliftingId) {
+    public void deleteWeightlifting(@PathVariable Long weightliftingId) {
         weightliftingService.deleteWeightlifting(weightliftingId);
     }
 

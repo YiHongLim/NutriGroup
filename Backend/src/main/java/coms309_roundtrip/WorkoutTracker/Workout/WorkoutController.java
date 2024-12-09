@@ -21,19 +21,19 @@ public class WorkoutController {
     }
 
     @PostMapping
-    public ResponseEntity<Workout> createWorkout(Workout workout) {
+    public ResponseEntity<Workout> createWorkout(@RequestBody Workout workout) {
         Workout workouts = workoutService.createWorkout(workout);
         return ResponseEntity.ok(workouts);
     }
 
     @PutMapping("/{workoutId}")
-    public ResponseEntity<Workout> editWorkout(Long workoutId, Workout updatedWorkout) {
+    public ResponseEntity<Workout> editWorkout(@PathVariable Long workoutId, @RequestBody Workout updatedWorkout) {
         Workout workout = workoutService.editWorkout(workoutId, updatedWorkout);
         return ResponseEntity.ok(workout);
     }
 
     @DeleteMapping("/{workoutId}")
-    public ResponseEntity<Void> deleteWorkout(Long workoutId) {
+    public ResponseEntity<Void> deleteWorkout(@PathVariable Long workoutId) {
         workoutService.deleteWorkout(workoutId);
         return ResponseEntity.ok().build();
     }

@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Setter
@@ -26,7 +27,7 @@ public class Workout {
     private Long userId;
 
     @Column(name = "date", nullable = false)
-    private String date;
+    private String date = LocalDate.now().toString();;
 
     @Column(name = "calories_burnt", nullable = false)
     private int caloriesBurnt;

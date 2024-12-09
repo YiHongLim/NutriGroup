@@ -15,25 +15,25 @@ public class CardioController {
     private CardioService cardioService;
 
     @GetMapping("/workout/{workoutId}")
-    public ResponseEntity<List<Cardio>> getCardioByWorkoutId(Long workoutId) {
+    public ResponseEntity<List<Cardio>> getCardioByWorkoutId(@PathVariable Long workoutId) {
         List<Cardio> cardio = cardioService.getCardioByWorkoutId(workoutId);
         return ResponseEntity.ok(cardio);
     }
 
     @PostMapping
-    public ResponseEntity<Cardio> addCardio(Cardio cardio) {
+    public ResponseEntity<Cardio> addCardio(@RequestBody Cardio cardio) {
         Cardio newCardio = cardioService.addCardio(cardio);
         return ResponseEntity.ok(newCardio);
     }
 
     @PostMapping("/edit/{cardioId}")
-    public ResponseEntity<Cardio> editCardio(Long cardioId, Cardio updatedCardio) {
+    public ResponseEntity<Cardio> editCardio(@PathVariable Long cardioId, @RequestBody Cardio updatedCardio) {
         Cardio cardio = cardioService.editCardio(cardioId, updatedCardio);
         return ResponseEntity.ok(cardio);
     }
 
     @DeleteMapping("/{cardioId}")
-    public void deleteCardio(Long cardioId) {
+    public void deleteCardio(@PathVariable Long cardioId) {
         cardioService.deleteCardio(cardioId);
     }
 }
