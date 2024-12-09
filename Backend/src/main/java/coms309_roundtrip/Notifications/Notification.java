@@ -27,7 +27,6 @@ public class Notification {
     @Column(nullable = false)
     private LocalDateTime time;
 
-
     @ManyToOne
     @JoinColumn(name = "group_id", nullable = true)
     @JsonBackReference
