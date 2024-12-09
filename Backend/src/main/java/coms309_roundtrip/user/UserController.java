@@ -22,8 +22,8 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
-//    @Autowired
-//    private PasswordEncoder passwordEncoder;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Operation(summary = "List all users")
     @ApiResponses(value = {
@@ -77,7 +77,7 @@ public class UserController {
         Optional<ApplicationUser> user = Optional.ofNullable(userRepository.findByUsername(username));
         if (user.isPresent()) {
             // Check if the password matches
-            if (password.equals(user.get().getPassword())) {
+            if (passwordEncoder.matches(password, user.get().getPassword())) {
                 ApplicationUser userResponse = new ApplicationUser();
                 userResponse.setId(user.get().getId());
                 userResponse.setUsername(user.get().getUsername());
