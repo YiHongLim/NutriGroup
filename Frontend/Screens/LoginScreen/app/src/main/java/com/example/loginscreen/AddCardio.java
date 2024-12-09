@@ -78,6 +78,7 @@ public class AddCardio extends AppCompatActivity {
                     public void onResponse(String response) {
                         Log.d("Volley Response: ", response);
                         Toast.makeText(getApplicationContext(), "Cardio Added to Tracker", Toast.LENGTH_LONG).show();
+                        startActivity(new Intent(AddCardio.this, Dashboard.class));
                     }
                 },
                 new Response.ErrorListener() {
