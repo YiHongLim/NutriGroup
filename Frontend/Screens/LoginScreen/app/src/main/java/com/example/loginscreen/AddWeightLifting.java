@@ -27,7 +27,7 @@ public class AddWeightLifting extends AppCompatActivity {
 
     private EditText name, sets, reps, weight;
     private Button goBack, addWeight;
-    private String POST_URL = "";
+    private String POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,10 +55,10 @@ public class AddWeightLifting extends AppCompatActivity {
                     JSONObject jsonObject = new JSONObject();
                     try {
                         jsonObject.put("name", name.getText().toString());
-                        jsonObject.put("sets", sets.getText().toString());
-                        jsonObject.put("reps", reps.getText().toString());
-                        jsonObject.put("weight", reps.getText().toString());
-
+                        jsonObject.put("sets", Integer.parseInt(sets.getText().toString()));
+                        jsonObject.put("reps", Integer.parseInt(reps.getText().toString()));
+                        jsonObject.put("weight", Integer.parseInt(weight.getText().toString()));
+                        jsonObject.put("workout", JSONObject.NULL);
                         postWeight(jsonObject);
 
                     } catch (JSONException e) {
@@ -75,7 +75,6 @@ public class AddWeightLifting extends AppCompatActivity {
 
 
     private void postWeight(JSONObject jsonObject) {
-        POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/addweight";
         StringRequest request = new StringRequest(
                 Request.Method.POST,
                 POST_URL,
@@ -91,6 +90,7 @@ public class AddWeightLifting extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error: ", error.toString());
+                        Log.d("JSON Request", jsonObject.toString());
                         Toast.makeText(getApplicationContext(), "Error has occured", Toast.LENGTH_LONG).show();
                     }
                 }

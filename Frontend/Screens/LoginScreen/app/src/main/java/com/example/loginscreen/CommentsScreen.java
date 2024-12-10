@@ -240,6 +240,7 @@ public class CommentsScreen extends AppCompatActivity{
         try {
             postBodyNoti.put("user", UserSessionSingleton.getInstance().getUserId());
             postBodyNoti.put("content", "has commented on your post!");
+            postBodyNoti.put("post", id);
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
