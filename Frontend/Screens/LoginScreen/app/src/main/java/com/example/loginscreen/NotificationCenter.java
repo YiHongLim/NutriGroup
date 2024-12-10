@@ -62,7 +62,8 @@ public class NotificationCenter extends AppCompatActivity {
 
     // helper to get all notifications by user id
     private void getNotis() {
-        URL_GET_NOTI = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getnoti";
+        //URL_GET_NOTI = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getnoti";
+        URL_GET_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications/user/" + UserSessionSingleton.getInstance().getUserId();
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_GET_NOTI,
@@ -80,8 +81,11 @@ public class NotificationCenter extends AppCompatActivity {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
 
-                                String username = jsonObject.getString("user");
                                 String content = jsonObject.getString("content");
+                                JSONObject userObject = jsonObject.getJSONObject("user");
+
+                                String username = userObject.getString("username");
+
                                 long id = Long.parseLong(jsonObject.getString("id"));
 
                                 NotificationObject notification = new NotificationObject(id, content, username);

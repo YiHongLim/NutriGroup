@@ -396,7 +396,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
 
     // Send a like message to the WebSocket server when the user clicks the like button
     private void sendLikeNotificationToServer() {
-        String message = "Like Sent to user ";
+        String message = "User " + username + " liked your post!";
         if (webSocketClient != null && webSocketClient.isOpen()) {
             webSocketClient.send(message);
             Log.d("WebSocket", "Message sent: " + message);
