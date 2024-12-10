@@ -1,0 +1,99 @@
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@android:color/holo_blue_light">
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="16dp"
+        android:onClick="goBack"
+        android:background="#A9A9A9"
+        android:textColor="#000000" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Water Progress Tracker"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/tvPercentageLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Percentage to goal"
+            android:textSize="16sp"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/tvPercentageValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignBaseline="@id/tvPercentageLabel"
+            android:text="50%"
+            android:textSize="16sp"
+            android:textColor="@android:color/black" />
+
+        <ProgressBar
+            android:id="@+id/waterProgress"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="24dp"
+            android:max="100"
+            android:progress="50" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="24dp">
+
+            <Button
+                android:id="@+id/btnAddWater"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Water"
+                android:layout_marginEnd="16dp"
+                android:background="#A9A9A9"
+                android:textColor="#000000" />
+
+            <Button
+                android:id="@+id/btnDeleteWater"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delete Water"
+                android:layout_marginEnd="16dp"
+                android:background="#A9A9A9"
+                android:textColor="#000000" />
+
+            <Button
+                android:id="@+id/btnModifyGoal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Modify Goal"
+                android:background="#A9A9A9"
+                android:textColor="#000000" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>
