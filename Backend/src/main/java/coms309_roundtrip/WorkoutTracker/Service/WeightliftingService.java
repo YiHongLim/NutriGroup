@@ -18,8 +18,8 @@ public class WeightliftingService {
         return weightliftingRepository.findAll();
     }
 
-    public Optional<Weightlifting> getWeightliftingById(Long weightliftingId) {
-        return weightliftingRepository.findById(weightliftingId);
+    public List<Weightlifting> getWeightliftingByUserId(Long userId) {
+        return weightliftingRepository.findByUserId(userId);
     }
 
     public Weightlifting createWeightlifting(Weightlifting weightlifting) {

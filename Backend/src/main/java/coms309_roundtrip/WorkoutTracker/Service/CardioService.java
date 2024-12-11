@@ -18,11 +18,11 @@ public class CardioService {
         return cardioRepository.findAll();
     }
 
-    public Optional<Cardio> getCardioById(Long cardioId) {
-        return cardioRepository.findById(cardioId);
+    public List<Cardio> getCardioByUserId(Long userId) {
+        return cardioRepository.findByUserId(userId);
     }
 
-    public Cardio addCardio(Cardio cardio) {
+    public Cardio createCardio(Cardio cardio) {
         return cardioRepository.save(cardio);
     }
 
