@@ -239,11 +239,14 @@ public class CommentsScreen extends AppCompatActivity{
         JSONObject postBodyNoti = new JSONObject();
         try {
             postBodyNoti.put("user", UserSessionSingleton.getInstance().getUserId());
+            postBodyNoti.put("username", UserSessionSingleton.getInstance().getUsername());
             postBodyNoti.put("content", "has commented on your post!");
-            postBodyNoti.put("post", id);
+            postBodyNoti.put("postId", Long.parseLong(id));
+            Log.d("body: ", postBodyNoti.toString());
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
+
 
 
         // Send POST request to add noti to user
@@ -254,7 +257,6 @@ public class CommentsScreen extends AppCompatActivity{
                     @Override
                     public void onResponse(String response) {
                         Log.d("Volley Response: ", response);
-
                     }
                 },
                 new Response.ErrorListener() {
@@ -263,23 +265,28 @@ public class CommentsScreen extends AppCompatActivity{
                         Log.e("Volley Error: ", error.toString());
                     }
                 }
-        )
-        {
+        ) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<>();
-                headers.put("Content-Type", "application/json");
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json"); // Ensure the Content-Type is JSON
                 return headers;
             }
 
             @Override
             public byte[] getBody() throws AuthFailureError {
-                return postBodyNoti.toString().getBytes(StandardCharsets.UTF_8); // Convert the JSON body to byte array
+                try {
+                    return postBodyNoti.toString().getBytes(StandardCharsets.UTF_8);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return null; // Return null if encoding fails
+                }
             }
         };
 
         // Add the POST request to the Volley request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(postNoti);
+        Volley.newRequestQueue(getApplicationContext()).add(postNoti);
+
 
 
 

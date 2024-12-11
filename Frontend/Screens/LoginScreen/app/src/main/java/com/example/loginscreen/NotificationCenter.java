@@ -34,7 +34,7 @@ public class NotificationCenter extends AppCompatActivity {
 
     private String userId = UserSessionSingleton.getInstance().getUserId();
 
-    private String URL_GET_NOTI = "http://coms-3090=071.class.las.iastate.edu:8080/notifications/user/" + userId;
+    private String URL_GET_NOTI = "http://coms-3090=071.class.las.iastate.edu:8080/notifications/user/" + UserSessionSingleton.getInstance().getUserId();
     private String URL_DEL_NOTI = "http://coms-3090=071.class.las.iastate.edu:8080/notifications/"; // add notification id
 
 
@@ -81,13 +81,24 @@ public class NotificationCenter extends AppCompatActivity {
                             try {
                                 JSONObject jsonObject = response.getJSONObject(i);
 
+
                                 String content = jsonObject.getString("content");
                                 JSONObject userObject = jsonObject.getJSONObject("user");
 
                                 String username = userObject.getString("username");
 
                                 long id = Long.parseLong(jsonObject.getString("id"));
-                                long postId = Long.parseLong(jsonObject.getString("post"));
+
+
+                                long postId = -1; // Default value for when postId is null
+                                if (jsonObject.has("post") && !jsonObject.isNull("post")) {
+                                    try {
+                                        postId = Long.parseLong(jsonObject.getString("post"));
+                                    } catch (NumberFormatException e) {
+                                        Log.e("NotificationCenter", "Invalid postId format");
+                                    }
+                                }
+
 
                                 NotificationObject notification = new NotificationObject(id, content, username, postId);
                                 notiAdapter.add(notification);

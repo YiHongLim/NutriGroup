@@ -368,7 +368,7 @@ public class ChristianSystemTest {
         }
     }
 
-    /**
+
     @Test
     public void checkNotifications() {
         Intents.init();
@@ -413,7 +413,7 @@ public class ChristianSystemTest {
             Intents.release();
         }
     }
-     **/
+
     @Test
     public void userPost() {
         Intents.init();

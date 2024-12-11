@@ -254,6 +254,7 @@ public class PostListAdapter extends ArrayAdapter<PostItemObject> {
                     try {
                         postBody.put("user", UserSessionSingleton.getInstance().getUserId());
                         postBody.put("content", "has liked your post!");
+                        postBody.put("username", UserSessionSingleton.getInstance().getUsername());
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
                     }
