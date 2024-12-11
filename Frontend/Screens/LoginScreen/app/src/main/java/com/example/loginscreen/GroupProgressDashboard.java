@@ -31,8 +31,8 @@ public class GroupProgressDashboard extends AppCompatActivity {
     private ListView groupMembersProgressListView;
     private ArrayList<GroupProgressObject> groupProgressList = new ArrayList<>();
     private GroupProgressAdapter adapter;
-    private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers";
-    //private static final String GETUSERS  ="http://coms-3090-071.class.las.iastate.edu/users";
+    //private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers";
+    private static final String GETUSERS  ="http://coms-3090-071.class.las.iastate.edu:8080/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,13 +92,13 @@ public class GroupProgressDashboard extends AppCompatActivity {
                             try {
                                 JSONObject user = response.getJSONObject(i);
                                 String userName = user.getString("username");
-                                int calories = user.getInt("totalcalories");
-                                int protein = user.getInt("totalprotein");
-                                int carbs = user.getInt("totalcarbs");
-                                int fat = user.getInt("totalfat");
+//                                int calories = user.getInt("totalcalories");
+//                                int protein = user.getInt("totalprotein");
+//                                int carbs = user.getInt("totalcarbs");
+//                                int fat = user.getInt("totalfat");
 
-                                totalCalories += calories;
-                                GroupProgressObject groupObject = new GroupProgressObject(userName, calories, protein, carbs, fat);
+                                //totalCalories += calories;
+                                GroupProgressObject groupObject = new GroupProgressObject(userName); //calories, protein, carbs, fat);
                                 groupProgressList.add(groupObject);
 
                             } catch (JSONException e) {
@@ -120,6 +120,7 @@ public class GroupProgressDashboard extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(getApplicationContext(), "Failed to fetch users", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
                     }
                 }
         );

@@ -49,7 +49,7 @@ import java.util.Map;
 public class Dashboard extends AppCompatActivity {
 
     private TextView firstName, calGoal, calPercent, cals, proteinGoal, proteinPercent, protein, carbGoal, carbPercent, carbs, fatGoal, fatPercent, fat;
-    private Button addFood, refresh, dashboard, groups, social, profile, setGoal, barcodeScanner, workout;
+    private Button addFood, refresh, dashboard, groups, social, profile, setGoal, barcodeScanner, workout, water;
 
     private FoodListAdapter adapter;
     private ListView listView;
@@ -63,8 +63,8 @@ public class Dashboard extends AppCompatActivity {
     // get user name
     private static final String URL_JSON_NAME = "";
     // for food, its a get, del, put, and post
-    //private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
-    private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/food";
+    private static final String URL_JSON_ARRAY = "http://coms-3090-071.class.las.iastate.edu:8080/food";
+   // private static final String URL_JSON_ARRAY = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/food";
     //private static final String URL_JSON_ARRAY_PUT = "";
 
     /**
@@ -164,6 +164,13 @@ public class Dashboard extends AppCompatActivity {
                     // go to update goal
                     startActivity(new Intent(Dashboard.this, UpdatePersonalGoal.class));
                 }
+            }
+        });
+
+        water.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Dashboard.this, waterDashboard.class));
             }
         });
 
@@ -433,6 +440,7 @@ public class Dashboard extends AppCompatActivity {
         social = findViewById(R.id.social);
 
         setGoal = findViewById(R.id.setGoal);
+        water = findViewById(R.id.water);
 
     }
 }

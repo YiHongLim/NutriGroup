@@ -1,11 +1,13 @@
 package com.example.loginscreen;
 
+import android.app.Activity;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,7 +33,7 @@ public class GroupProgressAdapter extends ArrayAdapter<GroupProgressObject> {
     private List<GroupProgressObject> users;
     private static final String CHANNEL_ID = "nudge_channel";
     private WebSocketClient webSocketClient;
-    private static final String WEBSOCKET_URL = "ws://coms-3090-071.class.las.iastate.edu:8080/notification/johndoe"; //websocket server endpoint.
+    private static final String WEBSOCKET_URL = "ws://coms-3090-071.class.las.iastate.edu:8080/notification/" + UserSessionSingleton.getInstance().getUsername();
 
     public GroupProgressAdapter(Context context, List<GroupProgressObject> users) {
         super(context, 0, users);
@@ -41,48 +43,48 @@ public class GroupProgressAdapter extends ArrayAdapter<GroupProgressObject> {
         initWebSocket();
     }
 
-    // Initialize WebSocket connection
     private void initWebSocket() {
         try {
             URI uri = new URI(WEBSOCKET_URL);
             webSocketClient = new WebSocketClient(uri) {
                 @Override
                 public void onOpen(ServerHandshake handshakedata) {
-
+                    Log.d("WebSocket", "WebSocket connected!");
                 }
 
                 @Override
                 public void onMessage(String message) {
+                    Log.d("WebSocket", "Message received: " + message);
                     handleIncomingNotification(message);
                 }
 
                 @Override
                 public void onClose(int code, String reason, boolean remote) {
+                    Log.d("WebSocket", "WebSocket closed: " + reason);
                 }
 
                 @Override
                 public void onError(Exception ex) {
                     ex.printStackTrace();
+                    Log.e("WebSocket", "Error: " + ex.getMessage());
                 }
             };
-
             webSocketClient.connect();
         } catch (URISyntaxException e) {
-            e.printStackTrace();
+            Log.e("WebSocket", "Invalid URI: " + e.getMessage());
         }
     }
 
-    // Handle incoming messages and trigger notifications
     private void handleIncomingNotification(String message) {
-        if (message.contains("Nudge Sent")) {
-            sendNudgeNotification(message);
-        }
-        else{
-            message = "Nudge Sent!";
+        Log.d("WebSocket", "Handling message: " + message);
+        for (GroupProgressObject user : users) {
+            if (message.contains(user.getUsername())) {
+                sendNudgeNotification("Nudge Sent to " + user.getUsername() + "!");
+                break;
+            }
         }
     }
 
-    // Send a notification to the user when a message is received via WebSocket
     private void sendNudgeNotification(String message) {
         if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
@@ -94,6 +96,8 @@ public class GroupProgressAdapter extends ArrayAdapter<GroupProgressObject> {
 
             NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);
             notificationManager.notify((int) System.currentTimeMillis(), builder.build());
+        } else {
+            Log.w("Notification", "Permission not granted for notifications.");
         }
     }
 
@@ -116,31 +120,27 @@ public class GroupProgressAdapter extends ArrayAdapter<GroupProgressObject> {
 
         if (user != null) {
             personName.setText(user.getUsername());
-            personCalories.setText("Calories: " + user.getTotalCalories());
-            personProtein.setText("Protein: " + user.getTotalProtein() + "g");
-            personCarbs.setText("Carbs: " + user.getTotalCarbs() + "g");
-            personFat.setText("Fat: " + user.getTotalFat() + "g");
 
             viewProfileButton.setOnClickListener(v -> {
                 Intent intent = new Intent(context, UserInfo.class);
                 context.startActivity(intent);
             });
 
-            // Send a message to the WebSocket server when the "nudge" button is clicked
             nudgeButton.setOnClickListener(v -> {
-                sendNudgeNotificationToServer();
+                sendNudgeToUser(user.getUsername());
             });
         }
 
         return convertView;
     }
 
-    // Send a nudge message to the WebSocket server when the user clicks the "nudge" button
-    private void sendNudgeNotificationToServer() {
-        // Example: sending a "Nudge Sent to <username>" message
-        String message = "Nudge Sent to user ";
+    private void sendNudgeToUser(String username) {
+        String message = "Nudge Sent to " + username;
         if (webSocketClient != null && webSocketClient.isOpen()) {
             webSocketClient.send(message);
+            Log.d("WebSocket", "Nudge sent to " + username);
+        } else {
+            Log.e("WebSocket", "WebSocket is not connected!");
         }
     }
 
@@ -153,6 +153,12 @@ public class GroupProgressAdapter extends ArrayAdapter<GroupProgressObject> {
             channel.setDescription(description);
             NotificationManager notificationManager = context.getSystemService(NotificationManager.class);
             notificationManager.createNotificationChannel(channel);
+        }
+    }
+
+    public static void requestNotificationPermission(Context context) {
+        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions((Activity) context, new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
     }
 }
