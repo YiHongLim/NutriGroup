@@ -2,6 +2,7 @@ package com.example.loginscreen;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 
 
@@ -21,6 +22,7 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.ImageRequest;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
@@ -49,6 +51,9 @@ public class UserInfo extends AppCompatActivity {
 
     private String id = "";
 
+    private String profileUrl = "";
+    private String bannerUrl = "";
+
     //public static final String URL_GET_REQ ="https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io//user?id=1";
     private String URL_GET_REQ = "";
     //public String URL_GET_POST_REQ = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getpostbyid";
@@ -65,6 +70,7 @@ public class UserInfo extends AppCompatActivity {
         userPostList.setAdapter(adapter);
 
         makeJsonObjReq();
+
 
         getPostsByUser();
 
@@ -94,6 +100,9 @@ public class UserInfo extends AppCompatActivity {
         });
 
     }
+
+
+
 
 
     private void getPostsByUser() {
@@ -198,9 +207,11 @@ public class UserInfo extends AppCompatActivity {
                             username.setText(response.getString("username"));
                             //password.setText(response.getString("password"));
                             description.setText(response.getString("description"));
-                            fullName.setText(response.getString("firstName") + " " + response.getString("lastName") );
                             email.setText(response.getString("email"));
 
+                            profileUrl = response.getString("profilePictureUrl");
+
+                            imageReq();
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
@@ -238,13 +249,37 @@ public class UserInfo extends AppCompatActivity {
 
     };
 
-    private void initialize() {
+    private void imageReq() {
+        ImageRequest imageRequest = new ImageRequest(
+                profileUrl,
+                new Response.Listener<Bitmap>() {
+                    @Override
+                    public void onResponse(Bitmap response) {
+                        profileImg.setImageBitmap(response);
+                    }
+                },
+                0,
+                0,
+                ImageView.ScaleType.FIT_XY,
+                Bitmap.Config.RGB_565,
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                    }
+                }
+        );
 
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(imageRequest);
+
+    }
+
+    private void initialize() {
+        profileImg = findViewById(R.id.profile_picture);
         edit = findViewById(R.id.edit_button);
         username = findViewById(R.id.username_text);
         //password = findViewById(R.id.password_text);
         description = findViewById(R.id.description_text);
-        fullName = findViewById(R.id.name_text);
         email = findViewById(R.id.email_text);
         goBack = findViewById(R.id.goBack);
         post = findViewById(R.id.add_post);

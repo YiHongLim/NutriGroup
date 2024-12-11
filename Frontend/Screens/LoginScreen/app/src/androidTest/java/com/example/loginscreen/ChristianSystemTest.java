@@ -296,7 +296,6 @@ public class ChristianSystemTest {
 
             Thread.sleep(DELAY_MS);
 
-
             onView(withId(R.id.weightlifting_list)).check(matches(isDisplayed()));
 
             onView(withId(R.id.weightlifting_list)).check(new ListViewItemCountAssertion(greaterThan(0)));
