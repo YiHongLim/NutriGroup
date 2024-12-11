@@ -29,16 +29,15 @@ public class DeleteUser extends AppCompatActivity {
     String username, password, confirmedpass;
 
 
-    public static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/users";
+    // public static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/users";
     //public static final String URL_DELETE_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/username";
-    //public stat final String URL_GET_USERS =  "http://coms-3090-071.class.las.iastate.edu:8080/users"
-    public static final String URL_DELETE_REQ = "https://http://coms-3090-071.class.las.iastate.edu:8080/users/delete/username";
+    public static final String URL_GET_USERS = "http://coms-3090-071.class.las.iastate.edu:8080/users";
+    public static final String URL_DELETE_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/delete/username";
 
     //private static final String URL_GET_USERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
     //private static final String URL_DELETE_REQ = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/user";
-   // public static final String URL_GET_USERS =  "http://coms-3090-071.class.las.iastate.edu:8080/users";
+    // public static final String URL_GET_USERS =  "http://coms-3090-071.class.las.iastate.edu:8080/users";
     //public static final String URL_DELETE_REQ = "http://coms-3090-071.class.las.iastate.edu:8080/users/delete";
-
 
 
     @Override
@@ -114,16 +113,22 @@ public class DeleteUser extends AppCompatActivity {
     }
 
     private void deleteUser() {
+        String usernameToDelete = useredit.getText().toString().trim();
 
-        String usernameToDelete = useredit.getText().toString();
+        if (usernameToDelete.isEmpty()) {
+            Toast.makeText(getApplicationContext(), "Please enter a username", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String deleteUrl = "http://coms-3090-071.class.las.iastate.edu:8080/users/delete?username=" + usernameToDelete;
 
         StringRequest deleteRequest = new StringRequest(
                 Request.Method.DELETE,
-                URL_DELETE_REQ,
+                deleteUrl,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
-                        Toast.makeText(getApplicationContext(), "User deleted successfully", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getApplicationContext(), response, Toast.LENGTH_SHORT).show();
                     }
                 },
                 new Response.ErrorListener() {
@@ -135,13 +140,6 @@ public class DeleteUser extends AppCompatActivity {
                 }
         ) {
             @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<>();
-                params.put("username", usernameToDelete);
-                return params;
-            }
-
-            @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 Map<String, String> headers = new HashMap<>();
                 headers.put("Content-Type", "application/x-www-form-urlencoded");
@@ -152,4 +150,3 @@ public class DeleteUser extends AppCompatActivity {
         Volley.newRequestQueue(getApplicationContext()).add(deleteRequest);
     }
 }
-

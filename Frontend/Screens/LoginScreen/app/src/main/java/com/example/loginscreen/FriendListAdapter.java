@@ -66,7 +66,7 @@ public class FriendListAdapter extends ArrayAdapter<FriendListObject> {
     }
 
     private void removeFriend(FriendListObject friend, int position) {
-        String url = "http://coms-3090-071.class.las.iastate.edu:8080/friends/delete/" + friend.getUsername() + "/" + UserSessionSingleton.getInstance().getUsername();  // Correct API endpoint
+        String url = "http://coms-3090-071.class.las.iastate.edu:8080/friends/remove/" + friend.getUsername() + "/" + UserSessionSingleton.getInstance().getUsername();  // Correct API endpoint
 
         StringRequest deleteRequest = new StringRequest(Request.Method.DELETE, url,
                 response -> {
