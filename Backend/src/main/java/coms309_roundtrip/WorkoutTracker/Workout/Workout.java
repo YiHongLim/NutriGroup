@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Setter
@@ -32,12 +33,21 @@ public class Workout {
     @Column(name = "calories_burnt", nullable = false)
     private int caloriesBurnt;
 
-    @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)
-    @JsonManagedReference
-    private List<Cardio> cardioActivities;
+    @ManyToMany
+    @JoinTable(
+            name = "workout_cardio",
+            joinColumns = @JoinColumn(name = "workout_id"),
+            inverseJoinColumns = @JoinColumn(name = "cardio_id")
+    )
+    private List<Cardio> cardioActivities = new ArrayList<>();
 
-    @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)
-    private List<Weightlifting> weightliftingActivities;
+    @ManyToMany
+    @JoinTable(
+            name = "workout_weightlifting",
+            joinColumns = @JoinColumn(name = "workout_id"),
+            inverseJoinColumns = @JoinColumn(name = "weightlifting_id")
+    )
+    private List<Weightlifting> weightliftingActivities = new ArrayList<>();
 
     public Workout() {
     }

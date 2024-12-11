@@ -14,11 +14,15 @@ public class WeightliftingService {
     @Autowired
     private WeightliftingRepository weightliftingRepository;
 
-    public List<Weightlifting> getWeightliftingByWorkoutId(Long workoutId) {
-        return weightliftingRepository.findAllByWorkoutId(workoutId);
+    public List<Weightlifting> getAllWeightlifting() {
+        return weightliftingRepository.findAll();
     }
 
-    public Weightlifting addWeightlifting(Weightlifting weightlifting) {
+    public Optional<Weightlifting> getWeightliftingById(Long weightliftingId) {
+        return weightliftingRepository.findById(weightliftingId);
+    }
+
+    public Weightlifting createWeightlifting(Weightlifting weightlifting) {
         return weightliftingRepository.save(weightlifting);
     }
 

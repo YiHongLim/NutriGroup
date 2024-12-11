@@ -1,10 +1,13 @@
 package coms309_roundtrip.WorkoutTracker.Cardio;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import coms309_roundtrip.WorkoutTracker.Workout.Workout;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.List;
 
 @Setter
 @Getter
@@ -25,18 +28,16 @@ public class Cardio {
     @Column(name = "intensity", nullable = false)
     private int intensity;
 
-    @ManyToOne
-    @JoinColumn(name="workout_id", nullable = false)
-    @JsonBackReference
-    private Workout workout;
+    @ManyToMany(mappedBy = "cardioActivities")
+    @JsonIgnore
+    private List<Workout> workouts;
 
     public Cardio() {
     }
 
-    public Cardio(String name, int duration, int intensity, Workout workout) {
+    public Cardio(String name, int duration, int intensity) {
         this.name = name;
         this.duration = duration;
         this.intensity = intensity;
-        this.workout = workout;
     }
 }
