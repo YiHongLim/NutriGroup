@@ -23,6 +23,7 @@ android {
             enableAndroidTestCoverage = true
         }
 
+
         release {
             isMinifyEnabled = false
             proguardFiles(

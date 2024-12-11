@@ -119,6 +119,7 @@ public class RegisterScreen extends AppCompatActivity {
                 } else if (email.isEmpty() || !email.contains("@")) {
                     Toast.makeText(getApplicationContext(), "Please enter a valid email", Toast.LENGTH_LONG).show();
                 } else {
+                    UserSessionSingleton.getInstance().setUsername(user);
                     postRequest();
                 }
 
