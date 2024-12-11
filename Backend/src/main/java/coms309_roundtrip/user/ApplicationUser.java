@@ -76,6 +76,4 @@ public class ApplicationUser {
         this.ifActive = ifActive;
     }
 
-
-
 }
