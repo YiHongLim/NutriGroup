@@ -59,7 +59,7 @@ android-build:
     - chmod +x ./Frontend/Screens/LoginScreen/gradlew
   script:
     - cd Frontend                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
-    - ./Screens/LoginScreen/gradlew build               # gradle build
+    - /Screens/LoginScreen/gradlew build               # gradle build
   only:
     refs:
       - main                        # only to trigger the pipeline when changes are pushed to 'main'
@@ -76,7 +76,7 @@ android-test:
      - chmod +x ./Frontend/Screens/LoginScreen/gradlew
   script:
      - cd Frontend                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
-     - ./Screens/LoginScreen/gradlew test               # gradle test
+     - /Screens/LoginScreen/gradlew test               # gradle test
   only:
     refs:
       - main          # only to trigger the pipeline when changes are pushed to 'main'
