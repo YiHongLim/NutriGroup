@@ -40,7 +40,7 @@ import java.util.Map;
 public class GroupDashboard extends AppCompatActivity {
 
     private TextView greeting, currentGroups, currHeader, allGroups;
-    private Button addGroup, groups, dashboardButton, refresh, social, profile;
+    private Button addGroup, groups, dashboardButton, refresh, social, profile, friends;
     private ListView current, all;
     private GroupListAdapter adapter;
     private ArrayList<GroupObject> groupList = new ArrayList<>();
@@ -69,6 +69,7 @@ public class GroupDashboard extends AppCompatActivity {
 
         current = findViewById(R.id.currentGroupsListView);
         all = findViewById(R.id.allGroupsListView);
+        friends = findViewById(R.id.addFriendsButton);
         getGroups();
 
         //when the user clicks this button, it will bring them to the add group page.
@@ -115,6 +116,13 @@ public class GroupDashboard extends AppCompatActivity {
         refresh.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 getGroups();
+            }
+        });
+
+        friends.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(GroupDashboard.this, FriendsDashboard.class));
             }
         });
     }
