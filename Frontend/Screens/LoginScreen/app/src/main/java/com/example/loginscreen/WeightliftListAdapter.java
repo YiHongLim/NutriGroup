@@ -79,7 +79,7 @@ public class WeightliftListAdapter extends ArrayAdapter<WeightliftObject>{
     private void deleteWeight(WeightliftObject weight, int position) {
         // Use the actual endpoint
         //String URL_DEL_WEIGHT = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deleteweight";
-        String URL_DEL_WEIGHT = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting/" + UserSessionSingleton.getInstance().getUserId();
+        String URL_DEL_WEIGHT = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting/" + weight.getWeightId();
         StringRequest deletePostReq = new StringRequest(
                 Request.Method.DELETE,
                 URL_DEL_WEIGHT,

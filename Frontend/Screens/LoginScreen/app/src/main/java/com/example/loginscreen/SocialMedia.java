@@ -199,7 +199,6 @@ public class SocialMedia extends AppCompatActivity{
      */
     private void initialize() {
         notiButton = findViewById(R.id.notification_button);
-        dmButton = findViewById(R.id.dm_button);
 
         postList = findViewById(R.id.list);
 

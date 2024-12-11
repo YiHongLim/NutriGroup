@@ -79,7 +79,10 @@ public class NotificationListAdapter extends ArrayAdapter<NotificationObject> {
             goToComment.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+
+
                     Intent intent = new Intent(context, CommentsScreen.class);
+                    intent.putExtra("POSTID", notification.getPostId());
                     // Pass any additional data as needed
                     context.startActivity(intent);
                 }

@@ -82,7 +82,7 @@ public class AddWeightLifting extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         Log.d("Volley Response: ", response);
-                        Toast.makeText(getApplicationContext(), "Cardio Added to Tracker", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(), "Weightlift Added to Tracker", Toast.LENGTH_LONG).show();
                         startActivity(new Intent(AddWeightLifting.this, WorkoutTracker.class));
                     }
                 },
