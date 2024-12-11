@@ -23,7 +23,7 @@ public class Group {
     @Column(nullable = false, unique = false)
     private String groupName;
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.ALL)
     @JoinTable(
             name = "group_members",
             joinColumns = @JoinColumn(name = "group_id"),

@@ -29,9 +29,8 @@ public class Post {
     @Column(nullable = false)
     private int likeCount = 0;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id", nullable = false)
-    @JsonBackReference
     @JsonIgnore
     private ApplicationUser user;
 
