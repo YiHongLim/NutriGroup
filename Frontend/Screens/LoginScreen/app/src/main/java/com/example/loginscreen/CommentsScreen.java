@@ -240,6 +240,7 @@ public class CommentsScreen extends AppCompatActivity{
         try {
             postBodyNoti.put("user", UserSessionSingleton.getInstance().getUserId());
             postBodyNoti.put("content", "has commented on your post!");
+            postBodyNoti.put("post", id);
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -273,7 +274,7 @@ public class CommentsScreen extends AppCompatActivity{
 
             @Override
             public byte[] getBody() throws AuthFailureError {
-                return postBody.toString().getBytes(StandardCharsets.UTF_8); // Convert the JSON body to byte array
+                return postBodyNoti.toString().getBytes(StandardCharsets.UTF_8); // Convert the JSON body to byte array
             }
         };
 

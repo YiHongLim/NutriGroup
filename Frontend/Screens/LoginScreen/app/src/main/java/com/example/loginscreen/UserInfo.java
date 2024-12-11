@@ -196,7 +196,7 @@ public class UserInfo extends AppCompatActivity {
                         Log.d("Volley Response", response.toString());
                         try {
                             username.setText(response.getString("username"));
-                            password.setText(response.getString("password"));
+                            //password.setText(response.getString("password"));
                             description.setText(response.getString("description"));
                             fullName.setText(response.getString("firstName") + " " + response.getString("lastName") );
                             email.setText(response.getString("email"));
@@ -243,7 +243,7 @@ public class UserInfo extends AppCompatActivity {
         profileImg = findViewById(R.id.profile_picture);
         edit = findViewById(R.id.edit_button);
         username = findViewById(R.id.username_text);
-        password = findViewById(R.id.password_text);
+        //password = findViewById(R.id.password_text);
         description = findViewById(R.id.description_text);
         fullName = findViewById(R.id.name_text);
         email = findViewById(R.id.email_text);

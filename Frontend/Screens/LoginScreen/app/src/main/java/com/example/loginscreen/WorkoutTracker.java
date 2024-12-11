@@ -113,8 +113,8 @@ public class WorkoutTracker extends AppCompatActivity {
          * THIS IS THE JSON ARRAY REQUEST FOR THE WEIGHTLIFTING GET METHOD
          */
         // this is for postman testing.
-        URL_GET_WEIGHT = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getweights";
-
+        //URL_GET_WEIGHT = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getweights";
+        URL_GET_WEIGHT = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting/workout/" + UserSessionSingleton.getInstance().getUserId();
         JsonArrayRequest weightArrReq = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_GET_WEIGHT,
@@ -177,7 +177,8 @@ public class WorkoutTracker extends AppCompatActivity {
         /**
          * THIS IS JSON ARR REQ FOR CARDIO
          */
-        URL_GET_CARDIO = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getcardio";
+        //URL_GET_CARDIO = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/getcardio";
+        URL_GET_CARDIO = "http://coms-3090-071.class.las.iastate.edu:8080/cardio/workout/" + UserSessionSingleton.getInstance().getUserId();
         JsonArrayRequest cardioArrReq = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_GET_CARDIO,

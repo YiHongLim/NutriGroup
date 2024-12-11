@@ -42,100 +42,94 @@ public class NotificationListAdapter extends ArrayAdapter<NotificationObject> {
     private List<NotificationObject> notifications;
     private Context context;
 
-    String URL_DEL_NOTI = "";
-
     public NotificationListAdapter(Context context, List<NotificationObject> notifications) {
         super(context, 0, notifications);
         this.context = context;
         this.notifications = notifications;
-
-
     }
 
+    @Override
     public View getView(int position, View convertView, @NonNull ViewGroup parent) {
         NotificationObject notification = getItem(position);
 
-        if(convertView == null) {
+        // Inflate the view if it's null
+        if (convertView == null) {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.notification_list_layout, parent, false);
         }
 
+        // Get references to the views
         TextView notiUserName = convertView.findViewById(R.id.user_text);
         TextView notiText = convertView.findViewById(R.id.noti_text);
         Button notiDel = convertView.findViewById(R.id.noti_delete);
         Button goToComment = convertView.findViewById(R.id.go_to_comment);
 
+        // Set the username and notification content
+        if (notification != null) {
+            notiUserName.setText(notification.getNotiUsername());
+            notiText.setText(notification.getNotiContent());
 
-        assert notification != null;
-
-        notiUserName.setText(String.valueOf(notification.getNotiUsername()));
-        notiText.setText(String.valueOf(notification.getNotiContent()));
-
-
-        // if the notification is a like notification, hide the go to comment button
-        if(notiText.getText().toString().contains("liked")) {
-            goToComment.setVisibility(View.INVISIBLE);
-        } else {
-            goToComment.setVisibility(View.VISIBLE);
-        }
-
-        // got to the comment section
-        goToComment.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(context, CommentsScreen.class);
-                // intent.putExtra("POSTID", notifications.getPostId());
-                context.startActivity(intent);
+            // Show or hide the comment button based on the notification type
+            if (notification.getNotiContent().contains("liked")) {
+                goToComment.setVisibility(View.GONE); // Hide for likes
+            } else {
+                goToComment.setVisibility(View.VISIBLE); // Show for comments
             }
-        });
 
-        // delete method
-        notiDel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //URL_DEL_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications/" + notification.getNotificationID();
+            // Set the listener for the "Go to Comment" button
+            goToComment.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent intent = new Intent(context, CommentsScreen.class);
+                    // Pass any additional data as needed
+                    context.startActivity(intent);
+                }
+            });
 
-                StringRequest deleteNotiReq = new StringRequest(
-                        Request.Method.DELETE,
-                        URL_DEL_NOTI,
-                        new Response.Listener<String>() {
-                            @Override
-                            public void onResponse(String response) {
-                                Toast.makeText(context, "Notifcation Deleted", Toast.LENGTH_LONG).show();
-                                notifications.remove(position);
-                                notifyDataSetChanged();
+            // Set the listener for the "Delete Notification" button
+            notiDel.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    String URL_DEL_NOTI = "http://coms-3090-071.class.las.iastate.edu:8080/notifications/" + notification.getNotificationID();
+
+                    StringRequest deleteNotiReq = new StringRequest(
+                            Request.Method.DELETE,
+                            URL_DEL_NOTI,
+                            new Response.Listener<String>() {
+                                @Override
+                                public void onResponse(String response) {
+                                    Toast.makeText(context, "Notification Deleted", Toast.LENGTH_LONG).show();
+                                    notifications.remove(position);
+                                    notifyDataSetChanged();
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    Toast.makeText(context, "Notification not deleted", Toast.LENGTH_LONG).show();
+                                    Log.e("Volley Error: ", error.toString());
+                                }
                             }
-                        },
-                        new Response.ErrorListener() {
-                            @Override
-                            public void onErrorResponse(VolleyError error) {
-                                Toast.makeText(context, "Notification not deleted", Toast.LENGTH_LONG).show();
-                                Log.e("Volley Error: ", error.toString());
-                            }
+                    ) {
+                        @Override
+                        public Map<String, String> getHeaders() throws AuthFailureError {
+                            Map<String, String> headers = new HashMap<>();
+                            headers.put("Content-Type", "application/json");
+                            return headers;
                         }
-                ) {
-                    @Override
-                    public Map<String, String> getHeaders() throws AuthFailureError {
-                        Map<String, String> headers = new HashMap<>();
-                        // Add Authorization header (replace with actual token from your session)
-                        headers.put("Content-Type", "application/json");
-                        return headers;
-                    }
 
-                    @Override
-                    protected Map<String, String> getParams() {
-                        // No parameters needed for DELETE request
-                        return null;
-                    }
-                };
+                        @Override
+                        protected Map<String, String> getParams() {
+                            // No parameters needed for DELETE request
+                            return null;
+                        }
+                    };
 
-                Volley.newRequestQueue(context).add(deleteNotiReq);
-            }
-        });
+                    Volley.newRequestQueue(context).add(deleteNotiReq);
+                }
+            });
+        }
 
         return convertView;
     }
-
-
-
-
 }
+
