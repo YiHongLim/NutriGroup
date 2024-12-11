@@ -104,6 +104,7 @@ public class AddPost extends AppCompatActivity {
                         public void onResponse(String response) {
                             Log.d("Volley Response: ", response);
                             Toast.makeText(getApplicationContext(), "Post added", Toast.LENGTH_LONG).show();
+                            startActivity(new Intent(AddPost.this, UserInfo.class));
                         }
                     },
                     new Response.ErrorListener() {

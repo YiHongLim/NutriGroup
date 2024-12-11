@@ -50,6 +50,7 @@ public class WorkoutTracker extends AppCompatActivity {
         setContentView(R.layout.workout_tracker);
 
         initialize();
+        makeJsonArrayReq();
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         String currentDate = sdf.format(new Date());
@@ -101,10 +102,13 @@ public class WorkoutTracker extends AppCompatActivity {
                 totalCal += cardioItem.getCalories();
             }
 
-            cardioCals.setText(String.valueOf(totalCal));
-            totalCals.setText(String.valueOf(totalCal));
 
         }
+
+        cardioCals.setText(String.valueOf(totalCal));
+        totalCals.setText(String.valueOf(totalCal));
+
+
     }
 
 

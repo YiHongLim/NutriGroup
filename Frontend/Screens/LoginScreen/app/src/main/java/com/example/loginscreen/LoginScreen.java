@@ -70,6 +70,7 @@ public class LoginScreen extends AppCompatActivity {
         signUp = (Button) findViewById(R.id.registerButton);
         delete = (Button) findViewById(R.id.deleteButton);
         testing = (Button) findViewById(R.id.testing);
+        testing.setVisibility(View.GONE);
 
         // uncomment to test tracking user and pass
         user = (TextView) findViewById(R.id.user);
