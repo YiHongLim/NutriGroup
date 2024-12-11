@@ -17,6 +17,7 @@ import com.android.volley.toolbox.StringRequest;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -62,12 +63,12 @@ public class AddFood extends AppCompatActivity {
 
                         // Create a JSON object with the appropriate types
                         JSONObject postObj = new JSONObject();
-                        postObj.put("name", foodName);
-                        postObj.put("calories", calories);           // int type
-                        postObj.put("carbohydrates", carbohydrates); // int type
-                        postObj.put("protein", protein);             // int type
-                        postObj.put("fat", fats);                    // int type
-                        postObj.put("servingSize", servingSize);     // int type
+                        postObj.put("Name", foodName);
+                        postObj.put("Calories", calories);           // int type
+                        postObj.put("Carbohydrates", carbohydrates); // int type
+                        postObj.put("Protein", protein);             // int type
+                        postObj.put("Fat", fats);                    // int type
+                        postObj.put("ServingSize", servingSize);     // int type
 
                         // Convert the JSONObject to a string
                         // Call the method to send the JSON request as a string
@@ -86,15 +87,15 @@ public class AddFood extends AppCompatActivity {
 
 
     private void makeJsonReq(JSONObject postBody) {
+        Log.d("Request Body", postBody.toString());
 
-        JsonObjectRequest request = new JsonObjectRequest(
+        StringRequest request = new StringRequest(
                 Request.Method.POST,
                 URL_JSON_ARRAY_POST,
-                postBody,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
+                    public void onResponse(String response) {
+                        Log.d("Volley Response", response);
                         Toast.makeText(getApplicationContext(), "Item added successfully", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(AddFood.this, Dashboard.class));
                     }
@@ -110,12 +111,18 @@ public class AddFood extends AppCompatActivity {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 HashMap<String, String> headers = new HashMap<>();
+                // Set Content-Type header to indicate you're sending JSON
                 headers.put("Content-Type", "application/json");
                 return headers;
-
             }
 
+            @Override
+            public byte[] getBody() throws AuthFailureError {
+                return postBody.toString().getBytes(StandardCharsets.UTF_8); // Convert the JSON body to byte array
+            }
         };
+
+        // Add the request to the Volley request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 

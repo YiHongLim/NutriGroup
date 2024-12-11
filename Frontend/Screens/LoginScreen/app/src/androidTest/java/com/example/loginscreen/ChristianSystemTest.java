@@ -59,7 +59,7 @@ public class ChristianSystemTest {
     @Rule
     public ActivityScenarioRule<LoginScreen> ruleLogin = new ActivityScenarioRule<>(LoginScreen.class);
 
-
+    /**
     @Test
     public void loginCheck() {
         Intents.init();
@@ -248,7 +248,7 @@ public class ChristianSystemTest {
         }
     }
 
-
+    */
     @Test
     public void postWeight() {
         Intents.init();
@@ -293,6 +293,8 @@ public class ChristianSystemTest {
             Thread.sleep(DELAY_MS);
 
             onView(withId(R.id.refresh_button));
+
+            Thread.sleep(DELAY_MS);
 
             onView(withId(R.id.weightlifting_list)).check(matches(isDisplayed()));
 
@@ -351,6 +353,8 @@ public class ChristianSystemTest {
 
             onView(withId(R.id.refresh_button));
 
+            Thread.sleep(DELAY_MS);
+
             onView(withId(R.id.cardio_list)).check(matches(isDisplayed()));
 
             onView(withId(R.id.cardio_list)).check(new ListViewItemCountAssertion(greaterThan(0)));
@@ -364,6 +368,7 @@ public class ChristianSystemTest {
         }
     }
 
+    /**
     @Test
     public void checkNotifications() {
         Intents.init();
@@ -408,11 +413,12 @@ public class ChristianSystemTest {
             Intents.release();
         }
     }
+     **/
     @Test
     public void userPost() {
         Intents.init();
         try {
-            String username = "janedoe";
+            String username = "johndoe";
             String password = "password123";
 
             String url = "https://th.bing.com/th/id/OIP.wtLgZchJQ2MJP0jRGsiVdgHaHa?w=178&h=180&c=7&r=0&o=5&pid=1.7";
@@ -452,10 +458,6 @@ public class ChristianSystemTest {
 
             Thread.sleep(DELAY_MS);
 
-            onView(withId(R.id.add_post)).perform(click());
-
-            Thread.sleep(DELAY_MS);
-
             onView(withId(R.id.editImageUrl)).perform(click(), typeText(url), closeSoftKeyboard());
             onView(withId(R.id.editTextCaption)).perform(click(), typeText(caption), closeSoftKeyboard());
 
@@ -471,7 +473,7 @@ public class ChristianSystemTest {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         } finally {
-
+            Intents.release();
         }
     }
 

@@ -50,7 +50,7 @@ public class EditUserInfo extends AppCompatActivity {
 
     ImageView bannerImg, profileImg;
 
-    EditText editUsername, editFull, editDisc, editEmail, editPassword;
+    EditText editUsername, editFull, editDisc, editEmail, editPassword, editUrl;
     Button confirm;
     private String id;
 
@@ -85,8 +85,17 @@ public class EditUserInfo extends AppCompatActivity {
 
         JSONObject putData = new JSONObject();
         try {
-            putData.put("username", editUsername.getText().toString());
-            putData.put("email", editEmail.getText().toString());
+            if(!editUsername.getText().toString().isEmpty()){
+                putData.put("username", editUsername.getText().toString());
+            } else if(!editEmail.getText().toString().isEmpty()) {
+                putData.put("email", editEmail.getText().toString());
+            } else if(!editPassword.getText().toString().isEmpty()) {
+                putData.put("password", editPassword.getText().toString());
+            }else if(!editDisc.getText().toString().isEmpty()) {
+                putData.put("description", editDisc.getText().toString());
+            }else if(!editUrl.getText().toString().isEmpty()) {
+                putData.put("profilePictureUrl", editUrl.getText().toString());
+            }
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -133,7 +142,6 @@ public class EditUserInfo extends AppCompatActivity {
     }
 
     protected void initialize() {
-        bannerImg = findViewById(R.id.banner_image);
         editUsername = findViewById(R.id.username_edit);
         editDisc = findViewById(R.id.description_edit);
         editEmail = findViewById(R.id.email_edit);
@@ -141,10 +149,11 @@ public class EditUserInfo extends AppCompatActivity {
         editFull = findViewById(R.id.name_edit);
         confirm = findViewById(R.id.confirm_button);
 
-        editDisc.setVisibility(View.INVISIBLE);
-        editPassword.setVisibility(View.INVISIBLE);
-        editFull.setVisibility(View.INVISIBLE);
+        editUrl = findViewById(R.id.profile_picture_edit);
 
+        editFull.setVisibility(View.GONE);
+        TextView name = findViewById(R.id.name_label);
+        name.setVisibility(View.GONE);
 
 
     }
