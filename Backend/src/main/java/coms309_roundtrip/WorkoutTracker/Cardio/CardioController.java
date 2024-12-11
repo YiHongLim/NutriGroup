@@ -20,19 +20,19 @@ public class CardioController {
         return ResponseEntity.ok(cardio);
     }
 
-    @GetMapping("/{cardioId}")
-    public ResponseEntity<Cardio> getCardioById(@PathVariable Long cardioId) {
-        Cardio cardio = cardioService.getCardioById(cardioId).orElseThrow(() -> new RuntimeException("Cardio activity not found"));
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Cardio>> getCardioByUserId(@PathVariable Long userId) {
+        List<Cardio> cardio = cardioService.getCardioByUserId(userId);
         return ResponseEntity.ok(cardio);
     }
 
-    @PostMapping
-    public ResponseEntity<Cardio> addCardio(@RequestBody Cardio cardio) {
-        Cardio newCardio = cardioService.addCardio(cardio);
+    @PostMapping("/user/{userId}")
+    public ResponseEntity<Cardio> createCardio(@RequestBody Cardio cardio, @PathVariable Long userId) {
+        Cardio newCardio = cardioService.createCardio(cardio, userId);
         return ResponseEntity.ok(newCardio);
     }
 
-    @PostMapping("/edit/{cardioId}")
+    @PutMapping("/edit/{cardioId}")
     public ResponseEntity<Cardio> editCardio(@PathVariable Long cardioId, @RequestBody Cardio updatedCardio) {
         Cardio cardio = cardioService.editCardio(cardioId, updatedCardio);
         return ResponseEntity.ok(cardio);

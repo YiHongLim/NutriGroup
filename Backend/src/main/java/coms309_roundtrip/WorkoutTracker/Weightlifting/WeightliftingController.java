@@ -21,15 +21,15 @@ public class WeightliftingController {
         return ResponseEntity.ok(weightlifting);
     }
 
-    @GetMapping("/{weightliftingId}")
-    public ResponseEntity<Optional<Weightlifting>> getWeightliftingById(@PathVariable Long weightliftingId) {
-        Optional<Weightlifting> weightlifting = weightliftingService.getWeightliftingById(weightliftingId);
-        return ResponseEntity.ok(weightlifting);
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Weightlifting>> getWeightliftingByUserId(@PathVariable Long userId) {
+        List<Weightlifting> weightliftingActivities = weightliftingService.getWeightliftingByUserId(userId);
+        return ResponseEntity.ok(weightliftingActivities);
     }
 
-    @PostMapping
-    public ResponseEntity<Weightlifting> addWeightlifting(@RequestBody Weightlifting weightlifting) {
-        Weightlifting newWeightlifting = weightliftingService.createWeightlifting(weightlifting);
+    @PostMapping("/user/{userId}")
+    public ResponseEntity<Weightlifting> addWeightlifting(@RequestBody Weightlifting weightlifting, @PathVariable Long userId) {
+        Weightlifting newWeightlifting = weightliftingService.createWeightlifting(weightlifting, userId);
         return ResponseEntity.ok(newWeightlifting);
     }
 

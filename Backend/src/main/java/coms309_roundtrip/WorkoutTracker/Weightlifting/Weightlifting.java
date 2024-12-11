@@ -32,6 +32,9 @@ public class Weightlifting {
     @Column(name = "weight", nullable = false)
     private int weight;
 
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
+
     @ManyToMany(mappedBy = "weightliftingActivities")
     @JsonIgnore
     private List<Workout> workouts;
@@ -39,11 +42,11 @@ public class Weightlifting {
     public Weightlifting() {
     }
 
-    public Weightlifting(String name, int sets, int reps, int weight) {
-        this.name = name;
+    public Weightlifting(String weightliftingName, int sets, int reps, int weight, Long id) {
+        this.name = weightliftingName;
         this.sets = sets;
         this.reps = reps;
         this.weight = weight;
+        this.userId = id;
     }
-
 }

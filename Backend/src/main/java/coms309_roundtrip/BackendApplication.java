@@ -89,7 +89,7 @@ public class BackendApplication {
     @Autowired
     private WeightliftingRepository weightliftingRepository;
 
-/**
+///**
 @Bean
 public CommandLineRunner dataLoader() {
     return args -> {
@@ -248,7 +248,7 @@ public CommandLineRunner dataLoader() {
 
         System.out.println("Sample personal goals loaded.");
     }
- **/
+// **/
 
     private ApplicationUser createUserIfNotExists(String username, String email, String password) {
         // Check if the user already exists in the database
@@ -276,11 +276,11 @@ public CommandLineRunner dataLoader() {
             workoutRepository.save(workout);
 
             // Create cardio activity
-            Cardio cardio = new Cardio(cardioName, duration, intensity);
+            Cardio cardio = new Cardio(cardioName, duration, intensity, user.getId());
             cardioRepository.save(cardio);
 
             // Create weightlifting activity
-            Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight);
+            Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight, user.getId());
             weightliftingRepository.save(weightlifting);
 
             System.out.println("Workout created: " + workoutName + " for user: " + user.getUsername());

@@ -28,6 +28,9 @@ public class Cardio {
     @Column(name = "intensity", nullable = false)
     private int intensity;
 
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
+
     @ManyToMany(mappedBy = "cardioActivities")
     @JsonIgnore
     private List<Workout> workouts;
@@ -35,9 +38,10 @@ public class Cardio {
     public Cardio() {
     }
 
-    public Cardio(String name, int duration, int intensity) {
+    public Cardio(String name, int duration, int intensity, Long userId) {
         this.name = name;
         this.duration = duration;
         this.intensity = intensity;
+        this.userId = userId;
     }
 }
