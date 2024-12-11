@@ -41,14 +41,17 @@ public class Notification {
     @JoinColumn(name = "post_id")
     private Post post;
 
+
+
     public Notification() {}
 
-    public Notification(String content, Group group, ApplicationUser user, Post post) {
+
+
+    public Notification(String content, Group group, ApplicationUser user) {
         this.content = content;
         this.time = LocalDateTime.now();
         this.group = group;
         this.user = user;
-        this.post = post;
     }
 
     public Notification(String content, ApplicationUser user) {
@@ -56,5 +59,9 @@ public class Notification {
     }
 
     public Notification(String content, Object o, ApplicationUser user) {
+    }
+
+    public Long getPostId() {
+        return post != null ? post.getId() : null;
     }
 }
