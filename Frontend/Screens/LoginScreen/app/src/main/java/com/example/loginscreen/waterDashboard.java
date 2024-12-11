@@ -1,48 +1,45 @@
 package com.example.loginscreen;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.android.volley.Request;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.Volley;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 public class waterDashboard extends AppCompatActivity {
 
     private ProgressBar waterProgress;
-    private TextView tvPercentageValue;
-    private Button btnAddWater, btnDeleteWater, btnModifyGoal, back;
-    private int currentProgress = 0;
+    private TextView tvPercentageValue, tvGoalValue, tvGoalLabel, tvPercentageLabel;
+    private Button btnAddWater, btnDeleteWater, btnModifyGoal, btnBack;
+
+    private static final String PREFS_NAME = "WaterProgressPrefs";
+    private static final String KEY_PROGRESS = "currentProgress";
+    private static final String KEY_GOAL = "goal";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.water_logging_dashboard);
-        getWaterProgress();
 
+        // Initialize UI components
         waterProgress = findViewById(R.id.waterProgress);
         tvPercentageValue = findViewById(R.id.tvPercentageValue);
+        tvGoalValue = findViewById(R.id.tvGoalValue);
+        tvGoalLabel = findViewById(R.id.tvGoalLabel);
+        tvPercentageLabel = findViewById(R.id.tvPercentageLabel);
         btnAddWater = findViewById(R.id.btnAddWater);
         btnDeleteWater = findViewById(R.id.btnDeleteWater);
         btnModifyGoal = findViewById(R.id.btnModifyGoal);
-        back = findViewById(R.id.btnBack);
+        btnBack = findViewById(R.id.btnBack);
 
-        waterProgress.setProgress(currentProgress);
-        tvPercentageValue.setText(currentProgress + "%");
+        // Load progress and goal
+        loadProgressAndGoal();
 
+        // Button listeners
         btnAddWater.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -67,42 +64,33 @@ public class waterDashboard extends AppCompatActivity {
             }
         });
 
-        back.setOnClickListener(new View.OnClickListener() {
+        btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(waterDashboard.this, ModifyWaterGoal.class);
+                Intent intent = new Intent(waterDashboard.this, Dashboard.class);
                 startActivity(intent);
             }
         });
     }
 
-    private void getWaterProgress() {
-        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
-                Request.Method.GET,
-                "https://example.com/getWaterLevel?userId=123",
-                null,
-                new Response.Listener<JSONArray>() {
-                    @Override
-                    public void onResponse(JSONArray response) {
-                        try {
-                            JSONObject userProgress = response.getJSONObject(0);
-                            int waterLevel = userProgress.getInt("water_level");
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadProgressAndGoal();  // Reload progress and goal whenever the activity is resumed
+    }
 
-                            waterProgress.setProgress(waterLevel);
-                            tvPercentageValue.setText(waterLevel + "%");
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(waterDashboard.this, "Error fetching data", Toast.LENGTH_SHORT).show();
-                    }
-                }
-        );
+    private void loadProgressAndGoal() {
+        // Retrieve the current progress and goal from SharedPreferences
+        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        int currentProgress = sharedPreferences.getInt(KEY_PROGRESS, 0);  // Default to 0 if not found
+        int goal = sharedPreferences.getInt(KEY_GOAL, 2000);  // Default goal to 2000 if not found
 
-        Volley.newRequestQueue(this).add(jsonArrayRequest);
+        // Calculate the progress percentage
+        int progressPercentage = (int) (((double) currentProgress / (double) goal) * 100);
+        waterProgress.setProgress(progressPercentage);
+        tvPercentageValue.setText(currentProgress + "ml / " + goal + "ml");
+        tvGoalValue.setText(goal + " ml");
+        tvPercentageLabel.setText("Percentage to goal");
+        tvGoalLabel.setText("Current Goal");
     }
 }

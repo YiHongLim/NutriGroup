@@ -175,6 +175,18 @@
         </activity>
 
         <activity
+            android:name=".deleteWater"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+
+
+        <activity
             android:name=".SingleGroupDashboard"
             android:exported="true"
             android:theme="@style/Theme.LoginScreen">
@@ -184,6 +196,15 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ModifyWaterGoal"
+            android:exported="true"
+            android:theme="@style/Theme.LoginScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".waterDashboard"
             android:exported="true"
