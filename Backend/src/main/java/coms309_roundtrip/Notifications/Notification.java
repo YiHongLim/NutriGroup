@@ -41,17 +41,20 @@ public class Notification {
     @JoinColumn(name = "post_id")
     private Post post;
 
-
+    @Transient
+    private Long postId;
 
     public Notification() {}
 
 
 
-    public Notification(String content, Group group, ApplicationUser user) {
+    public Notification(String content, Group group, ApplicationUser user, Post post, Long postId) {
         this.content = content;
         this.time = LocalDateTime.now();
         this.group = group;
         this.user = user;
+        this.post = post;
+        this.postId = getPostId();
     }
 
     public Notification(String content, ApplicationUser user) {
