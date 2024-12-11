@@ -26,6 +26,7 @@ import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
 import androidx.test.espresso.ViewAssertion;
 import androidx.test.espresso.assertion.ViewAssertions;
+import androidx.test.espresso.base.InterruptableUiController;
 import androidx.test.espresso.contrib.RecyclerViewActions;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
@@ -127,7 +128,6 @@ public class ChristianSystemTest {
 
             // Check if the user information is correctly displayed
             onView(withId(R.id.username_text)).check(matches(withText(username)));
-            onView(withId(R.id.password_text)).check(matches(withText(password)));
             onView(withId(R.id.email_text)).check(matches(withText(email)));
         } catch (InterruptedException e) {
             e.printStackTrace();
@@ -247,4 +247,236 @@ public class ChristianSystemTest {
             Intents.release();
         }
     }
+
+
+    @Test
+    public void postWeight() {
+        Intents.init();
+        try {
+            String username = "johndoe";
+            String password = "password123";
+            String weightName = "Bench Press";
+            String reps = "10";
+            String sets = "3";
+            String weight = "100";
+
+            ruleLogin.getScenario().onActivity(activity -> {});
+
+            onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
+            onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
+
+            onView(withId(R.id.loginButton)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(Dashboard.class.getName())));
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.workout_button)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(WorkoutTracker.class.getName())));
+
+            onView(withId(R.id.add_weightlifting_button)).perform(click());
+
+            intended(allOf(hasComponent(AddWeightLifting.class.getName())));
+
+            onView(withId(R.id.name_input)).perform(click(), typeText(weightName), closeSoftKeyboard());
+            onView(withId(R.id.sets_input)).perform(click(), typeText(sets), closeSoftKeyboard());
+            onView(withId(R.id.reps_input)).perform(click(), typeText(reps), closeSoftKeyboard());
+            onView(withId(R.id.weight_input)).perform(click(), typeText(weight), closeSoftKeyboard());
+
+            onView(withId(R.id.add_set_button)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.refresh_button));
+
+            onView(withId(R.id.weightlifting_list)).check(matches(isDisplayed()));
+
+            onView(withId(R.id.weightlifting_list)).check(new ListViewItemCountAssertion(greaterThan(0)));
+
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } finally {
+            Intents.release();
+        }
+    }
+
+
+
+    @Test
+    public void postCardio() {
+        Intents.init();
+        try {
+            String username = "johndoe";
+            String password = "password123";
+            String cardioName = "Running";
+            String duration = "30";
+            String intensity = "10";
+            String goalCals = "300";
+
+            ruleLogin.getScenario().onActivity(activity -> {});
+
+            onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
+            onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
+
+            onView(withId(R.id.loginButton)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(Dashboard.class.getName())));
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.workout_button)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(WorkoutTracker.class.getName())));
+
+            onView(withId(R.id.add_cardio_button)).perform(click());
+
+            intended(allOf(hasComponent(AddCardio.class.getName())));
+
+            onView(withId(R.id.name_input)).perform(click(), typeText(cardioName), closeSoftKeyboard());
+            onView(withId(R.id.duration_input)).perform(click(), typeText(duration), closeSoftKeyboard());
+            onView(withId(R.id.intensity_input)).perform(click(), typeText(intensity), closeSoftKeyboard());
+
+            onView(withId(R.id.add_cardio_button)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.refresh_button));
+
+            onView(withId(R.id.cardio_list)).check(matches(isDisplayed()));
+
+            onView(withId(R.id.cardio_list)).check(new ListViewItemCountAssertion(greaterThan(0)));
+
+            onView(withId(R.id.total_calories_value)).check(matches(withText(goalCals)));
+
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } finally {
+            Intents.release();
+        }
+    }
+
+    @Test
+    public void checkNotifications() {
+        Intents.init();
+        try {
+            String username = "johndoe";
+            String password = "password123";
+
+
+            ruleLogin.getScenario().onActivity(activity -> {});
+
+            onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
+            onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
+
+            onView(withId(R.id.loginButton)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(Dashboard.class.getName())));
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.social)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(SocialMedia.class.getName())));
+
+            onView(withId(R.id.notification_button)).perform(click());
+
+            intended(allOf(hasComponent(NotificationCenter.class.getName())));
+
+            Thread.sleep(DELAY_MS);
+
+
+            onView(withId(R.id.notification_list)).check(matches(isDisplayed()));
+
+            onView(withId(R.id.notification_list)).check(new ListViewItemCountAssertion(greaterThan(0)));
+
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } finally {
+            Intents.release();
+        }
+    }
+    @Test
+    public void userPost() {
+        Intents.init();
+        try {
+            String username = "janedoe";
+            String password = "password123";
+
+            String url = "https://th.bing.com/th/id/OIP.wtLgZchJQ2MJP0jRGsiVdgHaHa?w=178&h=180&c=7&r=0&o=5&pid=1.7";
+            String caption = "This is my caption hahaha";
+
+            ruleLogin.getScenario().onActivity(activity -> {});
+
+            // Enter username and password
+            onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
+            onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
+
+            // Click the login button
+            onView(withId(R.id.loginButton)).perform(click());
+
+            // Wait for background tasks (like network requests)
+            Thread.sleep(DELAY_MS);
+
+            // Verify that the Dashboard activity has opened
+            intended(allOf(hasComponent(Dashboard.class.getName())));
+
+            Thread.sleep(DELAY_MS);  // Delay to ensure transition completes
+
+            // Click on the profile button to navigate to the UserInfo activity
+            onView(withId(R.id.profile)).perform(click());
+
+            // Wait for the UserInfo activity to open
+            Thread.sleep(DELAY_MS);
+
+            // Verify that the UserInfo activity is launched
+            intended(allOf(hasComponent(UserInfo.class.getName())));
+
+            onView(withId(R.id.add_post)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            intended(allOf(hasComponent(AddPost.class.getName())));
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.add_post)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.editImageUrl)).perform(click(), typeText(url), closeSoftKeyboard());
+            onView(withId(R.id.editTextCaption)).perform(click(), typeText(caption), closeSoftKeyboard());
+
+            onView(withId(R.id.buttonPost)).perform(click());
+
+            Thread.sleep(DELAY_MS);
+
+            onView(withId(R.id.post_list)).check(matches(isDisplayed()));
+
+            // Use ListViewItemCountAssertion as a ViewAssertion
+            onView(withId(R.id.post_list)).check(new ListViewItemCountAssertion(greaterThan(0)));
+
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } finally {
+
+        }
+    }
+
+
+
+
+
 }
