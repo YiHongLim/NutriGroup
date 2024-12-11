@@ -38,8 +38,7 @@ public class Notification {
     private ApplicationUser user;
 
     @ManyToOne
-    @JoinColumn(name = "post_id", nullable = true)
-    @JsonBackReference
+    @JoinColumn(name = "post_id")
     private Post post;
 
     public Notification() {}
