@@ -35,8 +35,8 @@ public class addFriendController {
         return ResponseEntity.ok(friendships);
     }
 
-    @PostMapping("/add/{username}")
-    public ResponseEntity<String> addFriend(@PathVariable String username, @RequestParam String currentUsername) {
+    @PostMapping("/add/{username}/{currentUsername}")
+    public ResponseEntity<String> addFriend(@PathVariable String username, @PathVariable String currentUsername) {
 
         if (currentUsername.equals(username)) {
             return ResponseEntity.badRequest().body("You cannot add yourself as a friend.");
@@ -82,8 +82,8 @@ public class addFriendController {
 
     // Remove a friend
     @Transactional
-    @DeleteMapping("/remove")
-    public ResponseEntity<String> removeFriend(@RequestParam String username, @RequestParam String currentUsername) {
+    @DeleteMapping("/remove/{username}/{currentUsername}")
+    public ResponseEntity<String> removeFriend(@PathVariable String username, @PathVariable String currentUsername) {
         Optional<ApplicationUser> currentUserOpt = Optional.ofNullable(userRepository.findByUsername(currentUsername));
         Optional<ApplicationUser> friendUserOpt = Optional.ofNullable(userRepository.findByUsername(username));
 
