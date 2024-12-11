@@ -87,8 +87,9 @@ public class NotificationCenter extends AppCompatActivity {
                                 String username = userObject.getString("username");
 
                                 long id = Long.parseLong(jsonObject.getString("id"));
+                                long postId = Long.parseLong(jsonObject.getString("post"));
 
-                                NotificationObject notification = new NotificationObject(id, content, username);
+                                NotificationObject notification = new NotificationObject(id, content, username, postId);
                                 notiAdapter.add(notification);
 
 

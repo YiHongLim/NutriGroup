@@ -11,6 +11,7 @@ public class CardioObject {
         this.duration = duration;
         this.intesnity = intesnity;
         this.calories = calories;
+        this.id = id;
     }
 
     public String getCardioName() { return cardioName; }

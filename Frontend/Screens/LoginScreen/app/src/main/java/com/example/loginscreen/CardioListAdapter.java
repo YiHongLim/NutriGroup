@@ -85,7 +85,8 @@ public class CardioListAdapter extends ArrayAdapter<CardioObject> {
     private void deleteCardio(CardioObject cardio, int position) {
         // Use the actual endpoint
         //String URL_DEL_CARDIO = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/deletecardio";
-        String URL_DEL_CARDIO = "http://coms-3090-071.class.las.iastate.edu:8080/cardio/" + UserSessionSingleton.getInstance().getUserId();
+        Log.d("Debug: ", cardio.getCardioName());
+        String URL_DEL_CARDIO = "http://coms-3090-071.class.las.iastate.edu:8080/cardio/" + cardio.getCardioId();
         StringRequest deletePostReq = new StringRequest(
                 Request.Method.DELETE,
                 URL_DEL_CARDIO,

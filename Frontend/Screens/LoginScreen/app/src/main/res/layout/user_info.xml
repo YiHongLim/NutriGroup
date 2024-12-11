@@ -6,30 +6,12 @@
     android:layout_height="match_parent"
     android:padding="16dp">
 
-    <ImageView
-        android:id="@+id/banner_image"
-        android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/banner_image" />
 
-    <ImageView
-        android:id="@+id/profile_picture"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="-30dp"
-        android:scaleType="centerCrop"
-        android:background="@drawable/circle_shape"
-        android:elevation="8dp"
-        android:layout_below="@id/banner_image"
-        />
 
     <TextView
         android:id="@+id/username_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/profile_picture"
         android:padding="10dp"
         android:textAlignment="center"
         android:text="Username"

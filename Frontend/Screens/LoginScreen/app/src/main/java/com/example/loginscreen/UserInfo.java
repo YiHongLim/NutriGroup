@@ -239,8 +239,7 @@ public class UserInfo extends AppCompatActivity {
     };
 
     private void initialize() {
-        bannerImg = findViewById(R.id.banner_image);
-        profileImg = findViewById(R.id.profile_picture);
+
         edit = findViewById(R.id.edit_button);
         username = findViewById(R.id.username_text);
         //password = findViewById(R.id.password_text);
