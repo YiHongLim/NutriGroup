@@ -9,4 +9,6 @@ public interface WorkoutRepository extends JpaRepository<Workout, Long> {
     List<Workout> findByUserId(Long userId);
 
     Collection<Object> findByNameAndUserId(String workoutName, Long id);
+
+    List<Workout> getWorkoutById(Long workoutId);
 }

@@ -14,8 +14,12 @@ public class CardioService {
     @Autowired
     private CardioRepository cardioRepository;
 
-    public List<Cardio> getCardioByWorkoutId(Long workoutId) {
-        return cardioRepository.findByWorkoutId(workoutId);
+    public List<Cardio> getAllCardio() {
+        return cardioRepository.findAll();
+    }
+
+    public Optional<Cardio> getCardioById(Long cardioId) {
+        return cardioRepository.findById(cardioId);
     }
 
     public Cardio addCardio(Cardio cardio) {

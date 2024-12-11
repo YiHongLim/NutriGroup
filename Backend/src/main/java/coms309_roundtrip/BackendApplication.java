@@ -276,11 +276,11 @@ public CommandLineRunner dataLoader() {
             workoutRepository.save(workout);
 
             // Create cardio activity
-            Cardio cardio = new Cardio(cardioName, duration, intensity, workout);
+            Cardio cardio = new Cardio(cardioName, duration, intensity);
             cardioRepository.save(cardio);
 
             // Create weightlifting activity
-            Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight, workout);
+            Weightlifting weightlifting = new Weightlifting(weightliftingName, sets, reps, weight);
             weightliftingRepository.save(weightlifting);
 
             System.out.println("Workout created: " + workoutName + " for user: " + user.getUsername());

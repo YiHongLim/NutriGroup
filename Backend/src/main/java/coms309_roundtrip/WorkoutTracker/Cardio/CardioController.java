@@ -14,9 +14,15 @@ public class CardioController {
     @Autowired
     private CardioService cardioService;
 
-    @GetMapping("/workout/{workoutId}")
-    public ResponseEntity<List<Cardio>> getCardioByWorkoutId(@PathVariable Long workoutId) {
-        List<Cardio> cardio = cardioService.getCardioByWorkoutId(workoutId);
+    @GetMapping
+    public ResponseEntity<List<Cardio>> getAllCardio() {
+        List<Cardio> cardio = cardioService.getAllCardio();
+        return ResponseEntity.ok(cardio);
+    }
+
+    @GetMapping("/{cardioId}")
+    public ResponseEntity<Cardio> getCardioById(@PathVariable Long cardioId) {
+        Cardio cardio = cardioService.getCardioById(cardioId).orElseThrow(() -> new RuntimeException("Cardio activity not found"));
         return ResponseEntity.ok(cardio);
     }
 
