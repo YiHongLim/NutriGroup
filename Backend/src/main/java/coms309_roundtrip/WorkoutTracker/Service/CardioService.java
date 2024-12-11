@@ -2,6 +2,8 @@ package coms309_roundtrip.WorkoutTracker.Service;
 
 import coms309_roundtrip.WorkoutTracker.Cardio.Cardio;
 import coms309_roundtrip.WorkoutTracker.Cardio.CardioRepository;
+import coms309_roundtrip.user.ApplicationUser;
+import coms309_roundtrip.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +16,9 @@ public class CardioService {
     @Autowired
     private CardioRepository cardioRepository;
 
+    @Autowired
+    private UserRepository userRepository;
+
     public List<Cardio> getAllCardio() {
         return cardioRepository.findAll();
     }
@@ -22,7 +27,12 @@ public class CardioService {
         return cardioRepository.findByUserId(userId);
     }
 
-    public Cardio createCardio(Cardio cardio) {
+    public Cardio createCardio(Cardio cardio, Long userId) {
+        ApplicationUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Set the userId to the weightlifting activity
+        cardio.setUserId(user.getId());
         return cardioRepository.save(cardio);
     }
 

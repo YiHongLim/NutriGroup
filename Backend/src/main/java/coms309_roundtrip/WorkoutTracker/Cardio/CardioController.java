@@ -26,9 +26,9 @@ public class CardioController {
         return ResponseEntity.ok(cardio);
     }
 
-    @PostMapping
-    public ResponseEntity<Cardio> createCardio(@RequestBody Cardio cardio) {
-        Cardio newCardio = cardioService.createCardio(cardio);
+    @PostMapping("/user/{userId}")
+    public ResponseEntity<Cardio> createCardio(@RequestBody Cardio cardio, @PathVariable Long userId) {
+        Cardio newCardio = cardioService.createCardio(cardio, userId);
         return ResponseEntity.ok(newCardio);
     }
 

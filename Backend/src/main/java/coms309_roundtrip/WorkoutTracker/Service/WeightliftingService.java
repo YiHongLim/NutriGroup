@@ -2,6 +2,8 @@ package coms309_roundtrip.WorkoutTracker.Service;
 
 import coms309_roundtrip.WorkoutTracker.Weightlifting.Weightlifting;
 import coms309_roundtrip.WorkoutTracker.Weightlifting.WeightliftingRepository;
+import coms309_roundtrip.user.ApplicationUser;
+import coms309_roundtrip.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +16,9 @@ public class WeightliftingService {
     @Autowired
     private WeightliftingRepository weightliftingRepository;
 
+    @Autowired
+    private UserRepository userRepository;
+
     public List<Weightlifting> getAllWeightlifting() {
         return weightliftingRepository.findAll();
     }
@@ -22,7 +27,15 @@ public class WeightliftingService {
         return weightliftingRepository.findByUserId(userId);
     }
 
-    public Weightlifting createWeightlifting(Weightlifting weightlifting) {
+    public Weightlifting createWeightlifting(Weightlifting weightlifting, Long userId) {
+        // Ensure the user exists
+        ApplicationUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Set the userId to the weightlifting activity
+        weightlifting.setUserId(user.getId());
+
+        // Save and return the weightlifting activity
         return weightliftingRepository.save(weightlifting);
     }
 

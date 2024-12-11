@@ -89,7 +89,7 @@ public class BackendApplication {
     @Autowired
     private WeightliftingRepository weightliftingRepository;
 
-/**
+///**
 @Bean
 public CommandLineRunner dataLoader() {
     return args -> {

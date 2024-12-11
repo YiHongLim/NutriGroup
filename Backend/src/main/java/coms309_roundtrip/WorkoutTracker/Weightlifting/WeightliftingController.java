@@ -27,9 +27,9 @@ public class WeightliftingController {
         return ResponseEntity.ok(weightliftingActivities);
     }
 
-    @PostMapping
-    public ResponseEntity<Weightlifting> addWeightlifting(@RequestBody Weightlifting weightlifting) {
-        Weightlifting newWeightlifting = weightliftingService.createWeightlifting(weightlifting);
+    @PostMapping("/user/{userId}")
+    public ResponseEntity<Weightlifting> addWeightlifting(@RequestBody Weightlifting weightlifting, @PathVariable Long userId) {
+        Weightlifting newWeightlifting = weightliftingService.createWeightlifting(weightlifting, userId);
         return ResponseEntity.ok(newWeightlifting);
     }
 
