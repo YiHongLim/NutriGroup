@@ -22,12 +22,12 @@ http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker/edit/1 (put)
 
 http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker/delete/1 (Delete)
 
--------------------------- LIQUID TRACKER --------------------------
+-------------------------- ADD FRIENDS --------------------------
 
 http://coms-3090-071.class.las.iastate.edu:8080/friends (get)
 
-http://localhost:8080/friends/add/janedoe/johndoe (post)
+http://coms-3090-071.class.las.iastate.edu:8080/friends/add/janedoe/johndoe (post)
 
-http://localhost:8080/friends/johndoe (get)
+http://coms-3090-071.class.las.iastate.edu:8080/friends/johndoe (get)
 
-http://localhost:8080/friends/remove/janedoe/johndoe (delete)
+http://coms-3090-071.class.las.iastate.edu:8080/friends/remove/janedoe/johndoe (delete)
