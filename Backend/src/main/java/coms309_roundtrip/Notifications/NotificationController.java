@@ -1,6 +1,7 @@
 package coms309_roundtrip.Notifications;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,8 +20,9 @@ public class NotificationController {
     }
 
     @PostMapping
-    public ResponseEntity<Notification> createNotification(@RequestBody Notification notification) {
-        return ResponseEntity.ok(notificationService.createNotification(notification));
+    public ResponseEntity<Notification> createNotification(@RequestBody NotificationRequest notificationRequest) {
+        Notification createdNotification = notificationService.createNotification(notificationRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdNotification);
     }
 
     @DeleteMapping("/{notificationId}")

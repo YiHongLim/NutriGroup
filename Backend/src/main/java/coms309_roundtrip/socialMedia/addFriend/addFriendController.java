@@ -87,6 +87,10 @@ public class addFriendController {
         Optional<ApplicationUser> currentUserOpt = Optional.ofNullable(userRepository.findByUsername(currentUsername));
         Optional<ApplicationUser> friendUserOpt = Optional.ofNullable(userRepository.findByUsername(username));
 
+        if (currentUsername.equals(username)) {
+            return ResponseEntity.badRequest().body("You cannot remove yourself as a friend.");
+        }
+
         if (currentUserOpt.isEmpty() || friendUserOpt.isEmpty()) {
             return ResponseEntity.badRequest().body("User or friend not found!");
         }

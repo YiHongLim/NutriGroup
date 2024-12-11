@@ -44,7 +44,7 @@ public class ApplicationUser {
     @Column(nullable = true)
     private String profilePictureUrl;
 
-    @ManyToMany(mappedBy = "members")
+    @ManyToMany(mappedBy = "members", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Group> groups;
 
