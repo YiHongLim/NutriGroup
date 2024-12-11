@@ -30,17 +30,26 @@
             android:textSize="14sp"
             android:backgroundTint="#4B0082"
             android:textColor="#FFFFFF"/>
-
     </LinearLayout>
+
+    <Button
+        android:id="@+id/addFriendsButton"
+        android:layout_width="369dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#32CD32"
+        android:text="Add Friends"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
 
     <TextView
         android:id="@+id/currentGroupsText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:text="You are in {groupNumber} groups"
-        android:textSize="18sp"
         android:textColor="#4B0082"
-        android:layout_marginTop="20dp"/>
+        android:textSize="18sp" />
 
     <TextView
         android:id="@+id/currentGroupsHeader"
@@ -126,8 +135,5 @@
             android:layout_toRightOf="@id/dash"
             android:textSize="10dp"
             />
-
-
-
     </RelativeLayout>
 </LinearLayout>

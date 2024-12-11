@@ -35,8 +35,8 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
     private ArrayList<SingleGroupObject> singleGroupList = new ArrayList<>();
     private SingleGroupAdapter adapter;
 
-    private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers";
-    //private static final String GETUSERS = "http://coms-3090-071.class.las.iastate.edu:8080/users
+    //private static final String GETUSERS = "https://39741678-d9c2-425f-8b92-fc7b5f7e5af8.mock.pstmn.io/getUsers";
+    private static final String GETUSERS = "http://coms-3090-071.class.las.iastate.edu:8080/users";
 
 
     /**
@@ -143,12 +143,12 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
                             try {
                                 JSONObject username = response.getJSONObject(i);
                                 String userName = username.getString("username");
-                                int totalCalories = username.getInt("totalcalories");
-                                int totalProtein = username.getInt("totalprotein");
-                                int totalCarbs = username.getInt("totalcarbs");
-                                int totalFat = username.getInt("totalfat");
+//                                int totalCalories = username.getInt("totalcalories");
+//                                int totalProtein = username.getInt("totalprotein");
+//                                int totalCarbs = username.getInt("totalcarbs");
+//                                int totalFat = username.getInt("totalfat");
 
-                                SingleGroupObject groupObject = new SingleGroupObject(userName, totalCalories, totalProtein, totalCarbs, totalFat);
+                                SingleGroupObject groupObject = new SingleGroupObject(userName); //totalCalories, totalProtein, totalCarbs, totalFat);
                                 singleGroupList.add(groupObject);
 
                             } catch (JSONException e) {
@@ -185,10 +185,10 @@ public class SingleGroupDashboard extends AppCompatActivity implements WebSocket
         int totalFat = 0;
 
         for (SingleGroupObject member : singleGroupList) {
-            totalCalories += member.getTotalCalories();
-            totalProtein += member.getTotalProtein();
-            totalCarbs += member.getTotalCarbs();
-            totalFat += member.getTotalFat();
+//            totalCalories += member.getTotalCalories();
+//            totalProtein += member.getTotalProtein();
+//            totalCarbs += member.getTotalCarbs();
+//            totalFat += member.getTotalFat();
         }
 
         groupCaloriesText.setText("Total Calories: " + totalCalories + " kcal");

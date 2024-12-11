@@ -71,7 +71,7 @@ public class AddCardio extends AppCompatActivity {
 
     private void postCardio(JSONObject jsonObject) {
         //POST_URL = "https://4b6b5ea5-9e37-42e9-82e0-0732215a079d.mock.pstmn.io/addcardio";
-        POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/cardio";
+        POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/cardio/user/" + UserSessionSingleton.getInstance().getUserId();
         StringRequest request = new StringRequest(
                 Request.Method.POST,
                 POST_URL,

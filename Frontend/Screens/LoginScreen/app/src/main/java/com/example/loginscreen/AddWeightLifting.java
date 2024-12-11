@@ -27,7 +27,7 @@ public class AddWeightLifting extends AppCompatActivity {
 
     private EditText name, sets, reps, weight;
     private Button goBack, addWeight;
-    private String POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting";
+    private String POST_URL = "http://coms-3090-071.class.las.iastate.edu:8080/weightlifting/user/" + UserSessionSingleton.getInstance().getUserId();
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

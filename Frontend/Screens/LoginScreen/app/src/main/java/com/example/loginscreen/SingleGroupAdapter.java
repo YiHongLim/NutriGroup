@@ -48,10 +48,10 @@ public class SingleGroupAdapter extends ArrayAdapter<SingleGroupObject> {
             personName.setText(item.getUsername());
 
             // Set the nutritional information of the person.
-            personCalories.setText("Calories: " + item.getTotalCalories());
-            personProtein.setText("Protein: " + item.getTotalProtein() + "g");
-            personCarbs.setText("Carbs: " + item.getTotalCarbs() + "g");
-            personFat.setText("Fat: " + item.getTotalFat() + "g");
+//            personCalories.setText("Calories: " + item.getTotalCalories());
+//            personProtein.setText("Protein: " + item.getTotalProtein() + "g");
+//            personCarbs.setText("Carbs: " + item.getTotalCarbs() + "g");
+//            personFat.setText("Fat: " + item.getTotalFat() + "g");
 
             viewProfileButton.setOnClickListener(new View.OnClickListener() {
                 @Override

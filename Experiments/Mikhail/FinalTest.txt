@@ -1,0 +1,33 @@
+IN ORDER FROM TOP TO BOTTOM
+
+-------------------------- LIQUID TRACKER --------------------------
+
+http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker (get)
+
+http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker/add (post)
+
+{
+  "userId": 1,
+  "amountInMilliliters": 750
+}
+
+http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker/date/<DATE OF LIQUID> (get)
+
+http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker/edit/1 (put)
+
+{
+  "amountInMilliliters": 800,
+  "date": "2024-12-11"
+}
+
+http://coms-3090-071.class.las.iastate.edu:8080/liquidTracker/delete/1 (Delete)
+
+-------------------------- LIQUID TRACKER --------------------------
+
+http://coms-3090-071.class.las.iastate.edu:8080/friends (get)
+
+http://localhost:8080/friends/add/janedoe/johndoe (post)
+
+http://localhost:8080/friends/johndoe (get)
+
+http://localhost:8080/friends/remove/janedoe/johndoe (delete)
