@@ -46,8 +46,8 @@ public class JonahSystemTest {
             String password = "password123";
 
             //Run login activity
-           ruleLogin.getScenario().onActivity(activity -> {
-           });
+            ruleLogin.getScenario().onActivity(activity -> {
+            });
 
             // Enter username and password
             onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
@@ -91,11 +91,11 @@ public class JonahSystemTest {
         Intents.init();
         try {
             // Data for the registration form
-            String firstName = "Doy";
-            String lastName = "Doy";
-            String username = "DoyDoy";
-            String password = "thisdoesntwork";
-            String email = "icantdothisanymore@yes.com";
+            String firstName = "Hey";
+            String lastName = "Hey";
+            String username = "HeyHey";
+            String password = "thisworksnow";
+            String email = "icantdothisanymore@no.com";
 
             ruleLogin.getScenario().onActivity(activity -> {
             });
@@ -125,7 +125,7 @@ public class JonahSystemTest {
             intended(hasComponent(Dashboard.class.getName()));
 
             // Verify that the first name text is correctly displayed in the Dashboard
-            onView(withId(R.id.first_name)).check(matches(withText("Hello, DoyDoy")));
+            onView(withId(R.id.first_name)).check(matches(withText("Hello, HeyHey")));
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -134,7 +134,7 @@ public class JonahSystemTest {
         }
     }
 
-        @Test
+    @Test
     public void postWater() {
         Intents.init();
         try {
@@ -142,7 +142,8 @@ public class JonahSystemTest {
             String password = "password123";
             String goal = "200";
 
-            ruleLogin.getScenario().onActivity(activity -> {});
+            ruleLogin.getScenario().onActivity(activity -> {
+            });
 
             onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
             onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
@@ -179,76 +180,54 @@ public class JonahSystemTest {
             Intents.release();
         }
     }
-
-    public void AddGroup() {
-        Intents.init(); // Ensure this is called before any interaction with intents
-        try {
-            String username = "johndoe";
-            String password = "password123";
-
-
-
-            // runs activity
-            ruleLogin.getScenario().onActivity(activity -> {});
-
-            // enter username and password
-            onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
-            onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
-
-            // click login button
-            onView(withId(R.id.loginButton)).perform(click());
-
-            Thread.sleep(DELAY_MS);
-
-            // Ensure only one intent is fired for the Dashboard
-            intended(allOf(hasComponent(Dashboard.class.getName())));
-
-            Thread.sleep(DELAY_MS);
-
-            onView(withId(R.id.group)).perform(click());
-            intended(allOf(hasComponent(GroupDashboard.class.getName())));
-
-            onView(withId(R.id.))
-
-
-
-            Thread.sleep(DELAY_MS);
-
-            intended(allOf(hasComponent(UpdatePersonalGoal.class.getName())));
-
-            onView(withId(R.id.caloriesInput)).perform(click(), typeText(cals), closeSoftKeyboard());
-            onView(withId(R.id.fatInput)).perform(click(), typeText(fat), closeSoftKeyboard());
-            onView(withId(R.id.proteinInput)).perform(click(), typeText(protein), closeSoftKeyboard());
-            onView(withId(R.id.carbsInput)).perform(click(), typeText(carbs), closeSoftKeyboard());
-
-            Thread.sleep(DELAY_MS);
-
-            onView(withId(R.id.updateButton)).perform(click());
-
-            // Delay to ensure that the intent has completed before we perform further checks
-            Thread.sleep(DELAY_MS);
-
-            // Refresh button click to update the dashboard with new goals and food data
-            onView(withId(R.id.refresh)).perform(click());
-
-            Thread.sleep(DELAY_MS);
-
-            // Assertions for goal values
-            onView(withId(R.id.cal_goal_num)).check(matches(withText(cals)));
-            onView(withId(R.id.protein_goal_num)).check(matches(withText(protein)));
-            onView(withId(R.id.carb_goal_num)).check(matches(withText(carbs)));
-            onView(withId(R.id.fat_goal_num)).check(matches(withText(fat)));
-
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        } finally {
-            // Release any intents after all tests and assertions are completed
-            Intents.release();
-        }
-    }
-
-
 }
 
-
+//    //commenting out because doesnt work
+//    public void AddGroup() {
+//        Intents.init(); // Ensure this is called before any interaction with intents
+//        try {
+//            String username = "johndoe";
+//            String password = "password123";
+//            String name = "group";
+//            String description = "group description";
+//
+//
+//
+//            // runs activity
+//            ruleLogin.getScenario().onActivity(activity -> {});
+//
+//            // enter username and password
+//            onView(withId(R.id.username)).perform(click(), typeText(username), closeSoftKeyboard());
+//            onView(withId(R.id.password)).perform(click(), typeText(password), closeSoftKeyboard());
+//
+//            // click login button
+//            onView(withId(R.id.loginButton)).perform(click());
+//
+//            Thread.sleep(DELAY_MS);
+//
+//            // Ensure only one intent is fired for the Dashboard
+//            intended(allOf(hasComponent(Dashboard.class.getName())));
+//
+//            Thread.sleep(DELAY_MS);
+//
+//            onView(withId(R.id.group)).perform(click());
+//            intended(allOf(hasComponent(GroupDashboard.class.getName())));
+//
+//            onView(withId(R.id.addGroupButton));
+//
+//            intended(allOf(hasComponent(AddGroup.class.getName())));
+//
+//
+//        } catch (InterruptedException e) {
+//            e.printStackTrace();
+//        } finally {
+//            // Release any intents after all tests and assertions are completed
+//            Intents.release();
+//        }
+//    }
+//
+//
+//}
+//
+//
 
