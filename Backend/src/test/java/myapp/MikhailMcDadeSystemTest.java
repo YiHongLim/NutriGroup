@@ -2,18 +2,13 @@ package myapp;
 
 import coms309_roundtrip.BackendApplication;
 import coms309_roundtrip.FoodTable.Food;
-import coms309_roundtrip.LiquidTable.Liquid;
-import coms309_roundtrip.user.ApplicationUser;
 import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -78,9 +73,8 @@ public class MikhailMcDadeSystemTest {
 
     @Test
     public void deleteFoodTest() {
-        long testId = 1; // Replace with an existing ID or dynamically create one
+        long testId = 1;
 
-        // Delete the food item
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .when()
