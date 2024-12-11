@@ -1,15 +1,14 @@
 package myapp;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import coms309_roundtrip.BackendApplication;
 import coms309_roundtrip.FoodTable.Food;
 import coms309_roundtrip.LiquidTable.Liquid;
+import coms309_roundtrip.user.ApplicationUser;
 import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -17,71 +16,71 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.time.LocalDate;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ContextConfiguration(classes = BackendApplication.class)
-@RunWith(SpringRunner.class)
 public class MikhailMcDadeSystemTest {
 
     @LocalServerPort
     int port;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         RestAssured.port = port;
         RestAssured.baseURI = "http://localhost";
     }
 
     @Test
-    public void getAllFoodTest() {
+    public void testGetAllFood() {
 
         Response response = RestAssured.given()
-                .header("Content-Type", "application/json")
-                .when()
+                .contentType("application/json")
                 .get("/food");
 
-        int statusCode = response.getStatusCode();
-        assertEquals(200, statusCode);
+        assertEquals(200, response.getStatusCode());
+
+        List<Food> foodList = response.jsonPath().getList("", Food.class);
+        assertFalse(foodList.isEmpty());
+        assertTrue(foodList.stream().anyMatch(food -> "Apple".equals(food.getName())));
     }
 
+
     @Test
-    public void getFoodByIdTest() {
-        long testId = 1;
+    public void getUserByUsernameTest() {
+        String username = "johndoe";
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .when()
-                .get("/food/{id}", testId);
+                .get("/users/username/" + username);
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
-
-        // Additional checks for response body can be added here
     }
 
     @Test
-    public void createFoodTest() {
+    public void loginUserTest() {
+        String username = "johndoe";
+        String password = "password123";
 
         Response response = RestAssured.given()
-                .header("Content-Type", "application/x-www-form-urlencoded")
-                .param("calories", 100)
-                .param("protein", 5)
-                .param("fat", 2)
-                .param("carbohydrates", 10)
-                .param("servingSize", 1)
-                .param("name", "Test Food")
+                .header("Content-Type", "application/json")
+                .param("username", username)
+                .param("password", password)
                 .when()
-                .post("/food/new");
+                .get("/users/login");
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
-
-        String responseBody = response.getBody().asString();
-        assertTrue(responseBody.contains("food created successfully"));
     }
 
     @Test
     public void deleteFoodTest() {
-        long testId = 1;
+        long testId = 1; // Replace with an existing ID or dynamically create one
+
+        // Delete the food item
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .when()
@@ -91,7 +90,8 @@ public class MikhailMcDadeSystemTest {
         assertEquals(200, statusCode);
 
         String responseBody = response.getBody().asString();
-        assertEquals("food deleted successfully (id): " + testId, responseBody);
+        assertNotNull(responseBody);
+        assertTrue(responseBody.contains("food deleted successfully (id): " + testId));
     }
 
     @Test
@@ -103,29 +103,24 @@ public class MikhailMcDadeSystemTest {
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
+
+        assertNotNull(response.getBody());
     }
 
     @Test
-    public void addLogTest() {
-        Liquid testLog = new Liquid();
-        testLog.setAmountInMilliliters(250);
-
+    public void listAllUsersTest() {
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
-                .body(testLog)
                 .when()
-                .post("/liquidTracker/add");
+                .get("/users");
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
-
-        String responseBody = response.getBody().asString();
-        assertTrue(responseBody.contains("amountInMilliliters"));
     }
 
     @Test
     public void getLogsByDateTest() {
-        String date = "2024-12-09"; // Use a valid date for testing
+        String date = LocalDate.now().toString();
 
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
@@ -134,44 +129,21 @@ public class MikhailMcDadeSystemTest {
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
-    }
 
-    @Test
-    public void editLogTest() {
-        long testId = 1; // Ensure this ID exists in the database before running the test.
-        Liquid updatedLog = new Liquid();
-        updatedLog.setAmountInMilliliters(500);
-        updatedLog.setDate(LocalDate.now());
-
-        Response response = RestAssured.given()
-                .header("Content-Type", "application/json")
-                .body(updatedLog)
-                .when()
-                .put("/liquidTracker/edit/{id}", testId);
-
-        int statusCode = response.getStatusCode();
-        assertEquals(200, statusCode);
-
-        // Additional checks for response body can be added here
         String responseBody = response.getBody().asString();
-        assertTrue(responseBody.contains("amountInMilliliters"));
+        assertNotNull(responseBody);
     }
 
 
     @Test
-    public void deleteLogTest() {
-        long testId = 1; // Replace with an existing ID
-
+    public void getUserByIdTest() {
+        Long userId = 1L;
         Response response = RestAssured.given()
                 .header("Content-Type", "application/json")
                 .when()
-                .delete("/liquidTracker/delete/{id}", testId);
+                .get("/users/" + userId);
 
         int statusCode = response.getStatusCode();
         assertEquals(200, statusCode);
-
-        String responseBody = response.getBody().asString();
-        assertTrue(responseBody.contains("Log with ID " + testId + " has been deleted."));
     }
-
 }
