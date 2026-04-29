@@ -1,5 +1,5 @@
 [versions]
-agp = "8.6.0"
+agp = "8.13.2"
 androidxJunit = "1.1.5"
 espressoContrib = "3.4.0"
 espressoCoreVersion = "3.5.1"
